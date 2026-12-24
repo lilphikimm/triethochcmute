@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Heavy source PDFs & intermediate data
+*.pdf
+data/
+*.txt
+raw_questions.json
+archived_questions.json
+scripts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

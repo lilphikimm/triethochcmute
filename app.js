@@ -1,0 +1,1127 @@
+/* Ôn thi Triết học Mác - Lênin — Học từng chương & Học vẹt cấp tốc */
+const CHAPTER_META = {
+  1: { title: 'Chương 1', subtitle: 'Triết học và vai trò của triết học trong đời sống xã hội' },
+  2: { title: 'Chương 2', subtitle: 'Chủ nghĩa duy vật biện chứng' },
+  3: { title: 'Chương 3', subtitle: 'Chủ nghĩa duy vật lịch sử' },
+};
+
+const STAGE_SIZE = 30;
+const STORAGE_KEY = 'triethoc_mln_progress_v1';
+
+// Mẫu nhận diện lựa chọn tham chiếu (KHÔNG đảo đáp án)
+const REF_OPT_REGEX = /(cả\s*[a-d0-9]|tất\s*cả|cả\s*hai|cả\s*ba|cả\s*3|cả\s*2|[a-d]\s*và\s*[a-d]|[a-d]\s*,\s*[a-d]|không\s*có\s*(câu|đáp\s*án|phương\s*án)|ý\s*kiến\s*khác|các\s*(ý|phương\s*án|đáp\s*án|câu)\s*trên|^khác\.?$)/i;
+
+const CHEAT_STANCES = [
+  { stance: 'Chủ nghĩa duy vật biện chứng (ĐÚNG CHUẨN)', cues: 'Vật chất quyết định ý thức, ý thức tác động trở lại qua thực tiễn; liên hệ phổ biến, vận động, phát triển thông qua mâu thuẫn nội tại; thực tiễn là tiêu chuẩn chân lý.', example: 'Vật chất có trước, ý thức là hình ảnh chủ quan của thế giới khách quan.' },
+  { stance: 'Chủ nghĩa duy vật cổ đại (chất phác, tự phát)', cues: 'Đồng nhất vật chất với 1 hay vài dạng cụ thể (nước, lửa, không khí, nguyên tử, ngũ hành); mang tính trực quan, ngây thơ, cảm tính.', example: 'Talét (nước), Hêraclít (lửa), Đêmôcrít (nguyên tử).' },
+  { stance: 'Chủ nghĩa duy vật siêu hình (cận đại TK XVII–XVIII)', cues: 'Đồng nhất vật chất với khối lượng; xem xét sự vật cô lập, tĩnh tại, bất biến; giải thích vận động bằng cơ học (đẩy từ bên ngoài); duy tâm về lịch sử.', example: 'Xã hội là tổ hợp ngẫu nhiên; con người như cỗ máy.' },
+  { stance: 'Chủ nghĩa duy vật tầm thường (duy vật kinh tế)', cues: 'Tuyệt đối hóa nhân tố kinh tế là nhân tố quyết định DUY NHẤT; phủ nhận tác động trở lại của kiến trúc thượng tầng / ý thức xã hội; coi óc tiết ra ý thức như gan tiết ra mật.', example: '"Nhân tố kinh tế là nhân tố quyết định duy nhất trong lịch sử."' },
+  { stance: 'Chủ nghĩa duy tâm chủ quan', cues: 'Thừa nhận tính thứ nhất của ý thức CON NGƯỜI; phủ nhận tồn tại khách quan; sự vật chỉ là "phức hợp những cảm giác".', example: 'G. Berkeley ("Tồn tại tức là được tri giác"), D. Hume.' },
+  { stance: 'Chủ nghĩa duy tâm khách quan', cues: 'Thừa nhận tính thứ nhất của tinh thần KHÁCH QUAN có trước, độc lập con người ("Ý niệm", "Ý niệm tuyệt đối", "Tinh thần thế giới", "Đạo", "Trời").', example: 'Platôn (ý niệm), Hêghen (ý niệm tuyệt đối tha hóa thành tự nhiên).' },
+  { stance: 'Chủ nghĩa duy tâm lịch sử', cues: 'Động lực sâu xa của lịch sử nằm trong tư tưởng, ý chí con người, vĩ nhân hoặc thượng đế; ý thức xã hội quyết định tồn tại xã hội.', example: '"Mọi biến đổi xã hội suy đến cùng do tư tưởng con người quyết định."' },
+  { stance: 'Phương pháp siêu hình', cues: 'Cô lập, tách rời, tĩnh tại, bất biến; chỉ thấy biến đổi về lượng thuần túy; nguyên nhân biến đổi nằm BÊN NGOÀI sự vật; phủ định sạch trơn.', example: '"Hoặc là... hoặc là...", không thấy sự chuyển hóa lẫn nhau.' },
+  { stance: 'Thuyết bất khả tri (Không thể biết)', cues: 'Phủ nhận khả năng nhận thức thế giới / bản chất sự vật của con người ("vật tự nó" không thể biết được).', example: 'D. Hume, I. Kant ("vật tự nó").' },
+  { stance: 'Chiết trung & Ngụy biện', cues: 'Chiết trung: lắp ghép vô nguyên tắc các mối liên hệ rời rạc. Ngụy biện: đánh tráo mối liên hệ cơ bản với không cơ bản, cái tất nhiên với ngẫu nhiên.', example: 'Đều là sai lầm trái với nguyên tắc toàn diện & lịch sử - cụ thể.' },
+];
+
+const CHEAT_WORKS = [
+  { author: 'C. Mác & Ph. Ăngghen', work: 'Hệ tư tưởng Đức (1845–1846)', key: 'Trình bày hệ thống quan niệm duy vật lịch sử; lần đầu dùng khái niệm "hình thức giao tiếp" (quan hệ sản xuất).' },
+  { author: 'C. Mác', work: 'Luận cương về Phoiơbắc (1845)', key: 'Câu trích kinh điển: "Các nhà triết học chỉ giải thích thế giới... vấn đề là cải tạo thế giới"; "Bản chất con người là tổng hòa những quan hệ xã hội."' },
+  { author: 'C. Mác & Ph. Ăngghen', work: 'Tuyên ngôn của Đảng Cộng sản (2/1848)', key: 'Đánh dấu sự ra đời chính thức của Chủ nghĩa Mác như thế giới quan cách mạng của giai cấp vô sản.' },
+  { author: 'C. Mác', work: 'Góp phần phê phán khoa kinh tế chính trị (Lời tựa, 1859)', key: 'Khẳng định: "Phương thức sản xuất đời sống vật chất quyết định các quá trình sinh hoạt xã hội, chính trị và tinh thần nói chung."' },
+  { author: 'C. Mác', work: 'Bộ Tư bản (Tập 1, 1867)', key: 'Khẳng định sự phát triển của các hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên; phép biện chứng của Mác đối lập với Hêghen.' },
+  { author: 'Ph. Ăngghen', work: 'Lútvích Phoiơbắc và sự cáo chung của triết học cổ điển Đức (1886)', key: 'Nêu rõ Vấn đề cơ bản lớn của mọi triết học (mối quan hệ giữa tư duy và tồn tại) với 2 mặt.' },
+  { author: 'Ph. Ăngghen', work: 'Chống Đuyrinh (1878) & Biện chứng của tự nhiên', key: 'Định nghĩa vận động là phương thức tồn tại của vật chất (5 hình thức vận động); tính thống nhất vật chất của thế giới; phép biện chứng là khoa học về những quy luật phổ biến nhất.' },
+  { author: 'Ph. Ăngghen', work: 'Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước (1884)', key: 'Nguồn gốc kinh tế - xã hội của nhà nước (chế độ tư hữu và mâu thuẫn giai cấp không thể điều hòa).' },
+  { author: 'V.I. Lênin', work: 'Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán (1909)', key: 'Đưa ra ĐỊNH NGHĨA KINH ĐIỂN VỀ VẬT CHẤT ("Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan...").' },
+  { author: 'V.I. Lênin', work: 'Bút ký triết học (1914–1916)', key: 'Con đường biện chứng của nhận thức ("Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn"); quy luật mâu thuẫn là HẠT NHÂN của phép biện chứng.' },
+  { author: 'V.I. Lênin', work: 'Sáng kiến vĩ đại (1919)', key: 'Đưa ra định nghĩa kinh điển về GIAI CẤP (4 dấu hiệu; khác nhau về sở hữu TLSX là cơ bản nhất).' },
+  { author: 'V.I. Lênin', work: 'Nhà nước và cách mạng (1917)', key: 'Bản chất giai cấp của nhà nước; đập tan bộ máy nhà nước tư sản, thiết lập chuyên chính vô sản.' },
+  { author: 'I. Kant (Cantơ)', work: 'Phê phán năng lực phán đoán (1790)', key: 'Người đầu tiên sử dụng khái niệm "Thế giới quan" (Weltanschauung); đại biểu thuyết bất khả tri ("vật tự nó").' },
+];
+
+const CHEAT_FORMULAS = [
+  { group: 'Vấn đề cơ bản của triết học (2 mặt)', content: 'Mặt 1 (Bản thể luận): Vật chất hay Ý thức có trước? -> CNDV / CNDT / Nhị nguyên. Mặt 2 (Nhận thức luận): Con người có nhận thức được thế giới không? -> Khả tri / Bất khả tri.' },
+  { group: '3 nguồn gốc lý luận của Triết học Mác', content: 'Triết học cổ điển Đức (trực tiếp: Hêghen + Phoiơbắc) + Kinh tế chính trị cổ điển Anh + Chủ nghĩa xã hội không tưởng Pháp.' },
+  { group: '3 tiền đề khoa học tự nhiên (TK XIX)', content: 'Định luật bảo toàn và chuyển hóa năng lượng + Học thuyết tế bào + Học thuyết tiến hóa của Đácuyn.' },
+  { group: '5 hình thức vận động (Ăngghen)', content: 'Cơ học -> Vật lý -> Hóa học -> Sinh học -> Xã hội (thấp lên cao; hình thức cao bao hàm hình thức thấp nhưng không quy về thấp).' },
+  { group: 'Nguồn gốc của Ý thức', content: 'Nguồn gốc TỰ NHIÊN (bộ óc người + sự phản ánh thế giới khách quan) + Nguồn gốc XÃ HỘI (Lao động + Ngôn ngữ — quyết định trực tiếp).' },
+  { group: '2 Nguyên lý — 6 Cặp phạm trù — 3 Quy luật', content: '2 Nguyên lý: Mối liên hệ phổ biến, Sự phát triển. 3 Quy luật: Lượng–Chất (CÁCH THỨC), Mâu thuẫn (NGUỒN GỐC, ĐỘNG LỰC — hạt nhân), Phủ định của phủ định (KHUYNH HƯỚNG — đường xoáy ốc).' },
+  { group: '3 hình thức cơ bản của Thực tiễn', content: 'Hoạt động sản xuất vật chất (cơ bản, quyết định nhất) + Hoạt động chính trị - xã hội + Thực nghiệm khoa học.' },
+  { group: '2 giai đoạn của Nhận thức', content: 'Nhận thức cảm tính (Cảm giác -> Tri giác -> Biểu tượng) -> Nhận thức lý tính (Khái niệm -> Phán đoán -> Suy lý) -> Quay về Thực tiễn.' },
+  { group: 'Phương thức sản xuất (LLSX + QHSX)', content: 'LLSX = Người lao động (quyết định nhất) + Tư liệu sản xuất (Công cụ lao động là động nhất, cách mạng nhất). QHSX = 3 mặt (Sở hữu TLSX — quyết định nhất, Tổ chức quản lý, Phân phối).' },
+  { group: 'Cơ sở hạ tầng (CSHT) & Kiến trúc thượng tầng (KTTT)', content: 'CSHT = Toàn bộ các QHSX hợp thành cơ cấu kinh tế (thống trị, tàn dư, mầm mống). KTTT = Quan điểm tư tưởng + Thiết chế tương ứng (NHÀ NƯỚC là bộ phận quyền lực mạnh nhất).' },
+  { group: 'Tồn tại xã hội & Ý thức xã hội', content: 'TTXH = Phương thức sản xuất (quyết định nhất) + Điều kiện tự nhiên + Dân số. 5 biểu hiện tính độc lập tương đối của YTXH: Lạc hậu hơn, Vượt trước, Kế thừa, Tác động qua lại lẫn nhau, Tác động trở lại TTXH.' },
+];
+
+// App State
+const state = {
+  questions: [],
+  byId: new Map(),
+  progress: loadProgress(),
+  view: 'home',
+  // Chapter workspace
+  chapter: 1,
+  mode: 'cram', // 'cram' | 'quiz'
+  scope: 'all', // 'all' | 'stage' | 'topic'
+  selectedStage: 1,
+  selectedTopic: '',
+  flashcardMode: false,
+  fcIndex: 0,
+  fcRevealed: false,
+  // Quiz session
+  quiz: {
+    list: [],
+    index: 0,
+    answered: new Map(), // qid -> { chosen: [], isCorrect: bool, opts: [{origLetter, text}] }
+    multiTemp: new Set(),
+    isWrongOnly: false,
+    title: '',
+  },
+  // Global wrong view
+  wrongAsCram: false,
+  // Exam
+  exam: {
+    active: false,
+    list: [],
+    optsMap: new Map(),
+    index: 0,
+    answers: new Map(), // qid -> Set(origLetters)
+    flags: new Set(),
+    secondsLeft: 45 * 60,
+    timerId: null,
+  },
+  // Cheat sheet
+  cheatTab: 'stances',
+};
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        correctIds: new Set(p.correctIds || []),
+        wrongIds: new Set(p.wrongIds || []),
+        memorizedIds: new Set(p.memorizedIds || []),
+        examHistory: Array.isArray(p.examHistory) ? p.examHistory : [],
+      };
+    }
+  } catch (_) {}
+  return { correctIds: new Set(), wrongIds: new Set(), memorizedIds: new Set(), examHistory: [] };
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      correctIds: [...state.progress.correctIds],
+      wrongIds: [...state.progress.wrongIds],
+      memorizedIds: [...state.progress.memorizedIds],
+      examHistory: state.progress.examHistory.slice(0, 15),
+    }));
+  } catch (_) {}
+  updateWrongBadges();
+}
+
+function recordResult(qid, isCorrect) {
+  if (isCorrect) {
+    state.progress.correctIds.add(qid);
+    state.progress.wrongIds.delete(qid);
+  } else {
+    state.progress.wrongIds.add(qid);
+    state.progress.correctIds.delete(qid);
+  }
+  saveProgress();
+}
+
+function hasReferenceOption(options) {
+  return options.some(o => REF_OPT_REGEX.test(o.trim()));
+}
+
+function buildOptionsForQuestion(q, smartShuffle) {
+  const items = q.options.map((text, idx) => ({ origLetter: String.fromCharCode(65 + idx), text }));
+  if (!smartShuffle || hasReferenceOption(q.options)) return items;
+  // Fisher-Yates shuffle
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function chapterQuestions(ch) {
+  return state.questions.filter(q => q.chapter === ch);
+}
+
+function getScopedChapterQuestions() {
+  const all = chapterQuestions(state.chapter);
+  if (state.scope === 'stage') {
+    const start = (state.selectedStage - 1) * STAGE_SIZE;
+    return all.slice(start, start + STAGE_SIZE);
+  }
+  if (state.scope === 'topic' && state.selectedTopic) {
+    return all.filter(q => q.topicId === state.selectedTopic);
+  }
+  return all;
+}
+
+function updateWrongBadges() {
+  const n = state.progress.wrongIds.size;
+  document.getElementById('navWrongCount').textContent = n;
+  document.getElementById('mWrongCount').textContent = n;
+}
+
+// Navigation
+function switchView(view) {
+  state.view = view;
+  document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`view-${view}`).classList.remove('hidden');
+
+  document.querySelectorAll('.nav-btn, .mnav-btn').forEach(btn => {
+    const match = btn.dataset.view === view || (view === 'chapter' && btn.dataset.view === 'home');
+    btn.classList.toggle('active', match);
+  });
+
+  if (view === 'home') renderHome();
+  else if (view === 'chapter') renderChapterView();
+  else if (view === 'wrong') renderWrongView();
+  else if (view === 'exam') renderExamView();
+  else if (view === 'cheatsheet') renderCheatSheet();
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ==========================================
+// VIEW 1: HOME
+// ==========================================
+function renderHome() {
+  const total = state.questions.length;
+  const ok = state.progress.correctIds.size;
+  const err = state.progress.wrongIds.size;
+  const mem = state.progress.memorizedIds.size;
+
+  document.getElementById('globalStats').innerHTML = `
+    <div class="stat-box"><strong>${total}</strong><span>Tổng câu chuẩn</span></div>
+    <div class="stat-box st-ok"><strong>${ok}</strong><span>Đã làm đúng</span></div>
+    <div class="stat-box st-err"><strong>${err}</strong><span>Đang sai</span></div>
+    <div class="stat-box"><strong>${mem}</strong><span>Đã thuộc vẹt</span></div>
+  `;
+
+  const grid = document.getElementById('chapterGrid');
+  grid.innerHTML = [1, 2, 3].map(ch => {
+    const qs = chapterQuestions(ch);
+    const chOk = qs.filter(q => state.progress.correctIds.has(q.id)).length;
+    const chErr = qs.filter(q => state.progress.wrongIds.has(q.id)).length;
+    const pct = qs.length ? Math.round((chOk / qs.length) * 100) : 0;
+    const stages = Math.ceil(qs.length / STAGE_SIZE);
+    return `
+      <div class="chapter-card" data-open-ch="${ch}">
+        <div class="ch-top">
+          <span class="ch-badge">${CHAPTER_META[ch].title}</span>
+          <span class="ch-total">${qs.length} câu · ${stages} chặng</span>
+        </div>
+        <h3>${CHAPTER_META[ch].subtitle}</h3>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-label">${pct}%</span>
+        </div>
+        <div class="ch-metrics">
+          <span class="ok-txt">Đúng: ${chOk}/${qs.length}</span>
+          <span class="err-txt">Đang sai: ${chErr}</span>
+        </div>
+        <div class="ch-actions-row">
+          <button class="mini-cta" type="button" data-ch-mode="${ch}:cram">⚡ Học vẹt</button>
+          <button class="mini-cta primary" type="button" data-ch-mode="${ch}:quiz">✍️ Trắc nghiệm</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-ch-mode]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const [ch, mode] = btn.dataset.chMode.split(':');
+      openChapter(Number(ch), mode);
+    });
+  });
+  grid.querySelectorAll('.chapter-card').forEach(card => {
+    card.addEventListener('click', () => openChapter(Number(card.dataset.openCh), 'cram'));
+  });
+
+  document.getElementById('homeWrongSummary').textContent = err > 0
+    ? `Hiện có ${err} câu làm sai cần ôn lại đến khi đúng.`
+    : 'Tuyệt vời! Chưa có câu nào đang sai.';
+}
+
+function openChapter(ch, mode = 'cram') {
+  state.chapter = ch;
+  state.mode = mode;
+  state.scope = 'all';
+  state.selectedStage = 1;
+  state.selectedTopic = '';
+  state.flashcardMode = false;
+  state.quiz.isWrongOnly = false;
+  switchView('chapter');
+}
+
+// ==========================================
+// VIEW 2: CHAPTER WORKSPACE
+// ==========================================
+function renderChapterView() {
+  const ch = state.chapter;
+  const all = chapterQuestions(ch);
+  const ok = all.filter(q => state.progress.correctIds.has(q.id)).length;
+  const errQs = all.filter(q => state.progress.wrongIds.has(q.id));
+  const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
+
+  document.getElementById('chTitle').textContent = `${CHAPTER_META[ch].title}: ${CHAPTER_META[ch].subtitle}`;
+  document.getElementById('chMeta').textContent = `Tổng ${all.length} câu độc nhất · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`;
+  document.getElementById('chProgressFill').style.width = `${pct}%`;
+  document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
+
+  const btnWrong = document.getElementById('btnChapterWrong');
+  document.getElementById('chWrongCount').textContent = errQs.length;
+  btnWrong.disabled = errQs.length === 0;
+
+  // Chapter switch pills
+  document.getElementById('chapterSwitchPills').innerHTML = [1, 2, 3].map(c => `
+    <button class="ch-pill ${c === ch ? 'active' : ''}" data-sw-ch="${c}" type="button">Chương ${c}</button>
+  `).join('');
+  document.querySelectorAll('[data-sw-ch]').forEach(b => {
+    b.addEventListener('click', () => openChapter(Number(b.dataset.swCh), state.mode));
+  });
+
+  // Mode & Scope buttons
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === state.mode));
+  document.querySelectorAll('.scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === state.scope));
+
+  renderScopePicker(all);
+
+  if (state.mode === 'cram') {
+    document.getElementById('cramArea').classList.remove('hidden');
+    document.getElementById('quizArea').classList.add('hidden');
+    renderCramArea();
+  } else {
+    document.getElementById('cramArea').classList.add('hidden');
+    document.getElementById('quizArea').classList.remove('hidden');
+    if (!state.quiz.isWrongOnly) startChapterQuiz();
+    else renderQuizCard(document.getElementById('quizContainer'));
+  }
+}
+
+function renderScopePicker(all) {
+  const picker = document.getElementById('scopePicker');
+  if (state.scope === 'all') {
+    picker.classList.add('hidden');
+    return;
+  }
+  picker.classList.remove('hidden');
+
+  if (state.scope === 'stage') {
+    const nStages = Math.ceil(all.length / STAGE_SIZE);
+    if (state.selectedStage > nStages) state.selectedStage = 1;
+    picker.innerHTML = Array.from({ length: nStages }, (_, i) => {
+      const s = i + 1;
+      const slice = all.slice(i * STAGE_SIZE, (i + 1) * STAGE_SIZE);
+      const done = slice.filter(q => state.progress.correctIds.has(q.id)).length;
+      return `<button class="pick-chip ${s === state.selectedStage ? 'active' : ''}" data-pick-stage="${s}" type="button">
+        Chặng ${s} (${i * STAGE_SIZE + 1}–${i * STAGE_SIZE + slice.length}) <small>${done}/${slice.length}</small>
+      </button>`;
+    }).join('');
+    picker.querySelectorAll('[data-pick-stage]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.selectedStage = Number(b.dataset.pickStage);
+        state.quiz.isWrongOnly = false;
+        state.fcIndex = 0;
+        renderChapterView();
+      });
+    });
+  } else if (state.scope === 'topic') {
+    const topicMap = new Map();
+    for (const q of all) {
+      if (!topicMap.has(q.topicId)) topicMap.set(q.topicId, { id: q.topicId, name: q.topic, count: 0, ok: 0 });
+      const t = topicMap.get(q.topicId);
+      t.count++;
+      if (state.progress.correctIds.has(q.id)) t.ok++;
+    }
+    const topics = [...topicMap.values()];
+    if (!state.selectedTopic || !topicMap.has(state.selectedTopic)) state.selectedTopic = topics[0]?.id || '';
+    picker.innerHTML = topics.map(t => `
+      <button class="pick-chip ${t.id === state.selectedTopic ? 'active' : ''}" data-pick-topic="${t.id}" type="button">
+        ${esc(t.id)} ${esc(t.name)} <small>${t.ok}/${t.count}</small>
+      </button>
+    `).join('');
+    picker.querySelectorAll('[data-pick-topic]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.selectedTopic = b.dataset.pickTopic;
+        state.quiz.isWrongOnly = false;
+        state.fcIndex = 0;
+        renderChapterView();
+      });
+    });
+  }
+}
+
+// CRAM MODE (HỌC VẸT)
+function getFilteredCramList(baseList) {
+  const kw = document.getElementById('cramSearch').value.trim().toLowerCase();
+  const onlyCorr = document.getElementById('cramOnlyCorrected').checked;
+  const hideMem = document.getElementById('cramHideMemorized').checked;
+  return baseList.filter(q => {
+    if (onlyCorr && !q.corrected) return false;
+    if (hideMem && state.progress.memorizedIds.has(q.id)) return false;
+    if (kw) {
+      const ansText = q.answer.map(a => q.options[a.charCodeAt(0) - 65] || '').join(' ');
+      const hay = `${q.question} ${ansText} ${(q.keywords || []).join(' ')} ${q.topic}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCramArea() {
+  const base = getScopedChapterQuestions();
+  const list = getFilteredCramList(base);
+  document.getElementById('cramCountInfo').textContent = `Hiển thị ${list.length} / ${base.length} câu (chỉ hiện câu hỏi + đáp án đúng + từ khóa neo trí nhớ)`;
+  document.getElementById('btnToggleFlashcard').textContent = state.flashcardMode ? 'Xem dạng Danh sách' : 'Chế độ Thẻ lật';
+
+  const listEl = document.getElementById('cramList');
+  const fcEl = document.getElementById('flashcardBox');
+
+  if (!list.length) {
+    listEl.classList.remove('hidden');
+    fcEl.classList.add('hidden');
+    listEl.innerHTML = `<div class="empty-state">Không có câu nào khớp bộ lọc hiện tại.</div>`;
+    return;
+  }
+
+  if (state.flashcardMode) {
+    listEl.classList.add('hidden');
+    fcEl.classList.remove('hidden');
+    renderFlashcard(list, fcEl);
+  } else {
+    fcEl.classList.add('hidden');
+    listEl.classList.remove('hidden');
+    listEl.innerHTML = list.map((q, idx) => renderCramCardHTML(q, idx + 1)).join('');
+    bindMemorizeButtons(listEl, () => renderCramArea());
+  }
+}
+
+function renderCramCardHTML(q, num) {
+  const isMem = state.progress.memorizedIds.has(q.id);
+  const ansTexts = q.answer.map(a => q.options[a.charCodeAt(0) - 65] || a);
+  const kws = (q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('');
+  return `
+    <article class="cram-card ${isMem ? 'memorized' : ''}">
+      <div class="cram-meta">
+        <div>
+          <span class="tag">#${num} · ${esc(q.topicId)}</span>
+          <span class="tag">${esc(q.topic)}</span>
+          ${q.page ? `<span class="tag tag-page">${esc(q.page)}</span>` : ''}
+          ${q.corrected ? `<span class="tag tag-corrected">Đã đính chính từ PDF gốc</span>` : ''}
+        </div>
+        <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
+          ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+        </button>
+      </div>
+      <p class="cram-q">${esc(q.question)}</p>
+      <div class="cram-ans">✓ ${ansTexts.map(esc).join(' &nbsp;|&nbsp; ')}</div>
+      <div class="kw-row">${kws}</div>
+      ${q.corrected && q.explanation ? `<div class="corr-note"><strong>Lưu ý đính chính:</strong> ${esc(q.explanation)}</div>` : ''}
+    </article>
+  `;
+}
+
+function bindMemorizeButtons(container, onUpdate) {
+  container.querySelectorAll('[data-mem]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.mem;
+      if (state.progress.memorizedIds.has(id)) state.progress.memorizedIds.delete(id);
+      else state.progress.memorizedIds.add(id);
+      saveProgress();
+      onUpdate();
+    });
+  });
+}
+
+function renderFlashcard(list, container) {
+  if (state.fcIndex >= list.length) state.fcIndex = 0;
+  if (state.fcIndex < 0) state.fcIndex = list.length - 1;
+  const q = list[state.fcIndex];
+  const ansTexts = q.answer.map(a => q.options[a.charCodeAt(0) - 65] || a);
+  const isMem = state.progress.memorizedIds.has(q.id);
+
+  container.innerHTML = `
+    <div class="fc-card">
+      <div>
+        <div class="cram-meta">
+          <span class="tag">Thẻ ${state.fcIndex + 1} / ${list.length} · ${esc(q.topicId)}</span>
+          <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
+            ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+          </button>
+        </div>
+        <p class="quiz-stem">${esc(q.question)}</p>
+      </div>
+      <div>
+        ${state.fcRevealed ? `
+          <div class="cram-ans">✓ ${ansTexts.map(esc).join(' | ')}</div>
+          <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
+          ${q.corrected && q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+        ` : `
+          <button class="btn-primary" id="btnRevealFc" type="button" style="width:100%">Hiện đáp án & Từ khóa</button>
+        `}
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="btn-outline" id="btnFcPrev" type="button">← Thẻ trước</button>
+      <button class="btn-primary" id="btnFcNext" type="button">Thẻ tiếp →</button>
+    </div>
+  `;
+
+  bindMemorizeButtons(container, () => renderFlashcard(list, container));
+  const rev = document.getElementById('btnRevealFc');
+  if (rev) rev.addEventListener('click', () => { state.fcRevealed = true; renderFlashcard(list, container); });
+  document.getElementById('btnFcPrev').addEventListener('click', () => { state.fcIndex--; state.fcRevealed = false; renderFlashcard(list, container); });
+  document.getElementById('btnFcNext').addEventListener('click', () => { state.fcIndex++; state.fcRevealed = false; renderFlashcard(list, container); });
+}
+
+// QUIZ MODE (LUYỆN TRẮC NGHIỆM)
+function startChapterQuiz(customList = null, title = '') {
+  const base = customList || getScopedChapterQuestions();
+  const shuffleQ = document.getElementById('optShuffleQ').checked;
+  state.quiz = {
+    list: shuffleQ ? shuffleArray(base) : base.slice(),
+    index: 0,
+    answered: new Map(),
+    multiTemp: new Set(),
+    isWrongOnly: Boolean(customList),
+    title,
+  };
+  renderQuizCard(document.getElementById('quizContainer'));
+}
+
+function updateQuizScoreBadge() {
+  const total = state.quiz.answered.size;
+  let ok = 0;
+  for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+  const badge = document.getElementById('quizScoreBadge');
+  if (badge) badge.textContent = `${ok}/${total} đúng`;
+}
+
+function renderQuizCard(container, onFinishCustom = null) {
+  updateQuizScoreBadge();
+  const list = state.quiz.list;
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">Không có câu hỏi nào trong phạm vi đã chọn.</div>`;
+    return;
+  }
+
+  if (state.quiz.index >= list.length) {
+    let ok = 0;
+    for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+    container.innerHTML = `
+      <div class="exam-hero-card">
+        <h2>Hoàn thành lượt luyện tập!</h2>
+        <p class="muted">Bạn trả lời đúng <strong>${ok} / ${list.length}</strong> câu (${Math.round((ok / list.length) * 100)}%).</p>
+        <button class="btn-primary" id="btnQuizDoneRestart" type="button">Làm lại lượt này</button>
+      </div>
+    `;
+    document.getElementById('btnQuizDoneRestart').addEventListener('click', () => {
+      if (onFinishCustom) onFinishCustom();
+      else startChapterQuiz();
+    });
+    return;
+  }
+
+  const q = list[state.quiz.index];
+  const smartShuffle = document.getElementById('optShuffleOpts') ? document.getElementById('optShuffleOpts').checked : true;
+  const prev = state.quiz.answered.get(q.id);
+  const opts = prev ? prev.opts : buildOptionsForQuestion(q, smartShuffle);
+  if (!prev) {
+    // cache displayed option order while user interacts with this question
+    if (!q._cachedOptsKey || q._cachedOptsKey !== `${state.quiz.index}-${smartShuffle}`) {
+      q._cachedOpts = opts;
+      q._cachedOptsKey = `${state.quiz.index}-${smartShuffle}`;
+    }
+  }
+  const displayOpts = prev ? prev.opts : q._cachedOpts;
+  const isMulti = q.answer.length > 1;
+  const lockedNoShuffle = smartShuffle && hasReferenceOption(q.options);
+
+  container.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <div>
+          <strong>Câu ${state.quiz.index + 1} / ${list.length}</strong>
+          <span class="tag">${esc(q.topicId)} · ${esc(q.topic)}</span>
+          ${q.corrected ? `<span class="tag tag-corrected">Đã đính chính</span>` : ''}
+          ${lockedNoShuffle ? `<span class="tag">Giữ thứ tự đáp án</span>` : ''}
+        </div>
+        <span class="tag tag-page">${esc(q.page || '')}</span>
+      </div>
+
+      ${isMulti ? `<div class="multi-hint">Câu có ${q.answer.length} đáp án đúng — chọn đủ rồi bấm Kiểm tra</div>` : ''}
+      <p class="quiz-stem">${esc(q.question)}</p>
+
+      <div class="options-list">
+        ${displayOpts.map((o, idx) => {
+          const dispLetter = String.fromCharCode(65 + idx);
+          let cls = 'opt-btn';
+          if (prev) {
+            const isRight = q.answer.includes(o.origLetter);
+            const isPicked = prev.chosen.includes(o.origLetter);
+            if (isRight) cls += ' correct';
+            else if (isPicked) cls += ' wrong';
+          } else if (isMulti && state.quiz.multiTemp.has(o.origLetter)) {
+            cls += ' selected';
+          }
+          return `
+            <button class="${cls}" data-orig="${o.origLetter}" ${prev ? 'disabled' : ''} type="button">
+              <span class="opt-letter">${dispLetter}</span>
+              <span>${esc(o.text)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${isMulti && !prev ? `
+        <div style="margin-top:12px">
+          <button class="btn-primary" id="btnCheckMulti" type="button" ${state.quiz.multiTemp.size === 0 ? 'disabled' : ''}>Kiểm tra đáp án</button>
+        </div>
+      ` : ''}
+
+      ${prev ? `
+        <div class="feedback-box ${prev.isCorrect ? 'ok' : 'err'}">
+          <strong>${prev.isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng — Đã lưu vào danh sách Câu sai.'}</strong>
+          ${q.explanation ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(q.explanation)}</div>` : ''}
+          <div class="kw-row" style="margin-top:8px">
+            ${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="quiz-nav-row">
+        <button class="btn-outline btn-sm" id="btnQuizPrev" ${state.quiz.index === 0 ? 'disabled' : ''} type="button">← Câu trước</button>
+        <button class="btn-primary btn-sm" id="btnQuizNext" type="button">${state.quiz.index === list.length - 1 ? 'Xem tổng kết' : 'Câu tiếp →'}</button>
+      </div>
+    </div>
+  `;
+
+  if (!prev) {
+    container.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const orig = btn.dataset.orig;
+        if (isMulti) {
+          if (state.quiz.multiTemp.has(orig)) state.quiz.multiTemp.delete(orig);
+          else state.quiz.multiTemp.add(orig);
+          renderQuizCard(container, onFinishCustom);
+        } else {
+          submitQuizAnswer(q, [orig], displayOpts, container, onFinishCustom);
+        }
+      });
+    });
+    const chk = document.getElementById('btnCheckMulti');
+    if (chk) {
+      chk.addEventListener('click', () => {
+        submitQuizAnswer(q, [...state.quiz.multiTemp], displayOpts, container, onFinishCustom);
+      });
+    }
+  }
+
+  document.getElementById('btnQuizPrev').addEventListener('click', () => {
+    if (state.quiz.index > 0) {
+      state.quiz.index--;
+      state.quiz.multiTemp.clear();
+      renderQuizCard(container, onFinishCustom);
+    }
+  });
+  document.getElementById('btnQuizNext').addEventListener('click', () => {
+    state.quiz.index++;
+    state.quiz.multiTemp.clear();
+    renderQuizCard(container, onFinishCustom);
+  });
+}
+
+function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom) {
+  const a = chosen.slice().sort().join(',');
+  const b = q.answer.slice().sort().join(',');
+  const isCorrect = a === b;
+  state.quiz.answered.set(q.id, { chosen, isCorrect, opts: displayOpts });
+  state.quiz.multiTemp.clear();
+  recordResult(q.id, isCorrect);
+  // Update chapter header progress live if in chapter view
+  if (state.view === 'chapter') {
+    const all = chapterQuestions(state.chapter);
+    const ok = all.filter(x => state.progress.correctIds.has(x.id)).length;
+    const err = all.filter(x => state.progress.wrongIds.has(x.id)).length;
+    const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
+    document.getElementById('chMeta').textContent = `Tổng ${all.length} câu độc nhất · Đã làm đúng ${ok}/${all.length} · Đang sai ${err} câu`;
+    document.getElementById('chProgressFill').style.width = `${pct}%`;
+    document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
+    document.getElementById('chWrongCount').textContent = err;
+    document.getElementById('btnChapterWrong').disabled = err === 0;
+    renderScopePicker(all);
+  }
+  renderQuizCard(container, onFinishCustom);
+}
+
+// ==========================================
+// VIEW 3: GLOBAL WRONG REVIEW
+// ==========================================
+function renderWrongView() {
+  const wrongQs = state.questions.filter(q => state.progress.wrongIds.has(q.id));
+  const box = document.getElementById('wrongContent');
+  document.getElementById('btnWrongModeToggle').textContent = state.wrongAsCram ? '✍️ Chuyển sang Làm lại trắc nghiệm' : '⚡ Xem dạng Học vẹt';
+
+  if (!wrongQs.length) {
+    box.innerHTML = `<div class="empty-state"><h3>Danh sách câu sai đang trống!</h3><p>Các câu bạn trả lời sai khi luyện tập hoặc thi thử sẽ tự động xuất hiện ở đây.</p></div>`;
+    return;
+  }
+
+  if (state.wrongAsCram) {
+    box.innerHTML = `<div class="cram-list">${wrongQs.map((q, i) => renderCramCardHTML(q, i + 1)).join('')}</div>`;
+    bindMemorizeButtons(box, () => renderWrongView());
+  } else {
+    state.quiz = {
+      list: shuffleArray(wrongQs),
+      index: 0,
+      answered: new Map(),
+      multiTemp: new Set(),
+      isWrongOnly: true,
+      title: 'Ôn câu sai tổng hợp',
+    };
+    renderQuizCard(box, () => renderWrongView());
+  }
+}
+
+// ==========================================
+// VIEW 4: MOCK EXAM 50Q / 45M
+// ==========================================
+function renderExamView() {
+  if (state.exam.active) {
+    document.getElementById('examLobby').classList.add('hidden');
+    document.getElementById('examResult').classList.add('hidden');
+    document.getElementById('examRunning').classList.remove('hidden');
+    return;
+  }
+  document.getElementById('examLobby').classList.remove('hidden');
+  document.getElementById('examRunning').classList.add('hidden');
+  document.getElementById('examResult').classList.add('hidden');
+
+  const hist = state.progress.examHistory;
+  const hBox = document.getElementById('examHistoryBox');
+  if (!hist.length) {
+    hBox.innerHTML = '';
+  } else {
+    hBox.innerHTML = `
+      <h3 style="margin:0 0 8px;font-size:15px">Lịch sử thi thử gần đây</h3>
+      ${hist.map(h => `
+        <div class="history-item">
+          <span>${esc(h.date)} · Thời gian: ${esc(h.duration)}</span>
+          <strong>${h.score.toFixed(1)} điểm (${h.correct}/${h.total})</strong>
+        </div>
+      `).join('')}
+    `;
+  }
+}
+
+function startMockExam() {
+  const c1 = shuffleArray(chapterQuestions(1)).slice(0, 10);
+  const c2 = shuffleArray(chapterQuestions(2)).slice(0, 26);
+  const c3 = shuffleArray(chapterQuestions(3)).slice(0, 14);
+  const list = shuffleArray([...c1, ...c2, ...c3]);
+
+  const optsMap = new Map();
+  for (const q of list) optsMap.set(q.id, buildOptionsForQuestion(q, true));
+
+  if (state.exam.timerId) clearInterval(state.exam.timerId);
+  state.exam = {
+    active: true,
+    list,
+    optsMap,
+    index: 0,
+    answers: new Map(),
+    flags: new Set(),
+    secondsLeft: 45 * 60,
+    timerId: setInterval(tickExamTimer, 1000),
+  };
+
+  document.getElementById('examLobby').classList.add('hidden');
+  document.getElementById('examResult').classList.add('hidden');
+  document.getElementById('examRunning').classList.remove('hidden');
+  updateExamTimerUI();
+  renderExamQuestion();
+}
+
+function tickExamTimer() {
+  state.exam.secondsLeft--;
+  updateExamTimerUI();
+  if (state.exam.secondsLeft <= 0) {
+    finishMockExam();
+  }
+}
+
+function updateExamTimerUI() {
+  const m = Math.floor(Math.max(0, state.exam.secondsLeft) / 60);
+  const s = Math.max(0, state.exam.secondsLeft) % 60;
+  const el = document.getElementById('examTimer');
+  el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  el.classList.toggle('urgent', state.exam.secondsLeft < 300);
+}
+
+function renderExamQuestion() {
+  const { list, index, answers, flags, optsMap } = state.exam;
+  const q = list[index];
+  const opts = optsMap.get(q.id);
+  const picked = answers.get(q.id) || new Set();
+  const isMulti = q.answer.length > 1;
+  const isFlagged = flags.has(q.id);
+
+  let answeredCount = 0;
+  for (const s of answers.values()) if (s.size > 0) answeredCount++;
+  document.getElementById('examAnsweredText').textContent = `Đã làm: ${answeredCount} / ${list.length}`;
+
+  const box = document.getElementById('examQuestionBox');
+  box.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <div>
+          <strong>Câu ${index + 1} / ${list.length}</strong>
+          <span class="tag">Chương ${q.chapter}</span>
+        </div>
+        <button class="btn-outline btn-sm" id="btnExamFlag" type="button">
+          ${isFlagged ? '🚩 Đã gắn cờ' : '🏳 Gắn cờ xem lại'}
+        </button>
+      </div>
+      ${isMulti ? `<div class="multi-hint">Chọn ${q.answer.length} đáp án đúng</div>` : ''}
+      <p class="quiz-stem">${esc(q.question)}</p>
+      <div class="options-list">
+        ${opts.map((o, idx) => {
+          const dispLetter = String.fromCharCode(65 + idx);
+          const sel = picked.has(o.origLetter);
+          return `
+            <button class="opt-btn ${sel ? 'selected' : ''}" data-eopt="${o.origLetter}" type="button">
+              <span class="opt-letter">${dispLetter}</span>
+              <span>${esc(o.text)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <div class="quiz-nav-row">
+        <button class="btn-outline btn-sm" id="btnExamPrev" ${index === 0 ? 'disabled' : ''} type="button">← Câu trước</button>
+        <button class="btn-primary btn-sm" id="btnExamNext" ${index === list.length - 1 ? 'disabled' : ''} type="button">Câu tiếp →</button>
+      </div>
+    </div>
+  `;
+
+  box.querySelectorAll('[data-eopt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lettr = btn.dataset.eopt;
+      const cur = new Set(answers.get(q.id) || []);
+      if (isMulti) {
+        if (cur.has(lettr)) cur.delete(lettr);
+        else cur.add(lettr);
+      } else {
+        cur.clear();
+        cur.add(lettr);
+      }
+      answers.set(q.id, cur);
+      renderExamQuestion();
+    });
+  });
+
+  document.getElementById('btnExamFlag').addEventListener('click', () => {
+    if (flags.has(q.id)) flags.delete(q.id);
+    else flags.add(q.id);
+    renderExamQuestion();
+  });
+  document.getElementById('btnExamPrev').addEventListener('click', () => { state.exam.index--; renderExamQuestion(); });
+  document.getElementById('btnExamNext').addEventListener('click', () => { state.exam.index++; renderExamQuestion(); });
+
+  // Sidebar grid
+  const nav = document.getElementById('examNavGrid');
+  nav.innerHTML = list.map((item, i) => {
+    const done = (answers.get(item.id)?.size || 0) > 0;
+    const flg = flags.has(item.id);
+    const cls = ['enav-btn', done ? 'done' : '', i === index ? 'cur' : '', flg ? 'flagged' : ''].join(' ');
+    return `<button class="${cls}" data-jump="${i}" type="button">${i + 1}</button>`;
+  }).join('');
+  nav.querySelectorAll('[data-jump]').forEach(b => {
+    b.addEventListener('click', () => { state.exam.index = Number(b.dataset.jump); renderExamQuestion(); });
+  });
+}
+
+function finishMockExam() {
+  if (state.exam.timerId) clearInterval(state.exam.timerId);
+  state.exam.active = false;
+  const { list, answers, optsMap, secondsLeft } = state.exam;
+
+  const used = 45 * 60 - Math.max(0, secondsLeft);
+  const durStr = `${Math.floor(used / 60)}p ${used % 60}s`;
+
+  let correct = 0;
+  const chStats = { 1: { ok: 0, n: 0 }, 2: { ok: 0, n: 0 }, 3: { ok: 0, n: 0 } };
+  const wrongItems = [];
+
+  for (const q of list) {
+    chStats[q.chapter].n++;
+    const picked = [...(answers.get(q.id) || [])].sort().join(',');
+    const expected = q.answer.slice().sort().join(',');
+    const ok = picked === expected;
+    recordResult(q.id, ok);
+    if (ok) {
+      correct++;
+      chStats[q.chapter].ok++;
+    } else {
+      wrongItems.push({ q, picked: [...(answers.get(q.id) || [])], opts: optsMap.get(q.id) });
+    }
+  }
+
+  const score = (correct / list.length) * 10;
+  state.progress.examHistory.unshift({
+    date: new Date().toLocaleString('vi-VN'),
+    duration: durStr,
+    correct,
+    total: list.length,
+    score,
+  });
+  saveProgress();
+
+  document.getElementById('examRunning').classList.add('hidden');
+  const res = document.getElementById('examResult');
+  res.classList.remove('hidden');
+
+  res.innerHTML = `
+    <div class="exam-hero-card" style="margin-bottom:18px">
+      <span class="badge-pill">KẾT QUẢ THI THỬ</span>
+      <h1 style="font-size:34px;color:var(--primary)">${score.toFixed(1)} / 10</h1>
+      <p class="muted">Đúng <strong>${correct}/${list.length}</strong> câu · Thời gian làm bài: <strong>${durStr}</strong></p>
+      <div class="exam-specs">
+        <div><strong>${chStats[1].ok}/${chStats[1].n}</strong><span>Chương 1</span></div>
+        <div><strong>${chStats[2].ok}/${chStats[2].n}</strong><span>Chương 2</span></div>
+        <div><strong>${chStats[3].ok}/${chStats[3].n}</strong><span>Chương 3</span></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" id="btnExamAgain" type="button">Thi đề mới (50 câu)</button>
+        <button class="btn-outline" id="btnExamToWrong" type="button">Ôn lại các câu sai</button>
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 10px">Chi tiết ${wrongItems.length} câu làm sai / bỏ trống</h3>
+    <div class="cram-list">
+      ${wrongItems.length === 0 ? `<div class="empty-state">Xuất sắc! Bạn đúng tuyệt đối 50/50 câu!</div>` :
+        wrongItems.map(({ q, picked }, i) => {
+          const rightTexts = q.answer.map(a => q.options[a.charCodeAt(0) - 65]);
+          const pickedTexts = picked.length ? picked.map(a => q.options[a.charCodeAt(0) - 65]) : ['(Bỏ trống)'];
+          return `
+            <article class="cram-card">
+              <div class="cram-meta"><span class="tag">Sai #${i + 1} · Chương ${q.chapter} · ${esc(q.topicId)}</span><span class="tag tag-page">${esc(q.page || '')}</span></div>
+              <p class="cram-q">${esc(q.question)}</p>
+              <div class="feedback-box err" style="margin:0 0 8px"><strong>Bạn chọn:</strong> ${pickedTexts.map(esc).join(' | ')}</div>
+              <div class="cram-ans">✓ Đáp án đúng: ${rightTexts.map(esc).join(' | ')}</div>
+              <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
+            </article>
+          `;
+        }).join('')
+      }
+    </div>
+  `;
+
+  document.getElementById('btnExamAgain').addEventListener('click', startMockExam);
+  document.getElementById('btnExamToWrong').addEventListener('click', () => switchView('wrong'));
+}
+
+// ==========================================
+// VIEW 5: CHEAT SHEET
+// ==========================================
+function renderCheatSheet() {
+  document.querySelectorAll('.cheat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.cheatTab));
+  const kw = document.getElementById('cheatSearch').value.trim().toLowerCase();
+  const body = document.getElementById('cheatBody');
+
+  if (state.cheatTab === 'stances') {
+    const rows = CHEAT_STANCES.filter(r => !kw || `${r.stance} ${r.cues} ${r.example}`.toLowerCase().includes(kw));
+    body.innerHTML = `
+      <div class="cheat-table-wrap">
+        <table class="cheat-table">
+          <thead><tr><th>Lập trường triết học</th><th>Dấu hiệu nhận diện (Từ khóa)</th><th>Ví dụ / Đại biểu</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td><strong>${esc(r.stance)}</strong></td><td>${esc(r.cues)}</td><td>${esc(r.example)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } else if (state.cheatTab === 'works') {
+    const rows = CHEAT_WORKS.filter(r => !kw || `${r.author} ${r.work} ${r.key}`.toLowerCase().includes(kw));
+    body.innerHTML = `
+      <div class="cheat-table-wrap">
+        <table class="cheat-table">
+          <thead><tr><th>Tác giả</th><th>Tác phẩm kinh điển</th><th>Nội dung / Câu trích cốt lõi</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td><strong>${esc(r.author)}</strong></td><td>${esc(r.work)}</td><td>${esc(r.key)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } else if (state.cheatTab === 'formulas') {
+    const rows = CHEAT_FORMULAS.filter(r => !kw || `${r.group} ${r.content}`.toLowerCase().includes(kw));
+    body.innerHTML = `
+      <div class="cheat-table-wrap">
+        <table class="cheat-table">
+          <thead><tr><th>Mục kiến thức cốt lõi</th><th>Tóm tắt ghi nhớ nhanh</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td><strong>${esc(r.group)}</strong></td><td>${esc(r.content)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } else if (state.cheatTab === 'corrected') {
+    const corr = state.questions.filter(q => q.corrected && (!kw || `${q.question} ${q.explanation || ''}`.toLowerCase().includes(kw)));
+    body.innerHTML = `
+      <div class="cram-list">
+        ${corr.map((q, i) => {
+          const right = q.answer.map(a => `${a}. ${q.options[a.charCodeAt(0) - 65]}`).join(' | ');
+          const orig = (q.originalAnswer || []).map(a => `${a}. ${q.options[a.charCodeAt(0) - 65]}`).join(' | ');
+          return `
+            <article class="cram-card">
+              <div class="cram-meta">
+                <span class="tag">#${i + 1} · Chương ${q.chapter} · ${esc(q.topicId)} · Câu gốc ${q.rawNum}</span>
+                <span class="tag tag-page">${esc(q.page || '')}</span>
+              </div>
+              <p class="cram-q">${esc(q.question)}</p>
+              <div class="feedback-box err" style="margin:0 0 8px"><strong>PDF gốc sai:</strong> ${esc(orig)}</div>
+              <div class="cram-ans">✓ Đáp án chuẩn giáo trình: ${esc(right)}</div>
+              ${q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+            </article>
+          `;
+        }).join('')}
+      </div>`;
+  }
+}
+
+// ==========================================
+// INIT & EVENT BINDING
+// ==========================================
+function bindEvents() {
+  document.getElementById('btnHomeLogo').addEventListener('click', () => switchView('home'));
+  document.querySelectorAll('.nav-btn, .mnav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.goto));
+  });
+  document.getElementById('btnBackHome').addEventListener('click', () => switchView('home'));
+
+  document.getElementById('btnResetProgress').addEventListener('click', () => {
+    if (confirm('Xóa toàn bộ tiến độ đúng/sai và danh sách đã thuộc?')) {
+      state.progress = { correctIds: new Set(), wrongIds: new Set(), memorizedIds: new Set(), examHistory: [] };
+      saveProgress();
+      renderHome();
+    }
+  });
+
+  document.querySelectorAll('.mode-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      state.mode = t.dataset.mode;
+      state.quiz.isWrongOnly = false;
+      renderChapterView();
+    });
+  });
+
+  document.querySelectorAll('.scope-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      state.scope = b.dataset.scope;
+      state.quiz.isWrongOnly = false;
+      state.fcIndex = 0;
+      renderChapterView();
+    });
+  });
+
+  document.getElementById('btnChapterWrong').addEventListener('click', () => {
+    const errQs = chapterQuestions(state.chapter).filter(q => state.progress.wrongIds.has(q.id));
+    if (!errQs.length) return;
+    state.mode = 'quiz';
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === 'quiz'));
+    document.getElementById('cramArea').classList.add('hidden');
+    document.getElementById('quizArea').classList.remove('hidden');
+    startChapterQuiz(errQs, `Câu sai Chương ${state.chapter}`);
+  });
+
+  document.getElementById('cramSearch').addEventListener('input', () => { state.fcIndex = 0; renderCramArea(); });
+  document.getElementById('cramOnlyCorrected').addEventListener('change', () => { state.fcIndex = 0; renderCramArea(); });
+  document.getElementById('cramHideMemorized').addEventListener('change', () => { state.fcIndex = 0; renderCramArea(); });
+  document.getElementById('btnToggleFlashcard').addEventListener('click', () => {
+    state.flashcardMode = !state.flashcardMode;
+    state.fcIndex = 0;
+    state.fcRevealed = false;
+    renderCramArea();
+  });
+
+  document.getElementById('optShuffleQ').addEventListener('change', () => startChapterQuiz());
+  document.getElementById('optShuffleOpts').addEventListener('change', () => renderQuizCard(document.getElementById('quizContainer')));
+  document.getElementById('btnRestartQuiz').addEventListener('click', () => startChapterQuiz());
+
+  document.getElementById('btnWrongModeToggle').addEventListener('click', () => {
+    state.wrongAsCram = !state.wrongAsCram;
+    renderWrongView();
+  });
+  document.getElementById('btnClearWrong').addEventListener('click', () => {
+    if (confirm('Xóa toàn bộ danh sách câu sai?')) {
+      state.progress.wrongIds.clear();
+      saveProgress();
+      renderWrongView();
+    }
+  });
+
+  document.getElementById('btnStartExam').addEventListener('click', startMockExam);
+  document.getElementById('btnSubmitExam').addEventListener('click', () => {
+    if (confirm('Bạn chắc chắn muốn nộp bài thi thử ngay bây giờ?')) finishMockExam();
+  });
+
+  document.querySelectorAll('.cheat-tab').forEach(t => {
+    t.addEventListener('click', () => { state.cheatTab = t.dataset.tab; renderCheatSheet(); });
+  });
+  document.getElementById('cheatSearch').addEventListener('input', renderCheatSheet);
+}
+
+async function init() {
+  bindEvents();
+  try {
+    const res = await fetch('./questions.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    state.questions = data;
+    for (const q of data) state.byId.set(q.id, q);
+
+    const c1 = chapterQuestions(1).length;
+    const c2 = chapterQuestions(2).length;
+    const c3 = chapterQuestions(3).length;
+    document.getElementById('headerSubtitle').textContent = `${data.length} câu tinh gọn (C1: ${c1} · C2: ${c2} · C3: ${c3})`;
+    document.getElementById('loadingBox').classList.add('hidden');
+    updateWrongBadges();
+    switchView('home');
+  } catch (err) {
+    document.getElementById('loadingBox').innerHTML = `
+      <div class="empty-state">
+        <h3>Không nạp được <code>questions.json</code></h3>
+        <p>Lỗi: ${esc(err.message)}. Hãy mở trang qua local HTTP server (ví dụ <code>python -m http.server 8080</code>).</p>
+      </div>
+    `;
+  }
+}
+
+init();

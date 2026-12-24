@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Ôn Thi Triết Học Mác - Lênin | Học Từng Chương & Học Vẹt Cấp Tốc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btnHomeLogo" type="button">
+        <span class="brand-badge">MLN</span>
+        <span class="brand-text">
+          <strong>Triết Học Mác - Lênin</strong>
+          <small id="headerSubtitle">Đang tải bộ câu hỏi...</small>
+        </span>
+      </button>
+
+      <nav class="topnav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" type="button">Học theo chương</button>
+        <button class="nav-btn" data-view="wrong" type="button">
+          Câu sai <span class="pill-count pill-danger" id="navWrongCount">0</span>
+        </button>
+        <button class="nav-btn" data-view="exam" type="button">Thi thử 50 câu</button>
+        <button class="nav-btn" data-view="cheatsheet" type="button">Tra nhanh</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="appRoot">
+    <div class="loading-box" id="loadingBox">
+      <div class="spinner"></div>
+      <p>Đang nạp dữ liệu từ <code>questions.json</code>...</p>
+    </div>
+
+    <!-- VIEW 1: HOME (3 CHAPTER CARDS) -->
+    <section id="view-home" class="view hidden">
+      <div class="hero">
+        <div class="hero-main">
+          <h1>Ôn thi tinh gọn — Chuẩn giáo trình 3 Chương</h1>
+          <p class="hero-desc">
+            Toàn bộ câu hỏi đã được sàng lọc khử trùng lặp, đối chiếu từng trang giáo trình và tự động đính chính đáp án sai. Chọn chương bên dưới để <strong>Học vẹt lướt nhanh</strong> hoặc <strong>Luyện trắc nghiệm</strong>.
+          </p>
+        </div>
+        <div class="hero-stats" id="globalStats"></div>
+      </div>
+
+      <div class="section-head">
+        <h2>Chọn chương học</h2>
+        <button class="btn-ghost btn-sm" id="btnResetProgress" type="button">Xóa tiến độ học</button>
+      </div>
+
+      <div class="chapter-grid" id="chapterGrid"></div>
+
+      <div class="quick-actions-grid">
+        <button class="quick-card quick-danger" data-goto="wrong" type="button">
+          <div class="quick-icon">↺</div>
+          <div class="quick-body">
+            <h3>Làm lại câu sai (3 chương)</h3>
+            <p id="homeWrongSummary">Chưa có câu sai nào.</p>
+          </div>
+          <span class="quick-arrow">→</span>
+        </button>
+        <button class="quick-card quick-primary" data-goto="exam" type="button">
+          <div class="quick-icon">⏱</div>
+          <div class="quick-body">
+            <h3>Thi thử 50 câu (45 phút)</h3>
+            <p>Trộn đều cả 3 chương, bấm giờ & chấm điểm chi tiết</p>
+          </div>
+          <span class="quick-arrow">→</span>
+        </button>
+        <button class="quick-card quick-accent" data-goto="cheatsheet" type="button">
+          <div class="quick-icon">⚡</div>
+          <div class="quick-body">
+            <h3>Bảng tra nhanh Từ khóa & Tác phẩm</h3>
+            <p>Tác giả – Tác phẩm – Câu trích & Dấu hiệu nhận diện lập trường</p>
+          </div>
+          <span class="quick-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CHAPTER WORKSPACE -->
+    <section id="view-chapter" class="view hidden">
+      <div class="chapter-header">
+        <div class="chapter-header-top">
+          <button class="btn-ghost btn-sm" id="btnBackHome" type="button">← Tất cả chương</button>
+          <div class="chapter-switch-pills" id="chapterSwitchPills"></div>
+        </div>
+        <div class="chapter-title-row">
+          <div>
+            <h1 id="chTitle">Chương 1</h1>
+            <p id="chMeta" class="muted"></p>
+          </div>
+          <button class="btn-danger-outline btn-sm" id="btnChapterWrong" type="button">
+            Làm lại câu sai chương này (<span id="chWrongCount">0</span>)
+          </button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="chProgressFill"></div></div>
+          <span class="progress-label" id="chProgressText">0 / 0</span>
+        </div>
+      </div>
+
+      <!-- Mode + Scope Toolbar -->
+      <div class="toolbar-card">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="cram" type="button">⚡ Học vẹt (Lướt nhanh)</button>
+          <button class="mode-tab" data-mode="quiz" type="button">✍️ Luyện trắc nghiệm</button>
+        </div>
+
+        <div class="scope-tabs">
+          <button class="scope-btn active" data-scope="all" type="button">Toàn bộ chương</button>
+          <button class="scope-btn" data-scope="stage" type="button">Chặng 30 câu</button>
+          <button class="scope-btn" data-scope="topic" type="button">Theo mục kiến thức</button>
+        </div>
+
+        <div id="scopePicker" class="scope-picker hidden"></div>
+      </div>
+
+      <!-- CRAM MODE CONTAINER -->
+      <div id="cramArea" class="study-area">
+        <div class="subbar">
+          <input type="search" id="cramSearch" class="search-input" placeholder="Tìm nhanh câu hỏi, đáp án, từ khóa..." />
+          <div class="subbar-actions">
+            <label class="toggle-chip">
+              <input type="checkbox" id="cramOnlyCorrected" />
+              <span>Chỉ câu đã đính chính</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="cramHideMemorized" />
+              <span>Ẩn câu đã thuộc</span>
+            </label>
+            <button class="btn-outline btn-sm" id="btnToggleFlashcard" type="button">Chế độ Thẻ lật</button>
+          </div>
+        </div>
+        <div id="cramCountInfo" class="count-info"></div>
+        <div id="cramList" class="cram-list"></div>
+        <div id="flashcardBox" class="flashcard-box hidden"></div>
+      </div>
+
+      <!-- QUIZ MODE CONTAINER -->
+      <div id="quizArea" class="study-area hidden">
+        <div class="subbar">
+          <div class="subbar-actions">
+            <label class="toggle-chip">
+              <input type="checkbox" id="optShuffleQ" />
+              <span>Trộn thứ tự câu</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="optShuffleOpts" checked />
+              <span>Đảo đáp án thông minh</span>
+            </label>
+          </div>
+          <div class="subbar-actions">
+            <span class="quiz-score-badge" id="quizScoreBadge">0/0 đúng</span>
+            <button class="btn-outline btn-sm" id="btnRestartQuiz" type="button">Làm lại lượt này</button>
+          </div>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GLOBAL WRONG REVIEW -->
+    <section id="view-wrong" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>Làm lại câu sai (Tổng hợp 3 chương)</h1>
+          <p class="muted">Mọi câu trả lời sai được tự động lưu vào trình duyệt. Làm đúng câu nào sẽ tự động gỡ khỏi danh sách sai.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-outline btn-sm" id="btnWrongModeToggle" type="button">⚡ Xem dạng Học vẹt</button>
+          <button class="btn-ghost btn-sm" id="btnClearWrong" type="button">Xóa danh sách sai</button>
+        </div>
+      </div>
+      <div id="wrongContent"></div>
+    </section>
+
+    <!-- VIEW 4: MOCK EXAM 50Q / 45M -->
+    <section id="view-exam" class="view hidden">
+      <div id="examLobby" class="exam-lobby">
+        <div class="exam-hero-card">
+          <span class="badge-pill">MÔ PHỎNG PHÒNG THI</span>
+          <h1>Thi thử 50 câu — 45 phút</h1>
+          <p class="muted">Đề thi chọn ngẫu nhiên 50 câu phân bổ đều cả 3 chương (Chương 1: 10 câu, Chương 2: 26 câu, Chương 3: 14 câu — đúng tỷ trọng kiến thức giáo trình), đảo đáp án thông minh, chấm điểm thang 10 và tự động lưu các câu làm sai.</p>
+          <div class="exam-specs">
+            <div><strong>50</strong><span>Câu hỏi</span></div>
+            <div><strong>45:00</strong><span>Thời gian</span></div>
+            <div><strong>Thang 10</strong><span>0.2đ / câu</span></div>
+          </div>
+          <button class="btn-primary btn-lg" id="btnStartExam" type="button">Bắt đầu làm bài ngay</button>
+        </div>
+        <div id="examHistoryBox" class="exam-history"></div>
+      </div>
+
+      <div id="examRunning" class="hidden">
+        <div class="exam-sticky-bar">
+          <div class="exam-timer" id="examTimer">45:00</div>
+          <div class="exam-progress-text" id="examAnsweredText">Đã làm: 0 / 50</div>
+          <button class="btn-primary btn-sm" id="btnSubmitExam" type="button">Nộp bài</button>
+        </div>
+        <div class="exam-layout">
+          <div class="exam-main" id="examQuestionBox"></div>
+          <aside class="exam-sidebar">
+            <h4>Danh sách 50 câu</h4>
+            <div class="exam-nav-grid" id="examNavGrid"></div>
+            <div class="exam-legend">
+              <span><i class="dot dot-done"></i>Đã chọn</span>
+              <span><i class="dot dot-cur"></i>Đang xem</span>
+              <span><i class="dot dot-flag"></i>Gắn cờ</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="examResult" class="hidden"></div>
+    </section>
+
+    <!-- VIEW 5: CHEAT SHEET -->
+    <section id="view-cheatsheet" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>Bảng tra nhanh Từ khóa & Tác phẩm</h1>
+          <p class="muted">Tóm tắt cốt lõi chuẩn giáo trình để lướt nhanh 10 phút trước giờ vào phòng thi.</p>
+        </div>
+        <input type="search" id="cheatSearch" class="search-input" placeholder="Lọc nhanh tác giả, tác phẩm, lập trường..." />
+      </div>
+
+      <div class="cheat-tabs">
+        <button class="cheat-tab active" data-tab="stances" type="button">Nhận diện lập trường</button>
+        <button class="cheat-tab" data-tab="works" type="button">Tác giả – Tác phẩm – Câu trích</button>
+        <button class="cheat-tab" data-tab="formulas" type="button">Cấu trúc & Quy luật cốt lõi</button>
+        <button class="cheat-tab" data-tab="corrected" type="button">12 câu PDF gốc sai (Đã sửa)</button>
+      </div>
+
+      <div id="cheatBody" class="cheat-body"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="mnav-btn active" data-view="home" type="button"><span>📚</span><small>Chương</small></button>
+    <button class="mnav-btn" data-view="wrong" type="button"><span>↺</span><small>Câu sai (<b id="mWrongCount">0</b>)</small></button>
+    <button class="mnav-btn" data-view="exam" type="button"><span>⏱</span><small>Thi thử</small></button>
+    <button class="mnav-btn" data-view="cheatsheet" type="button"><span>⚡</span><small>Tra nhanh</small></button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
