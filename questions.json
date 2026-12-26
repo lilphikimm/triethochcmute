@@ -34,7 +34,8 @@
     "options": [
       "Thiên niên kỷ II. TCN",
       "Thế kỷ VIII – thế kỷ VI trước CN",
-      "Thế kỷ II sau CN"
+      "Thế kỷ II sau CN",
+      "Thế kỷ XV – thế kỷ XVI sau CN"
     ],
     "answer": [
       "B"
@@ -57,7 +58,8 @@
     "options": [
       "Xã hội phân chia thành giai cấp",
       "Xuất hiện tầng lớp lao động trí óc",
-      "Tư duy của con người đạt trình độ tư duy khái quát cao và xuất hiện tầng lớp lao động trí óc có khả năng hệ thống tri thức của con người"
+      "Tư duy của con người đạt trình độ tư duy khái quát cao và xuất hiện tầng lớp lao động trí óc có khả năng hệ thống tri thức của con người",
+      "Con người biết chế tạo công cụ bằng kim loại và mở rộng giao thương"
     ],
     "answer": [
       "C"
@@ -152,7 +154,8 @@
     "options": [
       "Như một chỉnh thể thống nhất",
       "Như một đối tượng vật chất cụ thể",
-      "Như một hệ đối tượng vật chất nhất định"
+      "Như một hệ đối tượng vật chất nhất định",
+      "Như tổng hợp rời rạc các hiện tượng riêng lẻ"
     ],
     "answer": [
       "A"
@@ -221,9 +224,10 @@
     "concept": "Triết học Mác - Lênin đoạn tuyệt quan niệm khoa học của mọi khoa học",
     "question": "“Triết học Mác – Lênin là khoa học của mọi khoa học”.",
     "options": [
-      "Đúng.",
-      "Sai.",
-      "Khác."
+      "Đúng, vì triết học Mác – Lênin thay thế toàn bộ các khoa học cụ thể.",
+      "Sai, vì triết học Mác – Lênin đóng vai trò thế giới quan và phương pháp luận chung, không thay thế các khoa học cụ thể.",
+      "Đúng, vì triết học Mác – Lênin nghiên cứu mọi quy luật riêng biệt của tự nhiên.",
+      "Sai, vì triết học Mác – Lênin chỉ nghiên cứu các quy luật riêng của lịch sử xã hội."
     ],
     "answer": [
       "B"
@@ -244,8 +248,10 @@
     "concept": "Sự thay đổi đối tượng của triết học trong lịch sử",
     "question": "Đối tượng của triết học có thay đổi trong lịch sử không?",
     "options": [
-      "Không",
-      "Có"
+      "Không thay đổi, triết học luôn là \"khoa học của mọi khoa học\" qua mọi thời đại.",
+      "Có thay đổi, từ chỗ bao gồm mọi tri thức ở thời cổ đại đến chỗ tập trung vào những quy luật chung nhất của tự nhiên, xã hội và tư duy.",
+      "Không thay đổi, đối tượng của triết học chỉ giới hạn ở thế giới tự nhiên.",
+      "Có thay đổi, nhưng chỉ thay đổi từ khi chủ nghĩa tư bản ra đời ở châu Âu."
     ],
     "answer": [
       "B"
@@ -268,7 +274,8 @@
     "options": [
       "Sự phát triển khoa học tự nhiên củng cố thế giới quan duy tâm tôn giáo.",
       "Sự phát triển KHTN không ảnh hưởng gì đến thế giới quan duy tâm tôn giáo.",
-      "Sự phát triển KHTN trở thành vũ khí chống lại thế giới quan duy tâm tôn giáo."
+      "Sự phát triển KHTN trở thành vũ khí chống lại thế giới quan duy tâm tôn giáo.",
+      "Sự phát triển KHTN hoàn toàn tách biệt với đấu tranh thế giới quan."
     ],
     "answer": [
       "C"
@@ -627,7 +634,8 @@
     "options": [
       "Khi thừa nhận tính thống nhất của thế giới.",
       "Khi không thừa nhận sự thống nhất của thế giới.",
-      "Khi thừa nhận ý thức và vật chất độc lập với nhau"
+      "Khi thừa nhận ý thức và vật chất độc lập với nhau",
+      "Khi thừa nhận cả vật chất và tinh thần là hai bản nguyên song song."
     ],
     "answer": [
       "A"
@@ -866,7 +874,8 @@
     "options": [
       "Khả tri luận có tính chất duy vật.",
       "Khả tri luận có tính chất duy tâm khách quan.",
-      "Bất khả tri luận có tính chất duy tâm chủ quan."
+      "Bất khả tri luận có tính chất duy tâm chủ quan.",
+      "Bất khả tri luận có tính chất duy vật máy móc."
     ],
     "answer": [
       "C"
@@ -1392,7 +1401,8 @@
     "options": [
       "Triết học Mác là sự kết hợp phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoi-ơ-bắc",
       "Triết học Mác có sự thống nhất giữa phương pháp biện chứng và thế giới quan duy vật.",
-      "Triết học Mác kế thừa và cải tạo phép biện chứng của Hêghen trên cơ sở duy vật."
+      "Triết học Mác kế thừa và cải tạo phép biện chứng của Hêghen trên cơ sở duy vật.",
+      "Triết học Mác giải quyết đúng đắn mối quan hệ giữa lý luận và thực tiễn."
     ],
     "answer": [
       "A"
@@ -1439,7 +1449,8 @@
     "options": [
       "Khoa học tự nhiên nửa đầu thế kỷ XIX phù hợp với phương pháp tư duy siêu hình.",
       "Khoa học tự nhiên nửa đầu thế kỷ XIX làm bộc lộ tính hạn chế và sự bất lực của phương pháp tư duy siêu hình trong việc nhận thức thế giới",
-      "KHTN khẳng định vai trò tích cực của phương pháp tư duy siêu hình"
+      "KHTN khẳng định vai trò tích cực của phương pháp tư duy siêu hình",
+      "KHTN chứng minh thế giới tự nhiên hoàn toàn cô lập và bất biến."
     ],
     "answer": [
       "B"
@@ -1486,7 +1497,8 @@
     "options": [
       "(1) Thuyết mặt trời làm trung tâm vũ trụ của Côpécních, (2) định luật bảo toàn khối lượng của Lômônôxốp, (3) học thuyết tế bào.",
       "(1) Định luật bảo toàn và chuyển hoá năng lượng, (2) học thuyết tế bào, (3) học thuyết tiến hoá của Đácuyn.",
-      "(1) Phát hiện ra nguyên tử, 2) phát hiện ra điện tử, 3) định luật bảo toàn và chuyển hoá năng lượng."
+      "(1) Phát hiện ra nguyên tử, 2) phát hiện ra điện tử, 3) định luật bảo toàn và chuyển hoá năng lượng.",
+      "(1) Thuyết tương đối của Anhxtanh, (2) cơ học lượng tử, (3) định luật vạn vật hấp dẫn."
     ],
     "answer": [
       "B"
@@ -1509,7 +1521,8 @@
     "options": [
       "Quan điểm siêu hình phủ nhận sự vận động.",
       "Quan điểm duy tâm phủ nhận sự vận động là khách quan.",
-      "Quan điểm biện chứng duy vật thừa nhận sự chuyển hoá lẫn nhau của giới tự nhiên vô cơ."
+      "Quan điểm biện chứng duy vật thừa nhận sự chuyển hoá lẫn nhau của giới tự nhiên vô cơ.",
+      "Quan điểm nhị nguyên luận tách rời năng lượng khỏi vật chất."
     ],
     "answer": [
       "C"
@@ -1532,7 +1545,8 @@
     "options": [
       "Tính chất tách rời tĩnh tại của thế giới vật chất.",
       "Tính chất biện chứng của sự vận động và phát triển của thế giới vật chất.",
-      "Tính chất không tồn tại thực của thế giới vật chất."
+      "Tính chất không tồn tại thực của thế giới vật chất.",
+      "Tính chất bất biến vĩnh viễn của các loài sinh vật và nguyên tử."
     ],
     "answer": [
       "B"
@@ -1650,7 +1664,8 @@
     "options": [
       "Phái Hêghen già (phái bảo thủ)",
       "Phái Hêghen trẻ (phái cấp tiến)",
-      "Không tham gia vào phái nào."
+      "Không tham gia vào phái nào.",
+      "Phái duy vật máy móc Pháp ở Béc-linh."
     ],
     "answer": [
       "B"
@@ -1672,7 +1687,8 @@
     "options": [
       "Phục vụ cuộc đấu tranh của giai cấp vô sản.",
       "Phục vụ chế độ xã hội hiện tại",
-      "Phục vụ cuộc đấu tranh cho sự nghiệp giải phóng con người."
+      "Phục vụ cuộc đấu tranh cho sự nghiệp giải phóng con người.",
+      "Phục vụ việc hoàn thiện hệ thống triết học tư biện của Hêghen."
     ],
     "answer": [
       "C"
@@ -1694,7 +1710,8 @@
     "options": [
       "Mâu thuẫn giữa chủ nghĩa duy tâm triết học với tinh thần dân chủ cách mạng và vô thần.",
       "Mâu thuẫn giữa chủ nghĩa duy tâm triết học với tinh thần cách mạng vô sản",
-      "Cả a và b."
+      "Cả a và b.",
+      "Mâu thuẫn giữa phương pháp siêu hình với quan điểm duy vật lịch sử."
     ],
     "answer": [
       "A"
@@ -1763,7 +1780,8 @@
     "options": [
       "Chủ nghĩa duy vật.",
       "Chủ nghĩa duy tâm chủ quan.",
-      "Chủ nghĩa duy tâm khách quan."
+      "Chủ nghĩa duy tâm khách quan.",
+      "Chủ nghĩa bất khả tri."
     ],
     "answer": [
       "C"
@@ -1785,7 +1803,8 @@
     "options": [
       "Nhận xét bản chỉ thị mới nhất về chế độ kiểm duyệt của Phổ.",
       "Góp phần phê phán triết học pháp quyền của Hêghen.",
-      "Góp phần phê phán triết học pháp quyền của Hêghen. Lời nói đầu."
+      "Góp phần phê phán triết học pháp quyền của Hêghen. Lời nói đầu.",
+      "Tuyên ngôn của Đảng Cộng sản."
     ],
     "answer": [
       "C"
@@ -1832,7 +1851,8 @@
     "options": [
       "C. Mác.",
       "Ph. Ăngghen",
-      "C. Mác và Ph. Ăngghen"
+      "C. Mác và Ph. Ăngghen",
+      "V.I. Lênin."
     ],
     "answer": [
       "A"
@@ -2095,7 +2115,8 @@
     "options": [
       "Của Ph. Ăngghen, trong tác phẩm \"Biện chứng của tự nhiên\".",
       "Của C. Mác, trong tác phẩm \"Luận cương về Phoi-ơ-bắc\".",
-      "Của Lênin, trong tác phẩm \"Bút ký triết học\"."
+      "Của Lênin, trong tác phẩm \"Bút ký triết học\".",
+      "Của Phoi-ơ-bắc, trong tác phẩm \"Bản chất của đạo Cơ Đốc\"."
     ],
     "answer": [
       "B"
@@ -2140,7 +2161,8 @@
     "options": [
       "Triết học Mác cho triết học là khoa học của mọi khoa học.",
       "Theo quan điểm của triết học Mác triết học không thay thế được các khoa học cụ thể.",
-      "Theo quan điểm của triết học Mác sự phát triển của triết học quan hệ chặt chẽ với sự phát triển của khoa học tự nhiên."
+      "Theo quan điểm của triết học Mác sự phát triển của triết học quan hệ chặt chẽ với sự phát triển của khoa học tự nhiên.",
+      "Theo quan điểm của triết học Mác, triết học là công cụ nhận thức và cải tạo thế giới."
     ],
     "answer": [
       "A"
@@ -2163,7 +2185,8 @@
     "options": [
       "Triết học macxit là một học thuyết đã hoàn chỉnh, xong xuôi.",
       "Triết học macxit chưa hoàn chỉnh, xong xuôi và cần phải bổ sung để phát triển.",
-      "Triết học macxit là “khoa học của mọi khoa học”."
+      "Triết học macxit là “khoa học của mọi khoa học”.",
+      "Triết học macxit hoàn toàn tách rời khỏi thực tiễn cách mạng."
     ],
     "answer": [
       "B"
@@ -2348,7 +2371,8 @@
     "options": [
       "Plê-kha-nốp",
       "V.I. Lênin.",
-      "Sít-ta-lin."
+      "Sít-ta-lin.",
+      "Ph. Ăngghen."
     ],
     "answer": [
       "B"
@@ -2660,7 +2684,8 @@
     "options": [
       "Có tính chất duy tâm chủ quan.",
       "Có tính chất duy vật tự phát, là những phỏng đoán dựa trên những tài liệu cảm tính là chủ yếu, chưa có cơ sở khoa học.",
-      "Có tính chất duy vật máy móc siêu hình."
+      "Có tính chất duy vật máy móc siêu hình.",
+      "Có tính chất duy tâm khách quan, thần bí."
     ],
     "answer": [
       "B"
@@ -2707,7 +2732,8 @@
     "options": [
       "Ở quan niệm về lửa là bản nguyên của thế giới",
       "Ở thuyết nguyên tử của Lơ-xíp và Đê-mô-crít.",
-      "Ở quan niệm về con số là bản nguyên của thế giới."
+      "Ở quan niệm về con số là bản nguyên của thế giới.",
+      "Ở quan niệm về nước là bản nguyên của thế giới."
     ],
     "answer": [
       "B"
@@ -2730,7 +2756,8 @@
     "options": [
       "Phương pháp biện chứng duy tâm",
       "Phương pháp biện chứng duy vật.",
-      "Phương pháp siêu hình máy móc."
+      "Phương pháp siêu hình máy móc.",
+      "Phương pháp tư duy kinh nghiệm chủ quan."
     ],
     "answer": [
       "C"
@@ -2777,7 +2804,8 @@
     "options": [
       "Chủ nghĩa duy vật biện chứng thời kỳ hiện đại",
       "Chủ nghĩa duy vật tự phát thời kỳ cổ đại",
-      "Chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII"
+      "Chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII",
+      "Chủ nghĩa duy vật tầm thường thế kỷ XIX"
     ],
     "answer": [
       "C"
@@ -2848,7 +2876,8 @@
     "options": [
       "Chủ nghĩa duy vật tự phát cổ đại đồng nhất vật chất nói chung với khối lượng.",
       "Chủ nghĩa duy vật nói chung đồng nhất vật chất với khối lượng.",
-      "Chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII đồng nhất vật chất nói chung với khối lượng."
+      "Chủ nghĩa duy vật siêu hình thế kỷ XVII - XVIII đồng nhất vật chất nói chung với khối lượng.",
+      "Chủ nghĩa duy vật biện chứng đồng nhất vật chất với khối lượng."
     ],
     "answer": [
       "C"
@@ -2871,7 +2900,8 @@
     "options": [
       "Vật chất nói chung là bất biến.",
       "Nguyên tử là bất biến.",
-      "Nguyên tử là không bất biến."
+      "Nguyên tử là không bất biến.",
+      "Nguyên tử là phần tử nhỏ nhất không thể phân chia."
     ],
     "answer": [
       "C"
@@ -2894,7 +2924,8 @@
     "options": [
       "Chứng minh nguyên tử không phải là bất biến.",
       "Chứng minh nguyên tử biến đổi đồng nhất với vật chất mất đi.",
-      "Chứng minh nguyên tử biến đổi nhưng vật chất nói chung không mất đi."
+      "Chứng minh nguyên tử biến đổi nhưng vật chất nói chung không mất đi.",
+      "Chứng minh vật chất có tính thống nhất trong vận động."
     ],
     "answer": [
       "B"
@@ -3114,7 +3145,8 @@
     "options": [
       "Chủ nghĩa duy tâm.",
       "Chủ nghĩa duy vật siêu hình.",
-      "Chủ nghĩa duy vật biện chứng."
+      "Chủ nghĩa duy vật biện chứng.",
+      "Chủ nghĩa duy vật tự phát cổ đại."
     ],
     "answer": [
       "C"
@@ -3161,7 +3193,8 @@
     "options": [
       "1- Vật thể, 2- hoạt động",
       "1- Phạm trù triết học, 2- Thực tại khách quan.",
-      "1- Phạm trù triết học, 2- Một vật thể"
+      "1- Phạm trù triết học, 2- Một vật thể",
+      "1- Khái niệm thông thường, 2- Ý thức chủ quan."
     ],
     "answer": [
       "B"
@@ -3184,7 +3217,8 @@
     "options": [
       "Vô hạn, vô tận, vĩnh viễn tồn tại, độc lập với ý thức.",
       "Có giới hạn, có sinh ra và có mất đi.",
-      "Vô hạn, vô tận, vĩnh viễn tồn tại."
+      "Vô hạn, vô tận, vĩnh viễn tồn tại.",
+      "Có giới hạn tuyệt đối, do ý thức con người quy định."
     ],
     "answer": [
       "A"
@@ -3205,9 +3239,10 @@
     "concept": "Vật chất bao gồm cả những cái con người chưa biết",
     "question": "Khẳng định sau đây là đúng hay sai: chủ nghĩa duy vật biện chứng không thừa nhận cái gì con người biết được mới là vật chất.",
     "options": [
-      "Đúng",
-      "Vừa đúng, vừa sai",
-      "Sai."
+      "Đúng, vì vật chất tồn tại khách quan, độc lập với cảm giác và nhận thức của con người.",
+      "Sai, vì chỉ những gì con người đã nhận thức được mới được coi là vật chất.",
+      "Sai, vì vật chất là sản phẩm phản ánh của tư duy trừu tượng.",
+      "Đúng, nhưng chỉ áp dụng đối với thế giới vi mô, không áp dụng cho thế giới vĩ mô."
     ],
     "answer": [
       "A"
@@ -3302,7 +3337,8 @@
     "options": [
       "Do kết quả sự tác động lẫn nhau giữa các yếu tố, các bộ phận tạo nên sự vật.",
       "Do nguyên nhân vốn có của vật chất.",
-      "Cả A và B"
+      "Cả A và B",
+      "Do lực đẩy thuần túy từ một tác nhân bên ngoài vật chất."
     ],
     "answer": [
       "C"
@@ -3470,9 +3506,10 @@
     "concept": "Không có không gian thuần túy tách rời vật chất (chân không có vật chất)",
     "question": "Theo quan niệm của chủ nghĩa duy vật biện chứng về vật chất, chân không có vật chất tồn tại không?",
     "options": [
-      "Có.",
-      "Không có",
-      "Vừa có, vừa không có"
+      "Có, vì chân không vẫn tồn tại các dạng vật chất như trường vật lý và các hạt cơ bản.",
+      "Không có, vì chân không là khoảng trống tuyệt đối không chứa bất kỳ dạng vật chất nào.",
+      "Không có, vì chỉ những vật thể có khối lượng tĩnh mới được coi là vật chất.",
+      "Có, nhưng chỉ khi con người tác động vào bằng thực nghiệm khoa học."
     ],
     "answer": [
       "A"
@@ -3495,7 +3532,8 @@
     "options": [
       "Chủ nghĩa duy tâm.",
       "Chủ nghĩa duy vật siêu hình.",
-      "Chủ nghĩa duy vật biện chứng."
+      "Chủ nghĩa duy vật biện chứng.",
+      "Chủ nghĩa duy vật tự phát thời kỳ cổ đại."
     ],
     "answer": [
       "B"
@@ -3518,7 +3556,8 @@
     "options": [
       "Vận động là sự tự thân vận động của vật chất, không được sáng tạo ra và không mất đi.",
       "Vận động là sự đẩy và hút của vật thể.",
-      "Vận động được sáng tạo ra và có thể mất đi."
+      "Vận động được sáng tạo ra và có thể mất đi.",
+      "Vận động là thuộc tính riêng của sinh vật sống, không có ở giới vô cơ."
     ],
     "answer": [
       "A"
@@ -3541,7 +3580,8 @@
     "options": [
       "4 hình thức",
       "5 hình thức cơ bản.",
-      "3 hình thức"
+      "3 hình thức",
+      "6 hình thức"
     ],
     "answer": [
       "B"
@@ -3564,7 +3604,8 @@
     "options": [
       "Cơ học",
       "Hoá học",
-      "Vật lý"
+      "Vật lý",
+      "Sinh học"
     ],
     "answer": [
       "A"
@@ -3587,7 +3628,8 @@
     "options": [
       "Sinh học.",
       "Vận động xã hội.",
-      "Hoá học."
+      "Hoá học.",
+      "Vật lý."
     ],
     "answer": [
       "B"
@@ -3632,8 +3674,10 @@
     "concept": "Quan điểm siêu hình về không gian thuần túy ngoài vật chất",
     "question": "Khẳng định sau đây đúng hay sai: Quan điểm siêu hình cho có không gian thuần tuý tồn ngoài vật chất.",
     "options": [
-      "Sai",
-      "Đúng."
+      "Sai, vì chủ nghĩa duy vật siêu hình gắn liền không gian với sự vận động tự thân của vật chất.",
+      "Đúng, vì chủ nghĩa duy vật siêu hình coi không gian như một cái hòm rỗng tách rời vật chất.",
+      "Sai, vì quan điểm siêu hình phủ nhận hoàn toàn sự tồn tại của không gian.",
+      "Đúng, vì quan điểm siêu hình coi không gian chỉ là hình thức cảm tính chủ quan của con người."
     ],
     "answer": [
       "B"
@@ -3656,7 +3700,8 @@
     "options": [
       "Chủ nghĩa duy tâm thừa nhận tính khách quan, vô tận và vĩnh cửu của không gian và thời gian",
       "Chủ nghĩa duy vật siêu hình thừa nhận tính khách quan, vô tận, gắn liền với vật chất của không gian và thời gian.",
-      "Chủ nghĩa duy vật biện chứng thừa nhận không gian, thời gian là hình thức tồn tại của vật chất, có tính khách quan, vô tận và vĩnh cửu."
+      "Chủ nghĩa duy vật biện chứng thừa nhận không gian, thời gian là hình thức tồn tại của vật chất, có tính khách quan, vô tận và vĩnh cửu.",
+      "Chủ nghĩa duy tâm coi không gian và thời gian là thuộc tính khách quan của vật chất."
     ],
     "answer": [
       "C"
@@ -3823,7 +3868,8 @@
     "options": [
       "Học thuyết tế bào.",
       "Học thuyết tiến hóa.",
-      "Định luật bảo toàn và chuyển hoá năng lượng."
+      "Định luật bảo toàn và chuyển hoá năng lượng.",
+      "Định luật vạn vật hấp dẫn của Niutơn."
     ],
     "answer": [
       "B"
@@ -3846,7 +3892,8 @@
     "options": [
       "Học thuyết tế bào.",
       "Học thuyết tiến hoá.",
-      "Định luật bảo toàn và chuyển hoá năng lượng."
+      "Định luật bảo toàn và chuyển hoá năng lượng.",
+      "Thuyết nhật tâm của Côpécních."
     ],
     "answer": [
       "A"
@@ -3869,7 +3916,8 @@
     "options": [
       "Thừa nhận tính tồn tại của thế giới.",
       "Thừa nhận tính vật chất của thế giới.",
-      "Không thừa nhận tính tồn tại của thế giới."
+      "Không thừa nhận tính tồn tại của thế giới.",
+      "Thừa nhận tính vô tận của không gian."
     ],
     "answer": [
       "B"
@@ -3892,7 +3940,8 @@
     "options": [
       "Ở tính vật chất của thế giới.",
       "Ở ý niệm tuyệt đối hoặc ở ý thức của con người.",
-      "Ở sự vận động và chuyển hoá lẫn nhau của thế giới."
+      "Ở sự vận động và chuyển hoá lẫn nhau của thế giới.",
+      "Ở sự phát triển của khoa học thực nghiệm."
     ],
     "answer": [
       "B"
@@ -3915,7 +3964,8 @@
     "options": [
       "Chủ nghĩa duy vật biện chứng.",
       "Chủ nghĩa duy vật siêu hình trước Mác.",
-      "Chủ nghĩa duy tâm"
+      "Chủ nghĩa duy tâm",
+      "Chủ nghĩa duy vật biện chứng sau Mác."
     ],
     "answer": [
       "B"
@@ -4162,7 +4212,8 @@
     "options": [
       "Là sự phản ánh của hiện thực khách quan.",
       "Là thuộc tính của bộ não người, do não người tiết ra.",
-      "Phủ nhận nguồn gốc vật chất của ý thức."
+      "Phủ nhận nguồn gốc vật chất của ý thức.",
+      "Là sản phẩm của lao động và ngôn ngữ trong lịch sử."
     ],
     "answer": [
       "C"
@@ -4185,7 +4236,8 @@
     "options": [
       "Chủ nghĩa duy vật biện chứng.",
       "Chủ nghĩa duy vật tầm thường.",
-      "Chủ nghĩa duy tâm."
+      "Chủ nghĩa duy tâm.",
+      "Chủ nghĩa duy vật tự phát."
     ],
     "answer": [
       "B"
@@ -4232,7 +4284,8 @@
     "options": [
       "Phản ánh ý thức.",
       "Phản ánh tâm lý động vật.",
-      "Tính kích thích."
+      "Tính kích thích.",
+      "Tính cảm ứng ở thực vật."
     ],
     "answer": [
       "B"
@@ -4255,7 +4308,8 @@
     "options": [
       "Phản ánh vật lý hoá học.",
       "Phản ánh sinh học.",
-      "Phản ánh ý thức."
+      "Phản ánh ý thức.",
+      "Phản ánh tâm lý."
     ],
     "answer": [
       "A"
@@ -4326,7 +4380,8 @@
     "options": [
       "Ý thức ra đời là kết quả quá trình phát triển lâu dài thuộc tính phản ánh của thế giới vật chất.",
       "Ý thức ra đời là kết quả sự tác động lẫn nhau giữa các sự vật vật chất.",
-      "Ý thức ra đời là kết quả quá trình tiến hoá của hệ thần kinh."
+      "Ý thức ra đời là kết quả quá trình tiến hoá của hệ thần kinh.",
+      "Ý thức ra đời từ sự tha hóa của ý niệm tuyệt đối."
     ],
     "answer": [
       "A"
@@ -4373,7 +4428,8 @@
     "options": [
       "Bộ óc con người và thế giới bên ngoài tác động vào bộ óc người",
       "Lao động của con người và ngôn ngữ.",
-      "Gồm cả a, và b."
+      "Gồm cả a, và b.",
+      "Chỉ cần điều kiện tự nhiên là bộ óc con người phát triển bình thường."
     ],
     "answer": [
       "C"
@@ -4420,7 +4476,8 @@
     "options": [
       "Tiếp thu sự tác động của thế giới bên ngoài.",
       "Sáng tạo thuần tuý trong tư duy con người.",
-      "Hoạt động chủ động cải tạo thế giới và phản ánh sáng tạo thế giới."
+      "Hoạt động chủ động cải tạo thế giới và phản ánh sáng tạo thế giới.",
+      "Phản ánh thụ động, sao chép máy móc mọi tác động từ bên ngoài."
     ],
     "answer": [
       "C"
@@ -4443,7 +4500,8 @@
     "options": [
       "Cộng cụ lao động.",
       "Ngôn ngữ.",
-      "Cơ quan cảm giác."
+      "Cơ quan cảm giác.",
+      "Phản xạ không điều kiện."
     ],
     "answer": [
       "B"
@@ -4586,7 +4644,8 @@
     "options": [
       "Chủ nghĩa duy tâm khách quan.",
       "Chủ nghĩa duy vật biện chứng",
-      "Chủ nghĩa duy vật siêu hình trước Mác."
+      "Chủ nghĩa duy vật siêu hình trước Mác.",
+      "Chủ nghĩa duy tâm chủ quan."
     ],
     "answer": [
       "C"
@@ -4609,7 +4668,8 @@
     "options": [
       "Chủ nghĩa duy tâm.",
       "Chủ nghĩa duy vật siêu hình.",
-      "Chủ nghĩa duy vật biện chứng"
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật tự phát."
     ],
     "answer": [
       "A"
@@ -4656,7 +4716,8 @@
     "options": [
       "Ý thức là hình ảnh chủ quan của thế giới khách quan.",
       "Ý thức là hình ảnh phản chiếu về thế giới khách quan.",
-      "Ý thức là tượng trưng của sự vật."
+      "Ý thức là tượng trưng của sự vật.",
+      "Ý thức là bản sao cơ học thụ động của đối tượng vật chất."
     ],
     "answer": [
       "A"
@@ -4679,7 +4740,8 @@
     "options": [
       "Tính đúng đắn trung thực với vật phản ánh.",
       "Tính sáng tạo năng động.",
-      "Tính bị quy định bởi vật phản ánh."
+      "Tính bị quy định bởi vật phản ánh.",
+      "Tính thụ động, phụ thuộc hoàn toàn vào tác động cơ học."
     ],
     "answer": [
       "B"
@@ -4702,7 +4764,8 @@
     "options": [
       "Ý thức tạo ra vật chất.",
       "Ý thức tạo ra sự vật trong hiện thực.",
-      "Ý thức tạo ra hình ảnh mới về sự vật trong tư duy."
+      "Ý thức tạo ra hình ảnh mới về sự vật trong tư duy.",
+      "Ý thức trực tiếp biến đổi vật chất mà không cần hoạt động thực tiễn."
     ],
     "answer": [
       "C"
@@ -4749,7 +4812,8 @@
     "options": [
       "Tri thức.",
       "Niềm tin, ý chí.",
-      "Tình cảm."
+      "Tình cảm.",
+      "Vô thức."
     ],
     "answer": [
       "A"
@@ -4772,7 +4836,8 @@
     "options": [
       "Tự ý thức; tiềm thức; vô thức.",
       "Tri thức; niềm tin; ý chí.",
-      "Cảm giác, khái niệm; phán đoán"
+      "Cảm giác, khái niệm; phán đoán",
+      "Vật chất; vận động; đứng im."
     ],
     "answer": [
       "A"
@@ -4891,7 +4956,8 @@
     "options": [
       "Chủ nghĩa kinh nghiệm.",
       "Chủ nghĩa duy tâm kinh viện.",
-      "Chủ nghĩa duy vật biện chứng"
+      "Chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật siêu hình."
     ],
     "answer": [
       "B"
@@ -5394,7 +5460,8 @@
     "options": [
       "1- khái niệm, 2- các sự vật của.",
       "1- Khái niệm rộng nhất, 2- một lĩnh vực của.",
-      "1- Khái niệm chung nhất, 2- toàn bộ thế giới."
+      "1- Khái niệm chung nhất, 2- toàn bộ thế giới.",
+      "1- Hình ảnh trực quan, 2- Cảm giác của con người."
     ],
     "answer": [
       "C"
@@ -5441,7 +5508,8 @@
     "options": [
       "1- chủ quan, 2- khách quan",
       "1- chủ quan, 2- chủ quan.",
-      "1- khách quan, 2- chủ quan."
+      "1- khách quan, 2- chủ quan.",
+      "1- khách quan, 2- khách quan."
     ],
     "answer": [
       "C"
@@ -5612,7 +5680,8 @@
     "options": [
       "Sự di chuyển.",
       "Những thuộc tính, những đặc điểm",
-      "Sự quy định, sự tác động qua lại, sự chuyển hoá lẫn nhau."
+      "Sự quy định, sự tác động qua lại, sự chuyển hoá lẫn nhau.",
+      "Sự tách rời tuyệt đối."
     ],
     "answer": [
       "C"
@@ -5635,7 +5704,8 @@
     "options": [
       "Tính ngẫu nhiên, chủ quan.",
       "Tính khách quan, tính phổ biến, tính đa dạng.",
-      "Tính khách quan, nhưng không có tính phổ biến và đa dạng."
+      "Tính khách quan, nhưng không có tính phổ biến và đa dạng.",
+      "Tính chủ quan, do tư duy con người sắp đặt."
     ],
     "answer": [
       "B"
@@ -5658,7 +5728,8 @@
     "options": [
       "Có một mối liên hệ",
       "Có một số hữu hạn mối liên hệ",
-      "Có vô vàn các mối liên hệ."
+      "Có vô vàn các mối liên hệ.",
+      "Không có mối liên hệ nào với các sự vật khác."
     ],
     "answer": [
       "C"
@@ -5681,7 +5752,8 @@
     "options": [
       "Chỉ xem xét một mối liên hệ.",
       "Phải xem xét tất cả các mối liên hệ của sự vật.",
-      "Phải xem xét tất cả các mối liên hệ đồng thời phân loại được vị trí, vai trò của các mối liên hệ."
+      "Phải xem xét tất cả các mối liên hệ đồng thời phân loại được vị trí, vai trò của các mối liên hệ.",
+      "Xem xét sự vật một cách cô lập, tách rời khỏi bối cảnh tồn tại."
     ],
     "answer": [
       "C"
@@ -5704,7 +5776,8 @@
     "options": [
       "Nguyên lý về sự phát triển.",
       "Nguyên lý về mối liên hệ phổ biến.",
-      "Nguyên lý về sự tồn tại khách quan của thế giới vật chất."
+      "Nguyên lý về sự tồn tại khách quan của thế giới vật chất.",
+      "Nguyên lý về tính bất biến của các sự vật."
     ],
     "answer": [
       "B"
@@ -5727,7 +5800,8 @@
     "options": [
       "Phát triển là phạm trù chỉ sự vận động của các sự vật.",
       "Phát triển là phạm trù chỉ sự liên hệ giữa các sự vật.",
-      "Phát triển là phạm trù chỉ quá trình vận động tiến lên từ thấp đến cao, từ đơn gian đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn của các sự vật."
+      "Phát triển là phạm trù chỉ quá trình vận động tiến lên từ thấp đến cao, từ đơn gian đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn của các sự vật.",
+      "Phát triển là phạm trù chỉ sự lặp lại đơn thuần cái cũ theo vòng tròn khép kín."
     ],
     "answer": [
       "C"
@@ -5750,7 +5824,8 @@
     "options": [
       "Phát triển bao quát toàn bộ sự vận động nói chung.",
       "Phát triển chỉ khái quát xu hướng vận động đi lên của các sự vật.",
-      "Phát triển chỉ là một trường hợp cá biệt của sự vận động."
+      "Phát triển chỉ là một trường hợp cá biệt của sự vận động.",
+      "Phát triển gắn liền với sự ra đời của cái mới tiến bộ hơn cái cũ."
     ],
     "answer": [
       "A"
@@ -5777,7 +5852,8 @@
     "options": [
       "Phát triển là xu hướng chung của sự vận động của thế giới vật chất.",
       "Phát triển là xu hướng chung nhưng không bản chất của sự vận động của sự vật.",
-      "Phát triển là xu hướng cá biệt của sự vận động của các sự vật."
+      "Phát triển là xu hướng cá biệt của sự vận động của các sự vật.",
+      "Phát triển chỉ diễn ra trong lĩnh vực xã hội, không có trong tự nhiên."
     ],
     "answer": [
       "A"
@@ -5800,7 +5876,8 @@
     "options": [
       "Sự tác động qua lại giữa các kết cấu vật chất trong điều kiện nhất định làm nảy sinh các hợp chất mới.",
       "Sự hoàn thiện của cơ thể thích ứng tốt hơn với sự biến đổi của môi trường.",
-      "Điều chỉnh hoạt động của cơ thể cho phù hợp với môi trường sống."
+      "Điều chỉnh hoạt động của cơ thể cho phù hợp với môi trường sống.",
+      "Sự thay đổi hình thái kinh tế - xã hội từ thấp đến cao."
     ],
     "answer": [
       "A"
@@ -5823,7 +5900,8 @@
     "options": [
       "Sự xuất hiện các hợp chất mới.",
       "Sự xuất hiện các giống loài động vật, thực vật mới thích ứng tốt hơn với môi trường.",
-      "Sự thay thế chế độ xã hội này bằng một chế độ xã hội khác dân chủ, văn minh hơn."
+      "Sự thay thế chế độ xã hội này bằng một chế độ xã hội khác dân chủ, văn minh hơn.",
+      "Sự tuần hoàn khép kín không có sự biến đổi về chất."
     ],
     "answer": [
       "C"
@@ -5870,7 +5948,8 @@
     "options": [
       "Mong muốn của con người quy định sự phát triển.",
       "Mong muốn của con người tự nó không có ảnh hưởng đến sự phát triển của các sự vật.",
-      "Mong muốn của con người hoàn toàn không có ảnh hưởng gì đến sự phát triển của các sự vật."
+      "Mong muốn của con người hoàn toàn không có ảnh hưởng gì đến sự phát triển của các sự vật.",
+      "Mong muốn của con người có thể thay thế hoàn toàn quy luật khách quan."
     ],
     "answer": [
       "B"
@@ -5893,7 +5972,8 @@
     "options": [
       "Quan điểm biện chứng.",
       "Quan điểm siêu hình.",
-      "Quan điểm chiết trung và nguỵ biện."
+      "Quan điểm chiết trung và nguỵ biện.",
+      "Quan điểm bất khả tri."
     ],
     "answer": [
       "A"
@@ -5916,7 +5996,8 @@
     "options": [
       "Nguyên lý về mối liên hệ phổ biến.",
       "Nguyên lý về sự phát triển.",
-      "Nguyên lý về tính thống nhất vật chất của thế giới."
+      "Nguyên lý về tính thống nhất vật chất của thế giới.",
+      "Nguyên lý về sự đứng im tuyệt đối."
     ],
     "answer": [
       "B"
@@ -5963,7 +6044,8 @@
     "options": [
       "Tách rời nhau hoàn toàn.",
       "Không tách rời nhau.",
-      "Có lúc tách rời nhau, có lúc không."
+      "Có lúc tách rời nhau, có lúc không.",
+      "Đối lập loại trừ lẫn nhau."
     ],
     "answer": [
       "B"
@@ -5986,7 +6068,8 @@
     "options": [
       "Đồng nhất với nhau một cách hoàn toàn.",
       "Độc lập với nhau một cách hoàn toàn.",
-      "Quan hệ chặt chẽ với nhau, nhưng không đồng nhất với nhau."
+      "Quan hệ chặt chẽ với nhau, nhưng không đồng nhất với nhau.",
+      "Thay thế cho nhau trong mọi trường hợp."
     ],
     "answer": [
       "C"
@@ -6225,7 +6308,8 @@
     "options": [
       "Áp dụng cái chung phải tùy theo từng cái riêng cụ thể để vận dụng cho thích hợp.",
       "Áp dụng cái chung phải tùy theo từng cái đơn nhất cụ thể để vận dụng cho thích hợp.",
-      "Áp dụng cái riêng phải dựa vào cái chung."
+      "Áp dụng cái riêng phải dựa vào cái chung.",
+      "Tách rời cái chung khỏi cái riêng và cái đơn nhất."
     ],
     "answer": [
       "A"
@@ -6296,7 +6380,8 @@
     "options": [
       "Những mặt lặp lại trong nhiều sự vật",
       "Một sự vật riêng lẻ.",
-      "Những nét, những mặt chỉ ở một sự vật"
+      "Những nét, những mặt chỉ ở một sự vật",
+      "Bản chất phổ biến của toàn bộ thế giới vật chất."
     ],
     "answer": [
       "C"
@@ -6395,7 +6480,8 @@
     "options": [
       "Mỗi con người là một cái riêng, không có gì chung với người khác.",
       "Mỗi con người vừa là cái riêng, đồng thời có nhiều cái chung với người khác.",
-      "Mỗi người chỉ là sự thể hiện của cái chung, không có cái đơn nhất của nó."
+      "Mỗi người chỉ là sự thể hiện của cái chung, không có cái đơn nhất của nó.",
+      "Mỗi con người chỉ tồn tại với tư cách cái đơn nhất tách rời xã hội."
     ],
     "answer": [
       "B"
@@ -6418,7 +6504,8 @@
     "options": [
       "Mỗi khái niệm là một cái riêng",
       "Mỗi khái niệm là một cái chung.",
-      "Mỗi khái niệm vừa là cái riêng vừa là cái chung."
+      "Mỗi khái niệm vừa là cái riêng vừa là cái chung.",
+      "Mỗi khái niệm là một thực thể vật chất độc lập."
     ],
     "answer": [
       "C"
@@ -6439,9 +6526,10 @@
     "concept": "Ý nghĩa phương pháp luận của cặp phạm trù cái riêng - cái chung",
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng luận điểm sau đây đúng hay sai: \"Muốn nhận thức được cái chung phải xuất phát từ cái riêng\".",
     "options": [
-      "Đúng",
-      "Sai",
-      "Không xác định"
+      "Đúng, vì cái chung chỉ tồn tại trong cái riêng và biểu hiện thông qua cái riêng.",
+      "Sai, vì cái chung tồn tại độc lập bên ngoài cái riêng nên có thể nhận thức trực tiếp.",
+      "Sai, vì cái chung chỉ là tên gọi thuần túy do tư duy con người đặt ra.",
+      "Đúng, nhưng cái chung luôn quyết định hoàn toàn sự tồn tại của từng cái riêng."
     ],
     "answer": [
       "A"
@@ -6704,7 +6792,8 @@
     "options": [
       "Nguồn điện",
       "Dây tóc bóng đèn",
-      "Sự tác động giữa dòng điện và dây tóc bóng đèn"
+      "Sự tác động giữa dòng điện và dây tóc bóng đèn",
+      "Chất liệu thủy tinh của bóng đèn"
     ],
     "answer": [
       "C"
@@ -6727,7 +6816,8 @@
     "options": [
       "Nguyên nhân luôn luôn xuất hiện trước kết quả.",
       "Cái xuất hiện trước đều là nguyên nhân của cái xuất hiện sau.",
-      "Mọi sự kế tiếp nhau về mặt thời gian đều là quan hệ nhân quả."
+      "Mọi sự kế tiếp nhau về mặt thời gian đều là quan hệ nhân quả.",
+      "Kết quả luôn xuất hiện trước nguyên nhân trong mọi quá trình."
     ],
     "answer": [
       "A"
@@ -6750,7 +6840,8 @@
     "options": [
       "Kết quả do nguyên nhân quyết định, nhưng kết quả lại tác động trở lại nguyên nhân.",
       "Kết quả không tác động gì đối với nguyên nhân.",
-      "Kết quả và nguyên nhân không thể thay đổi vị trí cho nhau."
+      "Kết quả và nguyên nhân không thể thay đổi vị trí cho nhau.",
+      "Nguyên nhân và kết quả tồn tại hoàn toàn độc lập, không liên hệ với nhau."
     ],
     "answer": [
       "A"
@@ -6989,7 +7080,8 @@
     "options": [
       "Mọi cái chung đều là cái tất yếu.",
       "Mọi cái chung đều không phải là cái tất yếu.",
-      "Chỉ có cái chung được quyết định bởi bản chất nội tại của sự vật mới là cái tất yếu."
+      "Chỉ có cái chung được quyết định bởi bản chất nội tại của sự vật mới là cái tất yếu.",
+      "Cái tất yếu hoàn toàn đồng nhất với cái ngẫu nhiên."
     ],
     "answer": [
       "C"
@@ -7012,7 +7104,8 @@
     "options": [
       "Là cái chung",
       "Là cái tất yếu",
-      "Vừa là cái chung vừa là cái tất yếu."
+      "Vừa là cái chung vừa là cái tất yếu.",
+      "Là cái ngẫu nhiên thuần túy"
     ],
     "answer": [
       "C"
@@ -7035,7 +7128,8 @@
     "options": [
       "Ngẫu nhiên và tất nhiên đều có nguyên nhân",
       "Những hiện tượng chưa nhận thức được nguyên nhân là cái ngẫu nhiên.",
-      "Những hiện tượng nhận thức được nguyên nhân đều trở thành cái tất yếu."
+      "Những hiện tượng nhận thức được nguyên nhân đều trở thành cái tất yếu.",
+      "Chỉ có cái tất yếu mới có nguyên nhân, cái ngẫu nhiên không có nguyên nhân."
     ],
     "answer": [
       "A"
@@ -7058,7 +7152,8 @@
     "options": [
       "Đối với sự phát triển của sự vật chỉ có cái tất nhiên mới có vai trò quan trọng.",
       "Cái ngẫu nhiên không có vai trò gì đối với sự phát triển của sự vật",
-      "Cả cái tất yếu và cái ngẫu nhiên đều có vai trò quan trọng đối với sự phát triển của sự vật."
+      "Cả cái tất yếu và cái ngẫu nhiên đều có vai trò quan trọng đối với sự phát triển của sự vật.",
+      "Cả cái tất yếu và cái ngẫu nhiên đều không có vai trò gì đối với sự phát triển."
     ],
     "answer": [
       "C"
@@ -7081,7 +7176,8 @@
     "options": [
       "Có tất nhiên thuần tuý tồn tại khách quan",
       "Có ngẫu nhiên thuần tuý tồn tại khách quan",
-      "Không có cái tất nhiên và ngẫu nhiên thuần tuý tồn tại bên ngoài nhau."
+      "Không có cái tất nhiên và ngẫu nhiên thuần tuý tồn tại bên ngoài nhau.",
+      "Tất nhiên và ngẫu nhiên hoàn toàn tách rời, không chuyển hóa cho nhau."
     ],
     "answer": [
       "C"
@@ -7276,7 +7372,8 @@
     "options": [
       "Nội dung",
       "Hình thức",
-      "Cả hai đều như nhau"
+      "Cả hai đều như nhau",
+      "Không yếu tố nào biến đổi"
     ],
     "answer": [
       "B"
@@ -7323,7 +7420,8 @@
     "options": [
       "Hình thức/Nội dung",
       "Nội dung/Hình thức",
-      "Hiện tượng/Bản chất"
+      "Hiện tượng/Bản chất",
+      "Bản chất/Hiện tượng"
     ],
     "answer": [
       "A"
@@ -7370,7 +7468,8 @@
     "options": [
       "Nội dung và hình thức không tách rời nhau.",
       "Nội dung và hình thức luôn luôn phù hợp với nhau.",
-      "Không phải lúc nào nội dung và hình thức cũng phù hợp với nhau."
+      "Không phải lúc nào nội dung và hình thức cũng phù hợp với nhau.",
+      "Nội dung quyết định hình thức, hình thức có tác động trở lại nội dung."
     ],
     "answer": [
       "B"
@@ -7393,7 +7492,8 @@
     "options": [
       "Hình thức thúc đẩy nội dung phát triển nếu nó phù hợp với nội dung.",
       "Hình thức kìm hãm nội dung phát triển nếu nó không phù hợp với nội dung.",
-      "Hình thức hoàn toàn không phụ thuộc vào nội dung"
+      "Hình thức hoàn toàn không phụ thuộc vào nội dung",
+      "Nội dung là yếu tố giữ vai trò quyết định đối với hình thức."
     ],
     "answer": [
       "C"
@@ -7584,7 +7684,8 @@
     "options": [
       "Nội dung/ Hình thức",
       "Bản chất/ Hiện tượng",
-      "Hiện tượng/ Bản chất"
+      "Hiện tượng/ Bản chất",
+      "Lượng/ Chất"
     ],
     "answer": [
       "B"
@@ -7607,7 +7708,8 @@
     "options": [
       "Bản chất đồng nhất với cái chung.",
       "Cái chung và bản chất hoàn toàn khác nhau, không có gì chung",
-      "Có cái chung là bản chất, có cái chung không phải là bản chất."
+      "Có cái chung là bản chất, có cái chung không phải là bản chất.",
+      "Mọi cái chung đều là cái đơn nhất."
     ],
     "answer": [
       "C"
@@ -7630,7 +7732,8 @@
     "options": [
       "Bản chất tồn tại khách quan bên ngoài sự vật",
       "Hiện tượng là tổng hợp các cảm giác của con người",
-      "Bản chất và hiện tượng đều tồn tại khách quan, là cái vốn có của sự vật."
+      "Bản chất và hiện tượng đều tồn tại khách quan, là cái vốn có của sự vật.",
+      "Hiện tượng là thực thể độc lập không gắn với bản chất."
     ],
     "answer": [
       "C"
@@ -7653,7 +7756,8 @@
     "options": [
       "Hiện tượng không bộc lộ bản chất",
       "Có hiện tượng hoàn toàn không biểu hiện bản chất.",
-      "Hiện tượng nào cũng biểu hiện bản chất ở một mức độ nhất định."
+      "Hiện tượng nào cũng biểu hiện bản chất ở một mức độ nhất định.",
+      "Hiện tượng luôn phản ánh sai lệch hoàn toàn bản chất."
     ],
     "answer": [
       "C"
@@ -7676,7 +7780,8 @@
     "options": [
       "Bản chất không được biểu hiện ở hiện tượng",
       "Bản chất nào hiện tượng ấy, bản chất hoàn toàn đồng nhất với hiện tượng.",
-      "Bản chất nào hiện tượng ấy, bản chất thay đổi hiện tượng biểu hiện nó cũng thay đổi."
+      "Bản chất nào hiện tượng ấy, bản chất thay đổi hiện tượng biểu hiện nó cũng thay đổi.",
+      "Hiện tượng quyết định hoàn toàn bản chất của sự vật."
     ],
     "answer": [
       "C"
@@ -7699,7 +7804,8 @@
     "options": [
       "Bản chất và hiện tượng không hoàn toàn phù hợp nhau.",
       "Cùng một bản chất có thể biểu hiện ở nhiều hiện tượng khác nhau",
-      "Một bản chất không thể biểu hiện ở nhiều hiện tượng khác nhau."
+      "Một bản chất không thể biểu hiện ở nhiều hiện tượng khác nhau.",
+      "Hiện tượng có thể che giấu hoặc xuyên tạc phần nào bản chất."
     ],
     "answer": [
       "C"
@@ -7890,7 +7996,8 @@
     "options": [
       "Sự nhận biết được hay không nhận biết được.",
       "Sự xác định hay không xác định.",
-      "Sự có mặt và không có mặt trên thực tế"
+      "Sự có mặt và không có mặt trên thực tế",
+      "Sự tồn tại khách quan hay chủ quan."
     ],
     "answer": [
       "C"
@@ -7913,7 +8020,8 @@
     "options": [
       "Khả năng và hiện thực đều tồn tại khách quan.",
       "Khả năng và hiện thực không tách rời nhau",
-      "Chỉ có hiện thực tồn tại khách quan, khả năng chỉ là cảm giác của con người."
+      "Chỉ có hiện thực tồn tại khách quan, khả năng chỉ là cảm giác của con người.",
+      "Trong những điều kiện nhất định, khả năng có thể chuyển hóa thành hiện thực."
     ],
     "answer": [
       "C"
@@ -7936,7 +8044,8 @@
     "options": [
       "Cùng một sự vật, trong những điều kiện nhất định tồn tại nhiều khả năng.",
       "Một sự vật trong những điều kiện nhất định chỉ tồn tại một khả năng.",
-      "Hiện thực thay đổi khả năng cũng thay đổi."
+      "Hiện thực thay đổi khả năng cũng thay đổi.",
+      "Hiện thực là cái đã có, còn khả năng là cái chưa có nhưng sẽ có khi đủ điều kiện."
     ],
     "answer": [
       "B"
@@ -7959,7 +8068,8 @@
     "options": [
       "Trong hoạt động thực tiễn phải dựa vào khả năng.",
       "Trong hoạt động thực tiễn phải dựa vào hiện thực, không cần tính đến khả năng.",
-      "Trong hoạt động thực tiễn phải dựa vào hiện thực, đồng thời phải tính đến khả năng."
+      "Trong hoạt động thực tiễn phải dựa vào hiện thực, đồng thời phải tính đến khả năng.",
+      "Trong hoạt động thực tiễn chỉ cần chờ đợi khả năng tự biến thành hiện thực."
     ],
     "answer": [
       "C"
@@ -7982,7 +8092,8 @@
     "options": [
       "Triết học duy vật biện chứng.",
       "Triết học duy vật siêu hình.",
-      "Triết học biện chứng duy tâm."
+      "Triết học biện chứng duy tâm.",
+      "Triết học bất khả tri."
     ],
     "answer": [
       "B"
@@ -8005,7 +8116,8 @@
     "options": [
       "1- Tính quy định, 2- Vốn có của sự vật.",
       "1- Mối liên hệ, 2- Của các sự vật.",
-      "1- Các nguyên nhân, 2- Của các sự vật."
+      "1- Các nguyên nhân, 2- Của các sự vật.",
+      "1- Hình thức bên ngoài, 2- Chủ quan của con người."
     ],
     "answer": [
       "A"
@@ -8028,7 +8140,8 @@
     "options": [
       "Thuộc tính của sự vật là những đặc tính vốn có của sự vật.",
       "Thuộc tính của sự vật bộc lộ thông qua sự tác động giữa các sự vật",
-      "Thuộc tính của sự vật không phải là cái vốn có của sự vật"
+      "Thuộc tính của sự vật không phải là cái vốn có của sự vật",
+      "Chất của sự vật được quy định bởi các thuộc tính cơ bản của nó."
     ],
     "answer": [
       "C"
@@ -8099,7 +8212,8 @@
     "options": [
       "Chất của sự vật được biểu hiện thông qua thuộc tính của sự vật.",
       "Mọi thuộc tính đều biểu hiện chất của sự vật.",
-      "Thuộc tính thay đổi, luôn làm cho chất của sự vật thay đổi."
+      "Thuộc tính thay đổi, luôn làm cho chất của sự vật thay đổi.",
+      "Chất tồn tại tách rời hoàn toàn khỏi mọi thuộc tính của sự vật."
     ],
     "answer": [
       "A"
@@ -8122,7 +8236,8 @@
     "options": [
       "Chất của sự vật phụ thuộc vào số lượng các yếu tố tạo thành sự vật.",
       "Chất của sự vật phụ thuộc vào phương thức kết hợp các yếu tố của sự vật.",
-      "Mọi sự thay đổi phương thức kết hợp các yếu tố của sự vật, đều không làm cho chất của sự vật thay đổi."
+      "Mọi sự thay đổi phương thức kết hợp các yếu tố của sự vật, đều không làm cho chất của sự vật thay đổi.",
+      "Sự thay đổi về lượng đạt tới điểm nút sẽ dẫn đến sự thay đổi về chất."
     ],
     "answer": [
       "C"
@@ -8145,7 +8260,8 @@
     "options": [
       "1- tính quy định vốn có, 2- số lượng, quy mô, trình độ, nhịp điệu",
       "1- mối liên hệ và phụ thuộc, 2- bản chất bên trong.",
-      "1- mức độ quy mô, 2- chất lượng, phẩm chất."
+      "1- mức độ quy mô, 2- chất lượng, phẩm chất.",
+      "1- bản chất bất biến, 2- hình thức bên ngoài."
     ],
     "answer": [
       "A"
@@ -8240,7 +8356,8 @@
     "options": [
       "Độ là phạm trù chỉ sự biến đổi của lượng.",
       "Độ là phạm trù chỉ sự biến đổi của chất.",
-      "Độ là phạm trù triết học chỉ giới hạn biến đổi của lượng, trong đó chưa làm thay đổi chất của sự vật."
+      "Độ là phạm trù triết học chỉ giới hạn biến đổi của lượng, trong đó chưa làm thay đổi chất của sự vật.",
+      "Độ là giới hạn mà tại đó lượng và chất hoàn toàn tách rời nhau."
     ],
     "answer": [
       "C"
@@ -8287,7 +8404,8 @@
     "options": [
       "Quy luật lượng - chất.",
       "Quy luật phủ định của phủ định.",
-      "Quy luật mâu thuẫn."
+      "Quy luật mâu thuẫn.",
+      "Quy luật phủ định của phủ định và quy luật nhân quả."
     ],
     "answer": [
       "A"
@@ -8478,7 +8596,8 @@
     "options": [
       "Là hạt nhân của phép biện chứng duy vật, vạch ra nguồn gốc bên trong của sự vận động và phát triển.",
       "Vạch ra xu hướng của sự phát triển.",
-      "Vạch ra cách thức của sự phát triển."
+      "Vạch ra cách thức của sự phát triển.",
+      "Phủ nhận vai trò của đấu tranh giữa các mặt đối lập."
     ],
     "answer": [
       "A"
@@ -8549,7 +8668,8 @@
     "options": [
       "Mâu thuẫn tồn tại khách quan trong mọi sự vật, hiện tượng, quá trình của tự nhiên, xã hội và tư duy.",
       "Mâu thuẫn chỉ tồn tại trong tư duy.",
-      "Mâu thuẫn chỉ tồn tại trong một số hiện tượng."
+      "Mâu thuẫn chỉ tồn tại trong một số hiện tượng.",
+      "Mâu thuẫn chỉ xuất hiện trong xã hội có giai cấp đối kháng."
     ],
     "answer": [
       "A"
@@ -8572,7 +8692,8 @@
     "options": [
       "Chỉ thống nhất với nhau.",
       "Chỉ có mặt đấu tranh với nhau.",
-      "Vừa thống nhất vừa đấu tranh với nhau."
+      "Vừa thống nhất vừa đấu tranh với nhau.",
+      "Hoàn toàn tách rời nhau."
     ],
     "answer": [
       "C"
@@ -8595,7 +8716,8 @@
     "options": [
       "Thống nhất của các mặt đối lập",
       "Đấu tranh của các mặt đối lập",
-      "Cả A và B."
+      "Cả A và B.",
+      "Sự chuyển hóa thành cái khác."
     ],
     "answer": [
       "A"
@@ -8618,7 +8740,8 @@
     "options": [
       "Trong mâu thuẫn biện chứng thống nhất và đấu tranh của các mặt đối lập là không thể tách rời nhau.",
       "Sự vận động và phát triển của sự vật chỉ do một mình sự đấu tranh của các mặt đối lập quyết định.",
-      "Sự vận động và phát triển của sự vật là do sự thống nhất và đấu tranh của các mặt đối lập quyết định."
+      "Sự vận động và phát triển của sự vật là do sự thống nhất và đấu tranh của các mặt đối lập quyết định.",
+      "Đấu tranh giữa các mặt đối lập là tuyệt đối, thống nhất là tương đối."
     ],
     "answer": [
       "B"
@@ -8641,7 +8764,8 @@
     "options": [
       "Mâu thuẫn chủ yếu.",
       "Mâu thuẫn bên trong",
-      "Mâu thuẫn cơ bản."
+      "Mâu thuẫn cơ bản.",
+      "Mâu thuẫn thứ yếu."
     ],
     "answer": [
       "C"
@@ -8688,7 +8812,8 @@
     "options": [
       "Trong cả tự nhiên, xã, hội và tư duy.",
       "Trong mọi xã hội.",
-      "Trong xã hội có giai cấp đối kháng"
+      "Trong xã hội có giai cấp đối kháng",
+      "Chỉ tồn tại trong thế giới tự nhiên vô cơ."
     ],
     "answer": [
       "C"
@@ -8735,7 +8860,8 @@
     "options": [
       "Xem xét sự phát triển như một quá trình tiến lên liên tục, không có bước quanh co, thụt lùi, đứt đoạn.",
       "Xem xét sự phát triển là một quá trình tiến từ thấp lên cao. từ đơn giản đến phức tạp. bao hàm cả sự tụt lùi, đứt đoạn.",
-      "Xem xét sự phát triển như là quá trình đi lên bao hàm cả sự lặp lại cái cũ trên cơ sở mới."
+      "Xem xét sự phát triển như là quá trình đi lên bao hàm cả sự lặp lại cái cũ trên cơ sở mới.",
+      "Xem xét sự phát triển là quá trình phủ định biện chứng theo đường xoáy ốc."
     ],
     "answer": [
       "A"
@@ -8758,7 +8884,8 @@
     "options": [
       "Quan điểm biện chứng duy vật.",
       "Quan điểm siêu hình.",
-      "Quan điểm biện chứng duy tâm."
+      "Quan điểm biện chứng duy tâm.",
+      "Quan điểm duy vật lịch sử."
     ],
     "answer": [
       "B"
@@ -8803,9 +8930,10 @@
     "concept": "Phân biệt phủ định biện chứng với phủ định chủ quan/siêu hình",
     "question": "Tôi nói \"bông hoa hồng đỏ\". Tôi lại nói \"bông hoa hồng không đỏ\" để phủ nhận câu nói trước của tôi. Đây có phải là phủ định biện chứng không?",
     "options": [
-      "Không",
-      "Phải",
-      "Vừa phải vừa không phải"
+      "Không, vì đây chỉ là sự phủ định chủ quan từ bên ngoài, không tạo ra sự phát triển của sự vật.",
+      "Phải, vì đã có sự thay thế giữa hai phán đoán trái ngược nhau về cùng một sự vật.",
+      "Phải, vì mọi sự bác bỏ trong tư duy đều thuộc phạm trù phủ định biện chứng.",
+      "Không, vì phủ định biện chứng chỉ diễn ra trong lĩnh vực xã hội, không có trong tự nhiên."
     ],
     "answer": [
       "A"
@@ -8852,7 +8980,8 @@
     "options": [
       "Quan điểm biện chứng duy vật",
       "Quan điểm biện chứng duy tâm",
-      "Quan điểm siêu hình, phản biện chứng."
+      "Quan điểm siêu hình, phản biện chứng.",
+      "Quan điểm duy vật lịch sử."
     ],
     "answer": [
       "C"
@@ -8875,7 +9004,8 @@
     "options": [
       "Phủ định của phủ định kết thúc một chu kỳ phát triển của sự vật",
       "Phủ định của phủ định mở đầu một chu kỳ phát triển mới của sự vật",
-      "Phủ định của phủ định kết thúc sự phát triển của sự vật"
+      "Phủ định của phủ định kết thúc sự phát triển của sự vật",
+      "Phủ định của phủ định diễn ra theo hình thức đường xoáy ốc đi lên."
     ],
     "answer": [
       "C"
@@ -9114,7 +9244,8 @@
     "options": [
       "Chủ nghĩa duy vật đều thừa nhận nhận thức là sự phản ánh hiện thực khách quan vào đầu óc con người",
       "CNDV đều thừa nhận nhận thức là sự phản ánh sáng tạo hiện thực khách quan vào trong đầu óc con người dựa trên cơ sở thực tiễn",
-      "CNDVBC thừa nhận nhận thức là quá trình phản ánh sáng tạo hiện thực khách quan vào trong đầu óc con người trên cơ sở thực tiễn."
+      "CNDVBC thừa nhận nhận thức là quá trình phản ánh sáng tạo hiện thực khách quan vào trong đầu óc con người trên cơ sở thực tiễn.",
+      "Chủ nghĩa duy tâm phủ nhận nguồn gốc khách quan của nhận thức."
     ],
     "answer": [
       "B"
@@ -9137,7 +9268,8 @@
     "options": [
       "Chủ nghĩa duy vật biện chứng",
       "Chủ nghĩa duy tâm chủ quan",
-      "Chủ nghĩa duy tâm khách quan"
+      "Chủ nghĩa duy tâm khách quan",
+      "Chủ nghĩa duy vật siêu hình"
     ],
     "answer": [
       "A"
@@ -9160,7 +9292,8 @@
     "options": [
       "Nhận thức kinh nghiệm tự nó không chứng minh được tính tất yếu",
       "Nhận thức kinh nghiệm tự nó chứng minh được tính tất yếu",
-      "Lý luận không tự phát xuất hiện từ kinh nghiệm"
+      "Lý luận không tự phát xuất hiện từ kinh nghiệm",
+      "Lý luận được hình thành thông qua khái quát hóa, trừu tượng hóa."
     ],
     "answer": [
       "B"
@@ -9279,7 +9412,8 @@
     "options": [
       "Mọi hoạt động vật chất của con người",
       "Hoạt động tư duy sáng tạo ra các ý tưởng",
-      "Hoạt động quan sát và thực nghiệm khoa học."
+      "Hoạt động quan sát và thực nghiệm khoa học.",
+      "Hoạt động cầu nguyện và suy tưởng thuần túy"
     ],
     "answer": [
       "C"
@@ -9302,7 +9436,8 @@
     "options": [
       "Hoạt động sản xuất vật chất",
       "Hoạt động chính trị xã hội",
-      "Hoạt động quan sát và thực nghiệm khoa học"
+      "Hoạt động quan sát và thực nghiệm khoa học",
+      "Hoạt động nghệ thuật và giải trí"
     ],
     "answer": [
       "A"
@@ -9325,7 +9460,8 @@
     "options": [
       "Được nhiều người thừa nhận.",
       "Đảm bảo không mâu thuẫn trong suy luận.",
-      "Thực tiễn"
+      "Thực tiễn",
+      "Sự phù hợp với ý muốn của số đông."
     ],
     "answer": [
       "C"
@@ -9348,7 +9484,8 @@
     "options": [
       "Thực tiễn là tiêu chuẩn của chân lý có tính chất tương đối.",
       "Thực tiễn là tiêu chuẩn của chân lý có tính chất tuyệt đối.",
-      "Thực tiễn là tiêu chuẩn của chân lý vừa có tính chất tương đối vừa có tính chất tuyệt đối."
+      "Thực tiễn là tiêu chuẩn của chân lý vừa có tính chất tương đối vừa có tính chất tuyệt đối.",
+      "Thực tiễn không thể làm tiêu chuẩn kiểm nghiệm chân lý."
     ],
     "answer": [
       "C"
@@ -9563,7 +9700,8 @@
     "options": [
       "Nhận thức cảm tính",
       "Nhận thức lý tính",
-      "Nhận thức kinh nghiệm"
+      "Nhận thức kinh nghiệm",
+      "Nhận thức cảm giác"
     ],
     "answer": [
       "B"
@@ -9586,7 +9724,8 @@
     "options": [
       "Cảm giác, tri giác và biểu tượng",
       "Khái niệm, phán đoán, suy luận",
-      "Tri giác, biểu tượng, khái niệm"
+      "Tri giác, biểu tượng, khái niệm",
+      "Thực nghiệm, quan sát, mô tả"
     ],
     "answer": [
       "B"
@@ -9633,7 +9772,8 @@
     "options": [
       "Phoi-ơ-bắc; chủ nghĩa duy vật siêu hình.",
       "Lênin; chủ nghĩa duy vật biện chứng.",
-      "Hêghen; chủ nghĩa duy tâm khách quan."
+      "Hêghen; chủ nghĩa duy tâm khách quan.",
+      "Cantơ; thuyết bất khả tri."
     ],
     "answer": [
       "B"
@@ -9704,7 +9844,8 @@
     "options": [
       "1- cảm giác của con người; 2- ý niệm tuyệt đối",
       "1- Tri thức; 2- thực tiễn",
-      "1- ý kiến; 2- nhiều người"
+      "1- ý kiến; 2- nhiều người",
+      "1- biểu tượng; 2- trực giác"
     ],
     "answer": [
       "B"
@@ -9847,7 +9988,8 @@
     "options": [
       "Hoạt động sinh sản duy trì nòi giống.",
       "Lao động.",
-      "Hoạt động tư duy phê phán."
+      "Hoạt động tư duy phê phán.",
+      "Sự thay đổi ngẫu nhiên của khí hậu."
     ],
     "answer": [
       "B"
@@ -10642,7 +10784,8 @@
     "options": [
       "Đổi mới kinh tế trước, đổi mới chính trị sau.",
       "Đổi mới chính trị trước, đổi mới kinh tế sau.",
-      "Kết hợp đổi mới kinh tế với đổi mới chính trị."
+      "Kết hợp đổi mới kinh tế với đổi mới chính trị.",
+      "Giữ nguyên cơ chế tập trung quan liêu bao cấp."
     ],
     "answer": [
       "C"
@@ -13396,6 +13539,742 @@
       "Cá nhân không đồng nhất/độc lập XH -> Sản phẩm của xã hội"
     ],
     "page": "C3/tr.169",
+    "corrected": false
+  },
+  {
+    "id": "R1190",
+    "rawNum": 1190,
+    "chapter": 1,
+    "topicId": "1.04",
+    "topic": "Triết học - hạt nhân lý luận của thế giới quan",
+    "concept": "Thứ tự xuất hiện các hình thức thế giới quan trong lịch sử",
+    "question": "Hãy sắp xếp theo trình tự xuất hiện từ sớm nhất đến muộn nhất các hình thức thế giới quan sau:",
+    "options": [
+      "Tôn giáo - thần thoại - triết học",
+      "Thần thoại - tôn giáo - triết học",
+      "Triết học - tôn giáo - thần thoại",
+      "Thần thoại - triết học - tôn giáo"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Thế giới quan -> Thần thoại -> Tôn giáo -> Triết học"
+    ],
+    "page": "220-câu/câu.6",
+    "corrected": false
+  },
+  {
+    "id": "R1191",
+    "rawNum": 1191,
+    "chapter": 1,
+    "topicId": "1.06",
+    "topic": "Chủ nghĩa duy vật và chủ nghĩa duy tâm",
+    "concept": "Ba hình thức cơ bản của chủ nghĩa duy vật trong lịch sử",
+    "question": "Hình thức phát triển cơ bản của chủ nghĩa duy vật trong lịch sử là:",
+    "options": [
+      "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật tầm thường, chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật cổ đại, chủ nghĩa duy vật biện chứng",
+      "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật biện chứng, chủ nghĩa duy vật siêu hình",
+      "Chủ nghĩa duy vật chất phác, chủ nghĩa duy vật siêu hình, chủ nghĩa duy vật biện chứng"
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      "3 hình thức CNDV -> Chất phác -> Siêu hình -> Biện chứng"
+    ],
+    "page": "220-câu/câu.112",
+    "corrected": false
+  },
+  {
+    "id": "R1192",
+    "rawNum": 1192,
+    "chapter": 2,
+    "topicId": "2.03",
+    "topic": "Các hình thức tồn tại của vật chất (vận động, không gian, thời gian)",
+    "concept": "Không gian và thời gian gắn liền với vật chất",
+    "question": "Điền từ thích hợp vào chỗ trống; Ph. Ăngghen viết: \"Các hình thức tồn tại cơ bản của vật chất là không gian và thời gian. Và vật chất tồn tại ngoài thời gian cũng hoàn toàn ... như tồn tại ngoài không gian\".",
+    "options": [
+      "Vô nghĩa",
+      "Vô tận",
+      "Vô lý",
+      "Vô hạn"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Vật chất ngoài thời gian/không gian -> Vô lý (Ăngghen)"
+    ],
+    "page": "220-câu/câu.175",
+    "corrected": false
+  },
+  {
+    "id": "R1193",
+    "rawNum": 1193,
+    "chapter": 2,
+    "topicId": "2.02",
+    "topic": "Quan niệm của triết học Mác - Lênin về vật chất",
+    "concept": "Phân biệt vật chất (phạm trù) với vật thể cụ thể",
+    "question": "Căn cứ vào nội dung định nghĩa vật chất của V.I. Lênin, hãy chọn đáp án phù hợp nhất:",
+    "options": [
+      "Cây viết là vật chất nói chung",
+      "Vật chất chỉ là cây viết",
+      "Cây viết là một hình thức tồn tại cụ thể của vật chất",
+      "Cây viết không phải là vật chất"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Vật thể cụ thể -> Hình thức tồn tại của vật chất"
+    ],
+    "page": "220-câu/câu.186",
+    "corrected": false
+  },
+  {
+    "id": "R1194",
+    "rawNum": 1194,
+    "chapter": 2,
+    "topicId": "2.02",
+    "topic": "Quan niệm của triết học Mác - Lênin về vật chất",
+    "concept": "Khả năng nhận thức thế giới trong định nghĩa vật chất của Lênin",
+    "question": "Khi nói về vật chất là cái được cảm giác của chúng ta chép lại, chụp lại, phản ánh lại, về mặt nhận thức luận V.I. Lênin muốn khẳng định điều gì?",
+    "options": [
+      "Cảm giác, ý thức của chúng ta có khả năng phản ánh đúng thế giới khách quan",
+      "Cảm giác, ý thức của chúng ta không thể phản ánh đúng thế giới vật chất",
+      "Cảm giác, ý thức phụ thuộc thụ động hoàn toàn vào thế giới vật chất",
+      "Cảm giác, ý thức là nguồn gốc sinh ra thế giới vật chất"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Chép lại, chụp lại, phản ánh -> Khả năng nhận thức đúng thế giới khách quan"
+    ],
+    "page": "220-câu/câu.187",
+    "corrected": false
+  },
+  {
+    "id": "R1195",
+    "rawNum": 1195,
+    "chapter": 2,
+    "topicId": "2.05",
+    "topic": "Nguồn gốc của ý thức",
+    "concept": "Vai trò của lao động trong sự hình thành con người và ý thức",
+    "question": "Ph. Ăngghen viết: \"... là điều kiện cơ bản đầu tiên của toàn bộ đời sống loài người, và như thế đến một mức mà trên một ý nghĩa nào đó, chúng ta phải nói nó đã sáng tạo ra bản thân con người\". Hãy điền vào chỗ trống:",
+    "options": [
+      "Lao động",
+      "Vật chất",
+      "Tự nhiên",
+      "Ngôn ngữ"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Sáng tạo ra bản thân con người -> Lao động (Ăngghen)"
+    ],
+    "page": "220-câu/câu.117",
+    "corrected": false
+  },
+  {
+    "id": "R1196",
+    "rawNum": 1196,
+    "chapter": 2,
+    "topicId": "2.05",
+    "topic": "Nguồn gốc của ý thức",
+    "concept": "Con vật không có ý thức",
+    "question": "Căn cứ vào nguồn gốc sinh ra ý thức thì con vật có ý thức không?",
+    "options": [
+      "Có, vì động vật bậc cao cũng có bộ não và hệ thần kinh",
+      "Vừa có vừa không, tùy thuộc vào loài động vật",
+      "Lúc có lúc không, khi chúng phản xạ với môi trường",
+      "Không, vì con vật không có lao động, ngôn ngữ và bộ óc người"
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      "Con vật -> Không có ý thức (chỉ có tâm lý động vật)"
+    ],
+    "page": "220-câu/câu.191",
+    "corrected": false
+  },
+  {
+    "id": "R1197",
+    "rawNum": 1197,
+    "chapter": 2,
+    "topicId": "2.17",
+    "topic": "Quy luật chuyển hóa từ những thay đổi về lượng thành những thay đổi về chất",
+    "concept": "Tính khách quan của phạm trù lượng",
+    "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai khi nói về phạm trù \"lượng\"?",
+    "options": [
+      "Lượng là tính quy định vốn có của sự vật",
+      "Lượng nói lên quy mô, trình độ phát triển của sự vật",
+      "Lượng tồn tại khách quan gắn liền với sự vật",
+      "Lượng chỉ tồn tại trong tư duy chủ quan của con người"
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      "Phạm trù lượng -> Tồn tại khách quan, không phải chủ quan"
+    ],
+    "page": "220-câu/câu.136",
+    "corrected": false
+  },
+  {
+    "id": "R1198",
+    "rawNum": 1198,
+    "chapter": 2,
+    "topicId": "2.18",
+    "topic": "Quy luật thống nhất và đấu tranh của các mặt đối lập",
+    "concept": "Khái niệm sự thống nhất của các mặt đối lập",
+    "question": "Các mặt đối lập ràng buộc nhau, tạo tiền đề tồn tại cho nhau, triết học gọi là:",
+    "options": [
+      "Sự đấu tranh của các mặt đối lập",
+      "Sự thống nhất của các mặt đối lập",
+      "Sự chuyển hóa của các mặt đối lập",
+      "Sự tương đồng của các mặt đối lập"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Ràng buộc, tạo tiền đề cho nhau -> Sự thống nhất của các mặt đối lập"
+    ],
+    "page": "220-câu/câu.139",
+    "corrected": false
+  },
+  {
+    "id": "R1199",
+    "rawNum": 1199,
+    "chapter": 2,
+    "topicId": "2.22",
+    "topic": "Các giai đoạn cơ bản của quá trình nhận thức",
+    "concept": "Các hình thức của nhận thức cảm tính (trực quan sinh động)",
+    "question": "Quá trình nhận thức: cảm giác – tri giác – biểu tượng thuộc giai đoạn nhận thức nào?",
+    "options": [
+      "Trực quan sinh động (nhận thức cảm tính)",
+      "Tư duy trừu tượng (nhận thức lý tính)",
+      "Nhận thức khoa học",
+      "Nhận thức lý luận"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Cảm giác - tri giác - biểu tượng -> Trực quan sinh động (cảm tính)"
+    ],
+    "page": "220-câu/câu.71",
+    "corrected": false
+  },
+  {
+    "id": "R1200",
+    "rawNum": 1200,
+    "chapter": 2,
+    "topicId": "2.22",
+    "topic": "Các giai đoạn cơ bản của quá trình nhận thức",
+    "concept": "Hình thức tri giác trong nhận thức cảm tính",
+    "question": "Hình thức nhận thức nào cần có sự tác động trực tiếp của sự vật vào các cơ quan cảm giác của con người để tạo ra hình ảnh tương đối toàn vẹn về sự vật?",
+    "options": [
+      "Suy luận",
+      "Khái niệm",
+      "Tri giác",
+      "Phán đoán"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Tác động trực tiếp các giác quan -> Tri giác"
+    ],
+    "page": "220-câu/câu.73",
+    "corrected": false
+  },
+  {
+    "id": "R1201",
+    "rawNum": 1201,
+    "chapter": 3,
+    "topicId": "3.01",
+    "topic": "Sản xuất vật chất là cơ sở của sự tồn tại và phát triển xã hội",
+    "concept": "Ba quá trình của sản xuất xã hội",
+    "question": "Sản xuất xã hội bao gồm các quá trình nào?",
+    "options": [
+      "Sản xuất vật chất, sản xuất tinh thần và sản xuất của cải",
+      "Sản xuất của cải, sản xuất ra tư liệu sản xuất và sản xuất ra vật phẩm tiêu dùng",
+      "Sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người",
+      "Sản xuất vật chất, sản xuất văn hóa và sản xuất ra môi trường sinh thái"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Sản xuất xã hội -> Sản xuất vật chất + tinh thần + bản thân con người"
+    ],
+    "page": "220-câu/câu.153",
+    "corrected": false
+  },
+  {
+    "id": "R1202",
+    "rawNum": 1202,
+    "chapter": 3,
+    "topicId": "3.03",
+    "topic": "Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất",
+    "concept": "Luận điểm cái cối xay của C. Mác về LLSX quyết định QHSX",
+    "question": "C. Mác viết: \"Cái cối xay quay bằng tay đưa lại xã hội có lãnh chúa phong kiến, cái cối xay chạy bằng hơi nước đưa lại xã hội có nhà tư bản công nghiệp\". Câu nói trên phản ánh quan điểm nào?",
+    "options": [
+      "Vai trò quyết định của quan hệ sản xuất đối với lực lượng sản xuất",
+      "Vai trò quyết định của lực lượng sản xuất đối với quan hệ sản xuất",
+      "Vai trò quyết định của cơ sở hạ tầng đối với kiến trúc thượng tầng",
+      "Vai trò quyết định của kiến trúc thượng tầng đối với cơ sở hạ tầng"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Cối xay tay / hơi nước -> LLSX quyết định QHSX"
+    ],
+    "page": "220-câu/câu.159",
+    "corrected": false
+  },
+  {
+    "id": "R1203",
+    "rawNum": 1203,
+    "chapter": 3,
+    "topicId": "3.16",
+    "topic": "Khái niệm con người và bản chất con người",
+    "concept": "Con người là một thực thể sinh học - xã hội",
+    "question": "Khi nói về con người, chủ nghĩa Mác - Lênin cho rằng: \"Con người là một ... sinh học - xã hội\".",
+    "options": [
+      "Cá thể",
+      "Thực thể",
+      "Tập hợp hai mặt",
+      "Sinh vật"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Con người -> Thực thể sinh học - xã hội"
+    ],
+    "page": "220-câu/câu.174",
+    "corrected": false
+  },
+  {
+    "id": "R1204",
+    "rawNum": 1204,
+    "chapter": 2,
+    "topicId": "2.08",
+    "topic": "Mối quan hệ giữa vật chất và ý thức",
+    "concept": "Ca dao/tục ngữ thể hiện vật chất quyết định ý thức",
+    "question": "Câu tục ngữ nào sau đây biểu hiện vai trò quyết định của vật chất đối với ý thức?",
+    "options": [
+      "Tốt gỗ hơn tốt nước sơn",
+      "Có thực mới vực được đạo",
+      "Không thầy đố mày làm nên",
+      "Đi một ngày đàng học một sàng khôn"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Vật chất quyết định ý thức -> Có thực mới vực được đạo"
+    ],
+    "page": "220-câu/câu.194",
+    "corrected": false
+  },
+  {
+    "id": "R1205",
+    "rawNum": 1205,
+    "chapter": 2,
+    "topicId": "2.08",
+    "topic": "Mối quan hệ giữa vật chất và ý thức",
+    "concept": "Tính độc lập tương đối của ý thức qua nhận định thực tế",
+    "question": "Câu nào sau đây thể hiện tính độc lập tương đối của ý thức?",
+    "options": [
+      "Có tiền mua tiên cũng được",
+      "Có tiền mua được tất cả mọi thứ",
+      "Tiền không mua được tình yêu và nhân phẩm",
+      "Tiền mua được cả giang sơn"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Tính độc lập tương đối của ý thức -> Tiền không mua được tình yêu và nhân phẩm"
+    ],
+    "page": "220-câu/câu.195",
+    "corrected": false
+  },
+  {
+    "id": "R1206",
+    "rawNum": 1206,
+    "chapter": 2,
+    "topicId": "2.10",
+    "topic": "Hai nguyên lý của phép biện chứng duy vật (mối liên hệ phổ biến, phát triển)",
+    "concept": "Tình huống vi phạm quan điểm toàn diện",
+    "question": "Tình cờ chạy xe trên đường, anh Hùng nhìn thấy vợ là chị Lan ngồi sau xe của một người đàn ông lạ. Anh Hùng nổi máu ghen chặn đầu xe lại, đánh người đàn ông lạ và vợ mình phải nhập viện. Qua tình huống này, anh Hùng đã vi phạm quan điểm nào khi xem xét sự vật, sự việc?",
+    "options": [
+      "Quan điểm toàn diện",
+      "Quan điểm phiến diện",
+      "Quan điểm phát triển",
+      "Quan điểm siêu hình"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Nhìn một phía vội kết luận -> Vi phạm quan điểm toàn diện"
+    ],
+    "page": "220-câu/câu.196",
+    "corrected": false
+  },
+  {
+    "id": "R1207",
+    "rawNum": 1207,
+    "chapter": 2,
+    "topicId": "2.10",
+    "topic": "Hai nguyên lý của phép biện chứng duy vật (mối liên hệ phổ biến, phát triển)",
+    "concept": "Kết quả vận dụng quan điểm toàn diện và lịch sử - cụ thể",
+    "question": "Khi con người vận dụng quan điểm toàn diện và quan điểm lịch sử - cụ thể vào xem xét sự vật, sự việc sẽ cho kết quả:",
+    "options": [
+      "Biết được cơ bản, bản chất của sự vật, sự việc",
+      "Chỉ biết được một phần bề ngoài rời rạc",
+      "Biết được tuyệt đối tất cả mọi chi tiết ngay lập tức",
+      "Không thể nhận thức được bản chất sự vật"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Quan điểm toàn diện + lịch sử - cụ thể -> Nắm được cơ bản, bản chất"
+    ],
+    "page": "220-câu/câu.197",
+    "corrected": false
+  },
+  {
+    "id": "R1208",
+    "rawNum": 1208,
+    "chapter": 2,
+    "topicId": "2.10",
+    "topic": "Hai nguyên lý của phép biện chứng duy vật (mối liên hệ phổ biến, phát triển)",
+    "concept": "Ý nghĩa thực tiễn của quan điểm toàn diện và lịch sử - cụ thể",
+    "question": "Vận dụng quan điểm toàn diện và quan điểm lịch sử - cụ thể vào cuộc sống sẽ giúp cho con người:",
+    "options": [
+      "Nhìn nhận vấn đề khách quan hơn, đánh giá cơ bản đúng bản chất vấn đề, tránh rơi vào sai lầm và hạn chế tối đa rủi ro",
+      "Nhìn nhận vấn đề cảm tính, đánh giá phiến diện sai bản chất vấn đề",
+      "Chỉ xem xét một mặt tách rời của vấn đề mà bỏ qua bối cảnh lịch sử",
+      "Bảo thủ, trì trệ, không dám thay đổi trước tình hình mới"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Toàn diện + lịch sử cụ thể -> Nhìn nhận khách quan, đúng bản chất, tránh sai lầm"
+    ],
+    "page": "220-câu/câu.198",
+    "corrected": false
+  },
+  {
+    "id": "R1209",
+    "rawNum": 1209,
+    "chapter": 2,
+    "topicId": "2.10",
+    "topic": "Hai nguyên lý của phép biện chứng duy vật (mối liên hệ phổ biến, phát triển)",
+    "concept": "Vận dụng quan điểm toàn diện, lịch sử - cụ thể trong đánh giá con người",
+    "question": "Vận dụng quan điểm toàn diện, quan điểm lịch sử - cụ thể để nhận xét, đánh giá kết quả công việc của một người, tránh rơi vào phiến diện thì cần phải:",
+    "options": [
+      "Không chỉ dựa trên kết quả cuối cùng mà còn phải xem xét quá trình, từng giai đoạn, thời điểm thực hiện để đánh giá công minh, phù hợp",
+      "Chỉ dựa vào kết quả cuối cùng, phủ nhận hoàn toàn quá trình thực hiện trước đó",
+      "Chỉ căn cứ vào một sai sót nhỏ ở hiện tại để quy kết toàn bộ năng lực",
+      "Đánh giá dựa trên cảm tình cá nhân mà không cần căn cứ thực tế"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Đánh giá toàn diện, lịch sử cụ thể -> Xem xét cả quá trình và từng giai đoạn"
+    ],
+    "page": "220-câu/câu.199",
+    "corrected": false
+  },
+  {
+    "id": "R1210",
+    "rawNum": 1210,
+    "chapter": 2,
+    "topicId": "2.05",
+    "topic": "Nguồn gốc của ý thức",
+    "concept": "Phản ánh tâm lý động vật khác với ý thức con người",
+    "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng về nguồn gốc ý thức, con chó có gì?",
+    "options": [
+      "Ý thức",
+      "Tâm lý động vật",
+      "Tri thức lý luận",
+      "Tư duy trừu tượng"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Động vật bậc cao (con chó) -> Tâm lý động vật (chưa có ý thức)"
+    ],
+    "page": "220-câu/câu.201",
+    "corrected": false
+  },
+  {
+    "id": "R1211",
+    "rawNum": 1211,
+    "chapter": 2,
+    "topicId": "2.10",
+    "topic": "Hai nguyên lý của phép biện chứng duy vật (mối liên hệ phổ biến, phát triển)",
+    "concept": "Thành ngữ thể hiện sự vi phạm quan điểm lịch sử - cụ thể",
+    "question": "Câu thành ngữ, tục ngữ nào sau đây thể hiện sự vi phạm quan điểm lịch sử - cụ thể dẫn đến đánh giá thiếu đúng đắn?",
+    "options": [
+      "Vơ đũa cả nắm",
+      "Một cây làm chẳng nên non – Ba cây chụm lại nên hòn núi cao",
+      "Đoàn kết, đoàn kết, đại đoàn kết",
+      "Tre già măng mọc"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Vi phạm quan điểm lịch sử - cụ thể -> Vơ đũa cả nắm"
+    ],
+    "page": "220-câu/câu.202",
+    "corrected": false
+  },
+  {
+    "id": "R1212",
+    "rawNum": 1212,
+    "chapter": 2,
+    "topicId": "2.11",
+    "topic": "Cái riêng - cái chung - cái đơn nhất",
+    "concept": "Ví dụ thực tế phân biệt cái chung và cái riêng",
+    "question": "Có 100 sinh viên, hãy xác định đâu là cái chung và đâu là cái riêng:",
+    "options": [
+      "Cái chung là 100 sinh viên, cái riêng là 1 sinh viên",
+      "Cái chung là lớp học, cái riêng là 100 sinh viên",
+      "Cái chung là cả lớp, cái riêng là 1 sinh viên",
+      "Cái chung là những đặc điểm của sinh viên, cái riêng là mỗi một sinh viên cụ thể"
+    ],
+    "answer": [
+      "D"
+    ],
+    "keywords": [
+      "100 sinh viên -> Cái chung là sinh viên, cái riêng là mỗi sinh viên cụ thể"
+    ],
+    "page": "220-câu/câu.203",
+    "corrected": false
+  },
+  {
+    "id": "R1213",
+    "rawNum": 1213,
+    "chapter": 2,
+    "topicId": "2.12",
+    "topic": "Nguyên nhân - kết quả",
+    "concept": "Tình huống một nguyên nhân kéo theo nhiều kết quả",
+    "question": "Sáng mai thi cuối kỳ, mà đêm nay Nam \"cày game\" với đám bạn đến 4 giờ sáng, nên Nam ngủ quên, vắng thi, không có điểm cuối kỳ, dẫn đến rớt môn, phải học lại, mất tiền, tốn thời gian và bị bố mẹ la. Tình huống này minh họa cho:",
+    "options": [
+      "Một nguyên nhân có thể kéo theo nhiều kết quả",
+      "Một kết quả chỉ do một nguyên nhân duy nhất gây ra",
+      "Nguyên nhân luôn xuất hiện sau kết quả",
+      "Nguyên nhân và kết quả tồn tại tách rời nhau"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Cày game -> rớt môn, mất tiền, tốn thời gian -> 1 nguyên nhân nhiều kết quả"
+    ],
+    "page": "220-câu/câu.204",
+    "corrected": false
+  },
+  {
+    "id": "R1214",
+    "rawNum": 1214,
+    "chapter": 2,
+    "topicId": "2.12",
+    "topic": "Nguyên nhân - kết quả",
+    "concept": "Tình huống một kết quả do nhiều nguyên nhân gây ra",
+    "question": "Nam bị té xe và nhập viện với tình trạng rất nặng do chấn thương sọ não. Theo điều tra, Nam té xe trong tình trạng say rượu, tông ba, vượt đèn đỏ và chạy quá tốc độ quy định. Vận dụng cặp phạm trù nguyên nhân – kết quả, tình huống trên cho thấy:",
+    "options": [
+      "Một kết quả luôn chỉ do một nguyên nhân duy nhất gây ra",
+      "Kết quả có thể xuất hiện trước khi có nguyên nhân",
+      "Một kết quả có thể do nhiều nguyên nhân gây ra",
+      "Nguyên nhân bên ngoài không liên quan đến kết quả"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Say rượu + tông ba + vượt đèn đỏ -> té xe -> 1 kết quả nhiều nguyên nhân"
+    ],
+    "page": "220-câu/câu.205",
+    "corrected": false
+  },
+  {
+    "id": "R1215",
+    "rawNum": 1215,
+    "chapter": 2,
+    "topicId": "2.03",
+    "topic": "Các hình thức tồn tại của vật chất (vận động, không gian, thời gian)",
+    "concept": "Biện chứng của vận động và đứng im",
+    "question": "Phát biểu: \"Nó là nó, nó vừa là nó, mà nó không phải là nó\" muốn ám chỉ điều gì trong triết học?",
+    "options": [
+      "Ý thức của con người luôn thay đổi tùy tiện",
+      "Sự vận động, biến đổi không ngừng của sự vật",
+      "Thế giới tồn tại đứng im tuyệt đối",
+      "Bản chất sự vật không thể nhận thức được"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Vừa là nó vừa không phải nó -> Vận động, biến đổi không ngừng"
+    ],
+    "page": "220-câu/câu.206",
+    "corrected": false
+  },
+  {
+    "id": "R1216",
+    "rawNum": 1216,
+    "chapter": 2,
+    "topicId": "2.15",
+    "topic": "Bản chất - hiện tượng",
+    "concept": "Ca dao thể hiện hiện tượng xuyên tạc bản chất",
+    "question": "Câu ca dao \"Thò tay anh ngắt lấy cọng ngò; Thương em đứt ruột giả đò ngó lơ\" là sự biểu hiện của:",
+    "options": [
+      "Hiện tượng tách rời hoàn toàn bản chất",
+      "Hiện tượng xuyên tạc bản chất",
+      "Hiện tượng phản ánh đúng hoàn toàn bản chất",
+      "Bản chất không bao giờ biểu hiện ra bên ngoài"
+    ],
+    "answer": [
+      "B"
+    ],
+    "keywords": [
+      "Thương đứt ruột giả đò ngó lơ -> Hiện tượng xuyên tạc bản chất"
+    ],
+    "page": "220-câu/câu.207",
+    "corrected": false
+  },
+  {
+    "id": "R1217",
+    "rawNum": 1217,
+    "chapter": 2,
+    "topicId": "2.03",
+    "topic": "Các hình thức tồn tại của vật chất (vận động, không gian, thời gian)",
+    "concept": "Luận điểm Không ai tắm hai lần trên một dòng sông",
+    "question": "Câu nói \"Không ai tắm hai lần trên một dòng sông\" của triết gia Hy Lạp cổ đại Hêraclít muốn ám chỉ điều gì?",
+    "options": [
+      "Sự vận động và biến đổi không ngừng của sự vật, hiện tượng",
+      "Sự đứng im tuyệt đối của tự nhiên",
+      "Cảm giác chủ quan của con người quyết định dòng sông",
+      "Sự lặp lại nguyên vẹn của sự vật theo vòng tròn khép kín"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Không ai tắm hai lần trên một dòng sông -> Vận động biến đổi không ngừng"
+    ],
+    "page": "220-câu/câu.208",
+    "corrected": false
+  },
+  {
+    "id": "R1218",
+    "rawNum": 1218,
+    "chapter": 2,
+    "topicId": "2.15",
+    "topic": "Bản chất - hiện tượng",
+    "concept": "Tình huống phân biệt bản chất và hiện tượng",
+    "question": "Anh Nam bị ung thư gan giai đoạn cuối vì quá nghiện rượu. Những tháng cuối đời, anh Nam da vàng như nghệ, kém ăn, sút cân trầm trọng, bụng trướng, mắt lờ đờ. Dựa vào cặp phạm trù Bản chất và hiện tượng, hãy xác định:",
+    "options": [
+      "Ung thư gan là bản chất; hiện tượng là da vàng, kém ăn, sút cân, bụng trướng",
+      "Nghiện rượu là bản chất; ung thư gan là hiện tượng",
+      "Da vàng và sút cân là bản chất; ung thư gan chỉ là hiện tượng bên ngoài",
+      "Cả ung thư gan và các triệu chứng đều chỉ là cảm giác chủ quan"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Ung thư gan (bản chất) -> Da vàng, kém ăn, sút cân (hiện tượng)"
+    ],
+    "page": "220-câu/câu.211",
+    "corrected": false
+  },
+  {
+    "id": "R1219",
+    "rawNum": 1219,
+    "chapter": 2,
+    "topicId": "2.15",
+    "topic": "Bản chất - hiện tượng",
+    "concept": "Tục ngữ về hiện tượng bộc lộ bản chất",
+    "question": "Triết học Mác – Lênin cho rằng muốn hiểu bản chất phải thông qua hiện tượng; dù con người có thể dùng hiện tượng giả để che đậy bản chất nhưng lúc vô ý vẫn để lộ bản chất. Chọn câu tục ngữ phù hợp cho trường hợp này:",
+    "options": [
+      "Nước chảy đá mòn",
+      "Đứng núi này trông núi nọ",
+      "Cây kim giấu trong bọc lâu ngày cũng lòi ra",
+      "Có công mài sắt có ngày nên kim"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Hiện tượng giả che đậy bản chất -> Cây kim giấu trong bọc lâu ngày cũng lòi ra"
+    ],
+    "page": "220-câu/câu.214",
+    "corrected": false
+  },
+  {
+    "id": "R1220",
+    "rawNum": 1220,
+    "chapter": 2,
+    "topicId": "2.05",
+    "topic": "Nguồn gốc của ý thức",
+    "concept": "Ý thức gắn liền với hoạt động bình thường của bộ não người",
+    "question": "Người bị tâm thần có ý thức không?",
+    "options": [
+      "Có đầy đủ như người bình thường vì ý thức độc lập với bộ não",
+      "Hoàn toàn không có trong mọi trường hợp",
+      "Tùy mức độ tổn thương của bộ não, nếu nhẹ thì lúc có lúc không",
+      "Chỉ có ý thức khi sử dụng ngôn ngữ viết"
+    ],
+    "answer": [
+      "C"
+    ],
+    "keywords": [
+      "Người tâm thần -> Tùy mức độ tổn thương của bộ não"
+    ],
+    "page": "220-câu/câu.218",
+    "corrected": false
+  },
+  {
+    "id": "R1221",
+    "rawNum": 1221,
+    "chapter": 3,
+    "topicId": "3.18",
+    "topic": "Quan hệ cá nhân - xã hội; vai trò quần chúng nhân dân và lãnh tụ",
+    "concept": "Chủ thể sáng tạo ra lịch sử",
+    "question": "Chủ nghĩa Mác - Lênin cho rằng chủ thể chân chính sáng tạo ra lịch sử là:",
+    "options": [
+      "Quần chúng nhân dân",
+      "Các vĩ nhân, cá nhân kiệt xuất",
+      "Giai cấp thống trị",
+      "Lực lượng siêu nhiên"
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Chủ thể sáng tạo lịch sử -> Quần chúng nhân dân"
+    ],
+    "page": "220-câu/câu.216",
     "corrected": false
   }
 ]
