@@ -1,5 +1,6 @@
 /* Ôn thi Triết học Mác - Lênin — Học từng chương & Học vẹt cấp tốc */
 const CHAPTER_META = {
+  focus: { title: 'Bộ 97 câu tủ', subtitle: 'Có 15 câu thi — Ưu tiên học thuộc đầu tiên' },
   1: { title: 'Chương 1', subtitle: 'Triết học và vai trò của triết học trong đời sống xã hội' },
   2: { title: 'Chương 2', subtitle: 'Chủ nghĩa duy vật biện chứng' },
   3: { title: 'Chương 3', subtitle: 'Chủ nghĩa duy vật lịch sử' },
@@ -57,9 +58,12 @@ const CHEAT_FORMULAS = [
 // App State
 const state = {
   questions: [],
+  focus97: [],
   byId: new Map(),
   progress: loadProgress(),
   view: 'home',
+  tierFilter: 'core', // 'core' | 'all'
+  examSource: 'core_focus', // 'core_focus' | 'all'
   // Chapter workspace
   chapter: 1,
   mode: 'cram', // 'cram' | 'quiz'
@@ -138,9 +142,24 @@ function hasReferenceOption(options) {
   return options.some(o => REF_OPT_REGEX.test(o.trim()));
 }
 
+function isPinLastOption(q) {
+  if (q.pinLastOption) return true;
+  if (q.options.length !== 4) return false;
+  return REF_OPT_REGEX.test(q.options[3].trim()) && !hasReferenceOption(q.options.slice(0, 3));
+}
+
 function buildOptionsForQuestion(q, smartShuffle) {
   const items = q.options.map((text, idx) => ({ origLetter: String.fromCharCode(65 + idx), text }));
-  if (!smartShuffle || hasReferenceOption(q.options)) return items;
+  if (!smartShuffle) return items;
+  if (isPinLastOption(q)) {
+    const head = items.slice(0, 3);
+    for (let i = head.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [head[i], head[j]] = [head[j], head[i]];
+    }
+    return [...head, items[3]];
+  }
+  if (hasReferenceOption(q.options)) return items;
   // Fisher-Yates shuffle
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -166,8 +185,10 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-function chapterQuestions(ch) {
-  return state.questions.filter(q => q.chapter === ch);
+function chapterQuestions(ch, tierOverride = null) {
+  if (ch === 'focus') return state.focus97;
+  const tier = tierOverride || state.tierFilter;
+  return state.questions.filter(q => q.chapter === ch && (tier === 'all' || q.tier === 'core'));
 }
 
 function getScopedChapterQuestions() {
@@ -212,17 +233,51 @@ function switchView(view) {
 // VIEW 1: HOME
 // ==========================================
 function renderHome() {
-  const total = state.questions.length;
+  const activePool = state.tierFilter === 'core'
+    ? state.questions.filter(q => q.tier === 'core')
+    : state.questions;
+  const total = activePool.length;
   const ok = state.progress.correctIds.size;
   const err = state.progress.wrongIds.size;
   const mem = state.progress.memorizedIds.size;
 
   document.getElementById('globalStats').innerHTML = `
-    <div class="stat-box"><strong>${total}</strong><span>Tổng câu chuẩn</span></div>
+    <div class="stat-box"><strong>${total}</strong><span>${state.tierFilter === 'core' ? 'Câu cốt lõi' : 'Tổng kho câu'}</span></div>
     <div class="stat-box st-ok"><strong>${ok}</strong><span>Đã làm đúng</span></div>
     <div class="stat-box st-err"><strong>${err}</strong><span>Đang sai</span></div>
     <div class="stat-box"><strong>${mem}</strong><span>Đã thuộc vẹt</span></div>
   `;
+
+  // Pinned Focus 97 card
+  const f97 = state.focus97;
+  const fOk = f97.filter(q => state.progress.correctIds.has(q.id)).length;
+  const fErr = f97.filter(q => state.progress.wrongIds.has(q.id)).length;
+  const fPct = f97.length ? Math.round((fOk / f97.length) * 100) : 0;
+  document.getElementById('focusPinnedCard').innerHTML = `
+    <div class="focus-pinned-card">
+      <div class="focus-pinned-main">
+        <span class="focus-pin-badge">★ GHIM ĐẦU TRANG · ƯU TIÊN SỐ 1</span>
+        <h3>Bộ 97 câu tủ (Có 15 câu thi)</h3>
+        <p>Bộ đề trọng tâm thầy phát — mặc định đảo đáp án thông minh, chia chặng 30 câu hoặc trọn 97 câu.</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar"><div class="progress-fill" style="width:${fPct}%"></div></div>
+          <span class="progress-label">${fOk}/${f97.length} (${fPct}%) · Sai: ${fErr}</span>
+        </div>
+      </div>
+      <div class="focus-pinned-actions">
+        <div class="ch-actions-row">
+          <button class="mini-cta" type="button" id="btnFocusCram">⚡ Học vẹt</button>
+          <button class="mini-cta primary" type="button" id="btnFocusQuiz">✍️ Trắc nghiệm</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('btnFocusCram').addEventListener('click', () => openChapter('focus', 'cram'));
+  document.getElementById('btnFocusQuiz').addEventListener('click', () => openChapter('focus', 'quiz'));
+
+  document.querySelectorAll('#homeTierToggle .tier-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tier === state.tierFilter);
+  });
 
   const grid = document.getElementById('chapterGrid');
   grid.innerHTML = [1, 2, 3].map(ch => {
@@ -286,13 +341,16 @@ function openChapter(ch, mode = 'cram') {
 // ==========================================
 function renderChapterView() {
   const ch = state.chapter;
+  const isFocus = ch === 'focus';
   const all = chapterQuestions(ch);
   const ok = all.filter(q => state.progress.correctIds.has(q.id)).length;
   const errQs = all.filter(q => state.progress.wrongIds.has(q.id));
   const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
 
   document.getElementById('chTitle').textContent = `${CHAPTER_META[ch].title}: ${CHAPTER_META[ch].subtitle}`;
-  document.getElementById('chMeta').textContent = `Tổng ${all.length} câu độc nhất · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`;
+  document.getElementById('chMeta').textContent = isFocus
+    ? `Tổng ${all.length} câu tủ · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`
+    : `${state.tierFilter === 'core' ? 'Chế độ Cốt lõi' : 'Tất cả câu'}: ${all.length} câu · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`;
   document.getElementById('chProgressFill').style.width = `${pct}%`;
   document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
 
@@ -301,12 +359,24 @@ function renderChapterView() {
   btnWrong.disabled = errQs.length === 0;
 
   // Chapter switch pills
-  document.getElementById('chapterSwitchPills').innerHTML = [1, 2, 3].map(c => `
-    <button class="ch-pill ${c === ch ? 'active' : ''}" data-sw-ch="${c}" type="button">Chương ${c}</button>
+  const pillKeys = ['focus', 1, 2, 3];
+  document.getElementById('chapterSwitchPills').innerHTML = pillKeys.map(c => `
+    <button class="ch-pill ${c === ch ? 'active' : ''}" data-sw-ch="${c}" type="button">${c === 'focus' ? '★ 97 câu tủ' : `Chương ${c}`}</button>
   `).join('');
   document.querySelectorAll('[data-sw-ch]').forEach(b => {
-    b.addEventListener('click', () => openChapter(Number(b.dataset.swCh), state.mode));
+    b.addEventListener('click', () => {
+      const val = b.dataset.swCh;
+      openChapter(val === 'focus' ? 'focus' : Number(val), state.mode);
+    });
   });
+
+  // Hide tier toggle and topic scope when inside Focus 97
+  const tierToggle = document.getElementById('chapterTierToggle');
+  tierToggle.classList.toggle('hidden', isFocus);
+  tierToggle.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('active', b.dataset.tier === state.tierFilter));
+  const topicBtn = document.querySelector('.scope-btn[data-scope="topic"]');
+  if (topicBtn) topicBtn.classList.toggle('hidden', isFocus);
+  if (isFocus && state.scope === 'topic') state.scope = 'all';
 
   // Mode & Scope buttons
   document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === state.mode));
@@ -389,7 +459,7 @@ function getFilteredCramList(baseList) {
     if (hideMem && state.progress.memorizedIds.has(q.id)) return false;
     if (kw) {
       const ansText = q.answer.map(a => q.options[a.charCodeAt(0) - 65] || '').join(' ');
-      const hay = `${q.question} ${ansText} ${(q.keywords || []).join(' ')} ${q.topic}`.toLowerCase();
+      const hay = `${q.question} ${ansText} ${(q.keywords || []).join(' ')} ${q.topic || ''}`.toLowerCase();
       if (!hay.includes(kw)) return false;
     }
     return true;
@@ -428,12 +498,14 @@ function renderCramCardHTML(q, num) {
   const isMem = state.progress.memorizedIds.has(q.id);
   const ansTexts = q.answer.map(a => q.options[a.charCodeAt(0) - 65] || a);
   const kws = (q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('');
+  const metaTag = q.topicId
+    ? `<span class="tag">#${num} · ${esc(q.topicId)}</span><span class="tag">${esc(q.topic)}</span>`
+    : `<span class="tag">#${num} · Câu tủ ${esc(q.origNum)}</span><span class="tag">Chương ${esc(q.chapter)}</span>`;
   return `
     <article class="cram-card ${isMem ? 'memorized' : ''}">
       <div class="cram-meta">
         <div>
-          <span class="tag">#${num} · ${esc(q.topicId)}</span>
-          <span class="tag">${esc(q.topic)}</span>
+          ${metaTag}
           ${q.page ? `<span class="tag tag-page">${esc(q.page)}</span>` : ''}
           ${q.corrected ? `<span class="tag tag-corrected">Đã đính chính từ PDF gốc</span>` : ''}
         </div>
@@ -445,6 +517,7 @@ function renderCramCardHTML(q, num) {
       <div class="cram-ans">✓ ${ansTexts.map(esc).join(' &nbsp;|&nbsp; ')}</div>
       <div class="kw-row">${kws}</div>
       ${q.corrected && q.explanation ? `<div class="corr-note"><strong>Lưu ý đính chính:</strong> ${esc(q.explanation)}</div>` : ''}
+      ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
     </article>
   `;
 }
@@ -472,7 +545,7 @@ function renderFlashcard(list, container) {
     <div class="fc-card">
       <div>
         <div class="cram-meta">
-          <span class="tag">Thẻ ${state.fcIndex + 1} / ${list.length} · ${esc(q.topicId)}</span>
+          <span class="tag">Thẻ ${state.fcIndex + 1} / ${list.length} · ${esc(q.topicId || `Câu tủ #${q.origNum}`)}</span>
           <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
             ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
           </button>
@@ -484,6 +557,7 @@ function renderFlashcard(list, container) {
           <div class="cram-ans">✓ ${ansTexts.map(esc).join(' | ')}</div>
           <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
           ${q.corrected && q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+          ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
         ` : `
           <button class="btn-primary" id="btnRevealFc" type="button" style="width:100%">Hiện đáp án & Từ khóa</button>
         `}
@@ -563,16 +637,17 @@ function renderQuizCard(container, onFinishCustom = null) {
   }
   const displayOpts = prev ? prev.opts : q._cachedOpts;
   const isMulti = q.answer.length > 1;
-  const lockedNoShuffle = smartShuffle && hasReferenceOption(q.options);
+  const pinnedD = smartShuffle && isPinLastOption(q);
+  const lockedNoShuffle = smartShuffle && !pinnedD && hasReferenceOption(q.options);
 
   container.innerHTML = `
     <div class="quiz-card">
       <div class="quiz-top">
         <div>
           <strong>Câu ${state.quiz.index + 1} / ${list.length}</strong>
-          <span class="tag">${esc(q.topicId)} · ${esc(q.topic)}</span>
+          <span class="tag">${q.topicId ? `${esc(q.topicId)} · ${esc(q.topic)}` : `Câu tủ #${esc(q.origNum)} · Chương ${esc(q.chapter)}`}</span>
           ${q.corrected ? `<span class="tag tag-corrected">Đã đính chính</span>` : ''}
-          ${lockedNoShuffle ? `<span class="tag">Giữ thứ tự đáp án</span>` : ''}
+          ${pinnedD ? `<span class="tag">Đảo A–C, giữ D</span>` : (lockedNoShuffle ? `<span class="tag">Giữ thứ tự đáp án</span>` : '')}
         </div>
         <span class="tag tag-page">${esc(q.page || '')}</span>
       </div>
@@ -611,6 +686,7 @@ function renderQuizCard(container, onFinishCustom = null) {
         <div class="feedback-box ${prev.isCorrect ? 'ok' : 'err'}">
           <strong>${prev.isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng — Đã lưu vào danh sách Câu sai.'}</strong>
           ${q.explanation ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(q.explanation)}</div>` : ''}
+          ${q.note ? `<div style="margin-top:6px"><em>Ghi chú:</em> ${esc(q.note)}</div>` : ''}
           <div class="kw-row" style="margin-top:8px">
             ${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}
           </div>
@@ -742,10 +818,19 @@ function renderExamView() {
   }
 }
 
+function getExamChapterPool(ch) {
+  if (state.examSource === 'all') {
+    return state.questions.filter(q => q.chapter === ch);
+  }
+  const core = state.questions.filter(q => q.chapter === ch && q.tier === 'core');
+  const foc = state.focus97.filter(q => q.chapter === ch);
+  return [...core, ...foc];
+}
+
 function startMockExam() {
-  const c1 = shuffleArray(chapterQuestions(1)).slice(0, 10);
-  const c2 = shuffleArray(chapterQuestions(2)).slice(0, 26);
-  const c3 = shuffleArray(chapterQuestions(3)).slice(0, 14);
+  const c1 = shuffleArray(getExamChapterPool(1)).slice(0, 10);
+  const c2 = shuffleArray(getExamChapterPool(2)).slice(0, 26);
+  const c3 = shuffleArray(getExamChapterPool(3)).slice(0, 14);
   const list = shuffleArray([...c1, ...c2, ...c3]);
 
   const optsMap = new Map();
@@ -1058,7 +1143,27 @@ function bindEvents() {
     document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === 'quiz'));
     document.getElementById('cramArea').classList.add('hidden');
     document.getElementById('quizArea').classList.remove('hidden');
-    startChapterQuiz(errQs, `Câu sai Chương ${state.chapter}`);
+    startChapterQuiz(errQs, state.chapter === 'focus' ? 'Câu sai Bộ 97 câu tủ' : `Câu sai Chương ${state.chapter}`);
+  });
+
+  document.querySelectorAll('[data-tier]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tierFilter = btn.dataset.tier;
+      state.selectedStage = 1;
+      state.fcIndex = 0;
+      state.quiz.isWrongOnly = false;
+      if (state.view === 'home') renderHome();
+      else if (state.view === 'chapter') renderChapterView();
+    });
+  });
+
+  document.querySelectorAll('[data-exam-src]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.examSource = btn.dataset.examSrc;
+      document.querySelectorAll('#examSourceToggle .tier-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.examSrc === state.examSource);
+      });
+    });
   });
 
   document.getElementById('cramSearch').addEventListener('input', () => { state.fcIndex = 0; renderCramArea(); });
@@ -1101,16 +1206,27 @@ function bindEvents() {
 async function init() {
   bindEvents();
   try {
-    const res = await fetch('./questions.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const [resQ, resF] = await Promise.all([
+      fetch('./questions.json', { cache: 'no-cache' }),
+      fetch('./focus_97.json', { cache: 'no-cache' }),
+    ]);
+    if (!resQ.ok) throw new Error(`HTTP ${resQ.status} (questions.json)`);
+    if (!resF.ok) throw new Error(`HTTP ${resF.status} (focus_97.json)`);
+    const [data, focusData] = await Promise.all([resQ.json(), resF.json()]);
     state.questions = data;
+    state.focus97 = focusData;
     for (const q of data) state.byId.set(q.id, q);
+    for (const q of focusData) state.byId.set(q.id, q);
 
-    const c1 = chapterQuestions(1).length;
-    const c2 = chapterQuestions(2).length;
-    const c3 = chapterQuestions(3).length;
-    document.getElementById('headerSubtitle').textContent = `${data.length} câu tinh gọn (C1: ${c1} · C2: ${c2} · C3: ${c3})`;
+    const coreCount = data.filter(q => q.tier === 'core').length;
+    const homeCoreBtn = document.querySelector('#homeTierToggle [data-tier="core"]');
+    const homeAllBtn = document.querySelector('#homeTierToggle [data-tier="all"]');
+    if (homeCoreBtn) homeCoreBtn.textContent = `Cốt lõi (${coreCount})`;
+    if (homeAllBtn) homeAllBtn.textContent = `Tất cả (${data.length})`;
+    const examCoreBtn = document.querySelector('#examSourceToggle [data-exam-src="core_focus"]');
+    if (examCoreBtn) examCoreBtn.textContent = `Cốt lõi + Tủ (${coreCount + focusData.length} câu)`;
+
+    document.getElementById('headerSubtitle').textContent = `${focusData.length} câu tủ · ${coreCount} cốt lõi / ${data.length} kho`;
     document.getElementById('loadingBox').classList.add('hidden');
     updateWrongBadges();
     switchView('home');

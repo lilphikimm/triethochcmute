@@ -49,8 +49,16 @@
         <div class="hero-stats" id="globalStats"></div>
       </div>
 
+      <div id="focusPinnedCard" class="focus-pinned-wrap"></div>
+
       <div class="section-head">
-        <h2>Chọn chương học</h2>
+        <div class="section-head-left">
+          <h2>Học từng chương</h2>
+          <div class="tier-toggle" id="homeTierToggle" role="group" aria-label="Lọc tầng câu hỏi">
+            <button class="tier-btn active" data-tier="core" type="button">Cốt lõi (220)</button>
+            <button class="tier-btn" data-tier="all" type="button">Tất cả (595)</button>
+          </div>
+        </div>
         <button class="btn-ghost btn-sm" id="btnResetProgress" type="button">Xóa tiến độ học</button>
       </div>
 
@@ -113,10 +121,16 @@
           <button class="mode-tab" data-mode="quiz" type="button">✍️ Luyện trắc nghiệm</button>
         </div>
 
-        <div class="scope-tabs">
-          <button class="scope-btn active" data-scope="all" type="button">Toàn bộ chương</button>
-          <button class="scope-btn" data-scope="stage" type="button">Chặng 30 câu</button>
-          <button class="scope-btn" data-scope="topic" type="button">Theo mục kiến thức</button>
+        <div class="scope-row">
+          <div class="scope-tabs">
+            <button class="scope-btn active" data-scope="all" type="button">Toàn bộ chương</button>
+            <button class="scope-btn" data-scope="stage" type="button">Chặng 30 câu</button>
+            <button class="scope-btn" data-scope="topic" type="button">Theo mục kiến thức</button>
+          </div>
+          <div class="tier-toggle" id="chapterTierToggle" role="group" aria-label="Lọc tầng câu hỏi">
+            <button class="tier-btn active" data-tier="core" type="button">Cốt lõi</button>
+            <button class="tier-btn" data-tier="all" type="button">Tất cả</button>
+          </div>
         </div>
 
         <div id="scopePicker" class="scope-picker hidden"></div>
@@ -191,6 +205,10 @@
             <div><strong>50</strong><span>Câu hỏi</span></div>
             <div><strong>45:00</strong><span>Thời gian</span></div>
             <div><strong>Thang 10</strong><span>0.2đ / câu</span></div>
+          </div>
+          <div class="exam-source-row" id="examSourceToggle" role="group" aria-label="Nguồn đề thi thử">
+            <button class="tier-btn active" data-exam-src="core_focus" type="button">Cốt lõi + Tủ (317 câu)</button>
+            <button class="tier-btn" data-exam-src="all" type="button">Toàn bộ kho (595 câu)</button>
           </div>
           <button class="btn-primary btn-lg" id="btnStartExam" type="button">Bắt đầu làm bài ngay</button>
         </div>

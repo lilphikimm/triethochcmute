@@ -3,6 +3,7 @@ node_modules/
 
 # Heavy source PDFs & intermediate data
 *.pdf
+*.docx
 data/
 *.txt
 raw_questions.json
