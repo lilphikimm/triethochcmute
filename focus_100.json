@@ -1,6 +1,6 @@
 [
   {
-    "id": "F01",
+    "id": "F001",
     "origNum": 1,
     "chapter": 1,
     "question": "Theo quan điểm của triết học Mác - Lênin, với tư cách là một hình thái ý thức xã hội, triết học ra đời dựa trên những nguồn gốc cơ bản nào?",
@@ -18,7 +18,7 @@
     ]
   },
   {
-    "id": "F02",
+    "id": "F002",
     "origNum": 2,
     "chapter": 1,
     "question": "Ph. Ăngghen đã chỉ rõ: \"Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề...\" gì?",
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "id": "F03",
+    "id": "F003",
     "origNum": 3,
     "chapter": 1,
     "question": "Loại hình thế giới quan nào được coi là đỉnh cao của các loại thế giới quan trong lịch sử vì đòi hỏi thế giới phải được xem xét dựa trên nguyên lý về mối liên hệ phổ biến và sự phát triển?",
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "id": "F04",
+    "id": "F004",
     "origNum": 4,
     "chapter": 1,
     "question": "Phương pháp tư duy nào đòi hỏi phải nhận thức đối tượng ở trạng thái luôn vận động biến đổi, nằm trong khuynh hướng phổ quát là phát triển và nguồn gốc của sự biến đổi là do mâu thuẫn nội tại?",
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "id": "F05",
+    "id": "F005",
     "origNum": 5,
     "chapter": 1,
     "question": "Sự khác biệt cơ bản giữa chủ nghĩa duy tâm chủ quan và chủ nghĩa duy tâm khách quan là gì?",
@@ -90,7 +90,7 @@
     ]
   },
   {
-    "id": "F06",
+    "id": "F006",
     "origNum": 6,
     "chapter": 1,
     "question": "Hình thức triết học nào thừa nhận tính thứ nhất của ý thức con người, khẳng định mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác?",
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "id": "F07",
+    "id": "F007",
     "origNum": 7,
     "chapter": 1,
     "question": "Chọn phát biểu KHÔNG ĐÚNG về đặc trưng của phương pháp tư duy biện chứng?",
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "id": "F08",
+    "id": "F008",
     "origNum": 8,
     "chapter": 1,
     "question": "C. Mác và Ph. Ăngghen đã kế thừa và cải tạo những yếu tố nào trong triết học cổ điển Đức để xây dựng nên triết học duy vật biện chứng?",
@@ -144,7 +144,7 @@
     ]
   },
   {
-    "id": "F09",
+    "id": "F009",
     "origNum": 9,
     "chapter": 1,
     "question": "Trong quá trình lãnh đạo cách mạng, Đảng Cộng sản Việt Nam đã đóng góp quan trọng vào sự phát triển kho tàng triết học Mác - Lênin thông qua việc hoạch định đường lối thực hiện đồng thời hai nhiệm vụ chiến lược nào sau năm 1954?",
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "id": "F10",
+    "id": "F010",
     "origNum": 10,
     "chapter": 1,
     "question": "Khi làm việc nhóm để giải quyết một đề tài nghiên cứu về nguyên nhân sụp đổ của mô hình chủ nghĩa xã hội ở Liên Xô và Đông Âu, sinh viên cần vận dụng phương pháp luận triết học Mác - Lênin như thế nào để có cách phân tích khoa học nhất?",
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "id": "F11",
+    "id": "F011",
     "origNum": 11,
     "chapter": 2,
     "question": "Bản chất của ý thức là:",
@@ -198,7 +198,7 @@
     ]
   },
   {
-    "id": "F12",
+    "id": "F012",
     "origNum": 12,
     "chapter": 2,
     "question": "Thực tiễn là:",
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "id": "F13",
+    "id": "F013",
     "origNum": 13,
     "chapter": 2,
     "question": "Con đường phát triển của sự vật mà quy luật phủ định của phủ định vạch ra là con đường nào?",
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "id": "F14",
+    "id": "F014",
     "origNum": 14,
     "chapter": 2,
     "question": "Phạm trù triết học nào dùng để chỉ tổng hợp tất cả những mặt, những yếu tố, những quá trình tạo nên sự vật?",
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "id": "F15",
+    "id": "F015",
     "origNum": 15,
     "chapter": 2,
     "question": "Thống nhất của hai mặt đối lập là:",
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "id": "F16",
+    "id": "F016",
     "origNum": 16,
     "chapter": 2,
     "question": "Giai đoạn mà con người sử dụng các giác quan để tác động trực tiếp vào các sự vật nhằm nắm bắt các sự vật ấy được gọi là:",
@@ -288,7 +288,7 @@
     ]
   },
   {
-    "id": "F17",
+    "id": "F017",
     "origNum": 17,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng luận điểm nào sau đây là sai?",
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "id": "F18",
+    "id": "F018",
     "origNum": 18,
     "chapter": 2,
     "question": "Chọn câu trả lời đúng theo quan điểm của triết học Mác-Lênin:",
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "id": "F19",
+    "id": "F019",
     "origNum": 19,
     "chapter": 2,
     "question": "Ph.Ăngghen viết: “...... là điều kiện cơ bản đầu tiên của toàn bộ đời sống loài người, và như thế đến một mức mà trên một ý nghĩa nào đó, chúng ta phải nói: ....... đã sáng tạo ra bản thân con người”. Hãy điền một từ vào chỗ trống để hoàn thiện câu trên.",
@@ -342,7 +342,7 @@
     ]
   },
   {
-    "id": "F20",
+    "id": "F020",
     "origNum": 20,
     "chapter": 2,
     "question": "Phép biện chứng duy vật là:",
@@ -360,7 +360,7 @@
     ]
   },
   {
-    "id": "F21",
+    "id": "F021",
     "origNum": 21,
     "chapter": 2,
     "question": "Khả năng được hình thành do quy luật vận động nội tại của sự vật quy định thì được gọi là:",
@@ -378,7 +378,7 @@
     ]
   },
   {
-    "id": "F22",
+    "id": "F022",
     "origNum": 22,
     "chapter": 2,
     "question": "Quy luật được coi là hạt nhân của phép biện chứng duy vật là:",
@@ -396,7 +396,7 @@
     ]
   },
   {
-    "id": "F23",
+    "id": "F023",
     "origNum": 23,
     "chapter": 2,
     "question": "Thuộc tính đặc trưng của vật chất theo quan niệm của triết học Mác - Lênin là:",
@@ -414,7 +414,7 @@
     ]
   },
   {
-    "id": "F24",
+    "id": "F024",
     "origNum": 24,
     "chapter": 2,
     "question": "Quy luật vạch ra cách thức của sự phát triển là:",
@@ -432,7 +432,7 @@
     ]
   },
   {
-    "id": "F25",
+    "id": "F025",
     "origNum": 25,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là đúng?",
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "id": "F26",
+    "id": "F026",
     "origNum": 26,
     "chapter": 2,
     "question": "“Trong quá trình xây dựng đại học số, cần kế thừa những giá trị của giáo dục truyền thống nhưng phải đổi mới phương pháp dạy học, ứng dụng công nghệ và phát triển năng lực người học”. Đây là quan điểm:",
@@ -468,7 +468,7 @@
     ]
   },
   {
-    "id": "F27",
+    "id": "F027",
     "origNum": 27,
     "chapter": 2,
     "question": "Quan điểm cho rằng: “Phụ nữ chỉ nên làm công việc nội trợ, không phù hợp với các vị trí lãnh đạo”. Đây là quan điểm:",
@@ -486,7 +486,7 @@
     ]
   },
   {
-    "id": "F28",
+    "id": "F028",
     "origNum": 28,
     "chapter": 2,
     "question": "Trong xã hội sự phát triển biểu hiện ra như thế nào?",
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": "F29",
+    "id": "F029",
     "origNum": 29,
     "chapter": 2,
     "question": "Cơ sở lý luận của quan điểm lịch sử - cụ thể là:",
@@ -523,7 +523,7 @@
     "note": "Lưu ý bộ đề: Theo giáo trình, quan điểm lịch sử - cụ thể dựa trên cả nguyên lý mối liên hệ phổ biến và nguyên lý phát triển; nhưng đáp án gốc của bộ đề chọn A — học theo đáp án gốc."
   },
   {
-    "id": "F30",
+    "id": "F030",
     "origNum": 30,
     "chapter": 2,
     "question": "Trong hoạt động thực tiễn sai lầm của trì trệ bảo thủ là do không tôn trọng quy luật nào của phép biện chứng duy vật?",
@@ -541,7 +541,7 @@
     ]
   },
   {
-    "id": "F31",
+    "id": "F031",
     "origNum": 31,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai?",
@@ -559,7 +559,7 @@
     ]
   },
   {
-    "id": "F32",
+    "id": "F032",
     "origNum": 32,
     "chapter": 3,
     "question": "Trong sản xuất xã hội, loại hình sản xuất nào là cơ bản nhất?",
@@ -577,7 +577,7 @@
     ]
   },
   {
-    "id": "F33",
+    "id": "F033",
     "origNum": 33,
     "chapter": 3,
     "question": "Phương diện nào trong phương thức sản xuất thể hiện mối quan hệ giữa con người với tự nhiên trong quá trình sản xuất vật chất?",
@@ -595,7 +595,7 @@
     ]
   },
   {
-    "id": "F34",
+    "id": "F034",
     "origNum": 34,
     "chapter": 3,
     "question": "Mặt nào sau đây trong quan hệ sản xuất giữ vai trò quyết định?",
@@ -613,7 +613,7 @@
     ]
   },
   {
-    "id": "F35",
+    "id": "F035",
     "origNum": 35,
     "chapter": 3,
     "question": "Trong bối cảnh hội nhập quốc tế và chuyển đổi số của Việt Nam hiện nay, yêu cầu quan trọng nhất đối với người lao động là gì?",
@@ -631,7 +631,7 @@
     ]
   },
   {
-    "id": "F36",
+    "id": "F036",
     "origNum": 36,
     "chapter": 3,
     "question": "Một doanh nghiệp tại Việt Nam đầu tư dây chuyền sản xuất tự động nhằm nâng cao năng lực sản xuất, đồng thời thực hiện đầy đủ các quy định pháp luật về lao động và bảo vệ môi trường. Tình huống trên là biểu hiện phương diện nào của nền sản xuất xã hội",
@@ -650,7 +650,7 @@
     "pinLastOption": true
   },
   {
-    "id": "F37",
+    "id": "F037",
     "origNum": 37,
     "chapter": 3,
     "question": "Theo quan điểm của chủ nghĩa duy vật lịch sử, trong bối cảnh Cách mạng công nghiệp lần thứ tư hiện nay, nhận định nào sau đây không đúng về sự phát triển của trí tuệ nhân tạo (AI)?",
@@ -668,7 +668,7 @@
     ]
   },
   {
-    "id": "F38",
+    "id": "F038",
     "origNum": 38,
     "chapter": 3,
     "question": "Thực chất của quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng là:",
@@ -686,7 +686,7 @@
     ]
   },
   {
-    "id": "F39",
+    "id": "F039",
     "origNum": 39,
     "chapter": 3,
     "question": "Căn cứ vào đâu để phân chia giai cấp thành giai cấp cơ bản và giai cấp không cơ bản ?",
@@ -704,7 +704,7 @@
     ]
   },
   {
-    "id": "F40",
+    "id": "F040",
     "origNum": 40,
     "chapter": 3,
     "question": "Nghị quyết số 57-NQ/TW về đột phá, phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia của Bộ Chính trị ban hành năm 2024 phản ánh sự vận dụng nội dung nào trong học thuyết hình thái kinh tế - xã hội?",
@@ -722,7 +722,7 @@
     ]
   },
   {
-    "id": "F41",
+    "id": "F041",
     "origNum": 41,
     "chapter": 3,
     "question": "Yếu tố cơ bản nhất trong kiến trúc thượng tầng của xã hội có giai cấp là: …",
@@ -740,7 +740,7 @@
     ]
   },
   {
-    "id": "F42",
+    "id": "F042",
     "origNum": 42,
     "chapter": 3,
     "question": "Mối quan hệ giữa lĩnh vực kinh tế và lĩnh vực chính trị của xã hội được khái quát trong quy luật nào?",
@@ -759,7 +759,7 @@
     "pinLastOption": true
   },
   {
-    "id": "F43",
+    "id": "F043",
     "origNum": 43,
     "chapter": 3,
     "question": "Trong bối cảnh chuyển đổi số ở Việt Nam hiện nay, việc xây dựng Chính phủ số phản ánh yếu tố nào trong kiến trúc thượng tầng?",
@@ -777,7 +777,7 @@
     ]
   },
   {
-    "id": "F44",
+    "id": "F044",
     "origNum": 44,
     "chapter": 3,
     "question": "Việc các trường đại học đưa nội dung phòng chống tham nhũng, an ninh mạng vào chương trình đào tạo là sự vận dụng chủ yếu của hình thái ý thức xã hội nào?",
@@ -795,7 +795,7 @@
     ]
   },
   {
-    "id": "F45",
+    "id": "F045",
     "origNum": 45,
     "chapter": 3,
     "question": "Bài học kinh nghiệm mà Đảng cộng sản Việt Nam rút ra trong công cuộc đổi mới là gì?",
@@ -813,7 +813,7 @@
     ]
   },
   {
-    "id": "F46",
+    "id": "F046",
     "origNum": 46,
     "chapter": 3,
     "question": "Theo chủ nghĩa duy vật lịch sử, nhà nước mang bản chất của:",
@@ -831,7 +831,7 @@
     ]
   },
   {
-    "id": "F47",
+    "id": "F047",
     "origNum": 47,
     "chapter": 3,
     "question": "Nhận định nào sau đây là sai?",
@@ -849,7 +849,7 @@
     ]
   },
   {
-    "id": "F48",
+    "id": "F048",
     "origNum": 48,
     "chapter": 3,
     "question": "Việc các trường đại học tăng cường giáo dục đạo đức nghề nghiệp, trách nhiệm xã hội và văn hóa ứng xử cho sinh viên trong nội dung chương trình đào tạo là sự thể hiện của hình thái ý thức xã hội nào?",
@@ -867,7 +867,7 @@
     ]
   },
   {
-    "id": "F49",
+    "id": "F049",
     "origNum": 49,
     "chapter": 3,
     "question": "Quan điểm nào sau đây không phải là của chủ nghĩa duy vật lịch sử?",
@@ -885,7 +885,7 @@
     ]
   },
   {
-    "id": "F50",
+    "id": "F050",
     "origNum": 50,
     "chapter": 3,
     "question": "Theo quan điểm của chủ nghĩa duy vật lịch sử về bản chất con người, câu ca dao: “Trong đầm gì đẹp bằng sen, lá xanh bông trắng lại chen nhị vàng, nhị vàng bông trắng lá xanh, gần bùn mà chẳng hôi tanh mùi bùn” nói lên điều gì?",
@@ -903,7 +903,7 @@
     ]
   },
   {
-    "id": "F51",
+    "id": "F051",
     "origNum": 51,
     "chapter": 1,
     "question": "Khi giải quyết mặt thứ nhất vấn đề cơ bản của triết học, trường phái nào cho rằng ý thức, tinh thần, ý niệm, cảm giác là cái có trước giới tự nhiên?",
@@ -921,7 +921,7 @@
     ]
   },
   {
-    "id": "F52",
+    "id": "F052",
     "origNum": 52,
     "chapter": 1,
     "question": "Đoạn tuyệt triệt để với tham vọng coi triết học là “khoa học của các khoa học”, triết học Mác xác định đối tượng nghiên cứu của mình là gì?",
@@ -939,7 +939,7 @@
     ]
   },
   {
-    "id": "F53",
+    "id": "F053",
     "origNum": 53,
     "chapter": 1,
     "question": "Việc giải quyết mặt thứ nhất vấn đề cơ bản của triết học (giữa ý thức và vật chất thì cái nào có trước) đã chia các nhà triết học thành hai trường phái lớn nào?",
@@ -957,7 +957,7 @@
     ]
   },
   {
-    "id": "F54",
+    "id": "F054",
     "origNum": 54,
     "chapter": 1,
     "question": "Hình thức nào của chủ nghĩa duy vật thừa nhận tính thứ nhất của vật chất nhưng lại đồng nhất vật chất với một hay một số chất cụ thể của vật chất?",
@@ -975,7 +975,7 @@
     ]
   },
   {
-    "id": "F55",
+    "id": "F055",
     "origNum": 55,
     "chapter": 1,
     "question": "Khi xem xét một sự vật, nếu chủ thể nhận thức \"chỉ nhìn thấy cây mà không thấy rừng\", chỉ nhìn thấy trạng thái tĩnh mà quên mất sự vận động của sự vật, thì chủ thể đó đang mắc phải sai lầm của phương pháp tư duy nào?",
@@ -993,7 +993,7 @@
     ]
   },
   {
-    "id": "F56",
+    "id": "F056",
     "origNum": 56,
     "chapter": 1,
     "question": "Một nhà khoa học khi nghiên cứu một hiện tượng xã hội chỉ chú ý đến các yếu tố thống kê tĩnh tại ở một thời điểm, tách rời hiện tượng đó khỏi hoàn cảnh lịch sử và phủ nhận mâu thuẫn bên trong của nó. Cách nghiên cứu này mang đặc trưng của phương pháp tư duy nào?",
@@ -1011,7 +1011,7 @@
     ]
   },
   {
-    "id": "F57",
+    "id": "F057",
     "origNum": 57,
     "chapter": 1,
     "question": "Khi thu thập và phân tích tài liệu để viết báo cáo khoa học về sự biến đổi của triết học phương Tây thế kỷ XV - XVII, sinh viên cần vạch ra đặc trưng cốt lõi nào làm nền tảng cho sự chuyển biến tư tưởng ở thời kỳ này?",
@@ -1029,7 +1029,7 @@
     ]
   },
   {
-    "id": "F58",
+    "id": "F058",
     "origNum": 58,
     "chapter": 1,
     "question": "Khi làm việc nhóm để giải quyết một bài tập khoa học chuyên ngành, theo triết học Mác - Lênin, việc các thành viên trong nhóm (dù vô tình hay hữu ý) đều bị chi phối bởi một thế giới quan triết học nhất định được lý giải do đâu?",
@@ -1047,7 +1047,7 @@
     ]
   },
   {
-    "id": "F59",
+    "id": "F059",
     "origNum": 59,
     "chapter": 1,
     "question": "Khi thảo luận nhóm để phân tích nguyên nhân thất bại của một phong trào xã hội, nếu một sinh viên chỉ liệt kê các dữ kiện tĩnh tại ở một thời điểm, tách rời phong trào đó khỏi hoàn cảnh lịch sử, sinh viên này cần phải điều chỉnh phương pháp tư duy nào để phù hợp với yêu cầu phân tích khoa học?",
@@ -1065,7 +1065,7 @@
     ]
   },
   {
-    "id": "F60",
+    "id": "F060",
     "origNum": 60,
     "chapter": 1,
     "question": "Khi giải quyết mặt thứ hai của vấn đề cơ bản của triết học, học thuyết nào khẳng định về nguyên tắc con người có thể hiểu được bản chất của sự vật?",
@@ -1083,7 +1083,7 @@
     ]
   },
   {
-    "id": "F61",
+    "id": "F061",
     "origNum": 61,
     "chapter": 1,
     "question": "Một nhóm sinh viên khi phân tích sự thất bại của một chính sách kinh tế đã chỉ ra rằng: Người ban hành chính sách chỉ mang nguyên lý chung áp dụng vào thực tế mà không tính đến \"kinh nghiệm cụ thể của lịch sử\" và hoàn cảnh thực tại. Theo triết học Mác - Lênin, người ban hành chính sách đã mắc phải sai lầm gì?",
@@ -1101,7 +1101,7 @@
     ]
   },
   {
-    "id": "F62",
+    "id": "F062",
     "origNum": 62,
     "chapter": 1,
     "question": "Khi các thế lực thù địch lợi dụng sự sụp đổ của mô hình chủ nghĩa xã hội ở Liên Xô và Đông Âu để rêu rao rằng \"Chủ nghĩa Mác - Lênin đã lỗi thời\", sinh viên cần vận dụng lập trường triết học nào để phản bác luận điệu này?",
@@ -1119,7 +1119,7 @@
     ]
   },
   {
-    "id": "F63",
+    "id": "F063",
     "origNum": 63,
     "chapter": 1,
     "question": "Một cán bộ quản lý cho rằng chỉ cần học thuộc lòng các nguyên lý triết học Mác - Lênin là có thể tự động giải quyết mọi vấn đề phức tạp tại địa phương mà không cần khảo sát thực tiễn. Theo phương pháp luận mácxít, cán bộ này đã mắc phải sai lầm gì?",
@@ -1137,7 +1137,7 @@
     ]
   },
   {
-    "id": "F64",
+    "id": "F064",
     "origNum": 64,
     "chapter": 1,
     "question": "Vận dụng phương pháp luận của triết học Mác - Lênin vào thực tiễn Đổi mới, Đảng Cộng sản Việt Nam xác định mối quan hệ nào là cốt lõi, mang tính nền tảng cho việc giải quyết các mối quan hệ khác?",
@@ -1155,7 +1155,7 @@
     ]
   },
   {
-    "id": "F65",
+    "id": "F065",
     "origNum": 65,
     "chapter": 2,
     "question": "Nguyên lý cơ bản của phép biện chứng duy vật là nguyên lý nào?",
@@ -1173,7 +1173,7 @@
     ]
   },
   {
-    "id": "F66",
+    "id": "F066",
     "origNum": 66,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa Mác-Lênin:",
@@ -1191,7 +1191,7 @@
     ]
   },
   {
-    "id": "F67",
+    "id": "F067",
     "origNum": 67,
     "chapter": 2,
     "question": "Phạm trù nói lên bước ngoặt của sự thay đổi về lượng đưa đến sự thay đổi về chất là:",
@@ -1209,7 +1209,7 @@
     ]
   },
   {
-    "id": "F68",
+    "id": "F068",
     "origNum": 68,
     "chapter": 2,
     "question": "Quy luật vạch ra nguồn gốc của sự phát triển là:",
@@ -1227,7 +1227,7 @@
     ]
   },
   {
-    "id": "F69",
+    "id": "F069",
     "origNum": 69,
     "chapter": 2,
     "question": "Tính quy định nói lên quy mô trình độ phát triển của sự vật được gọi là gì?",
@@ -1245,7 +1245,7 @@
     ]
   },
   {
-    "id": "F70",
+    "id": "F070",
     "origNum": 70,
     "chapter": 2,
     "question": "Yếu tố quan trọng nhất trong kết cấu của ý thức:",
@@ -1263,7 +1263,7 @@
     ]
   },
   {
-    "id": "F71",
+    "id": "F071",
     "origNum": 71,
     "chapter": 2,
     "question": "Lựa chọn câu đúng nhất theo quan điểm của chủ nghĩa duy vật biện chứng",
@@ -1282,7 +1282,7 @@
     "pinLastOption": true
   },
   {
-    "id": "F72",
+    "id": "F072",
     "origNum": 72,
     "chapter": 2,
     "question": "Trong một doanh nghiệp đang gặp khủng hoảng tài chính, đâu là mâu thuẫn chủ yếu?",
@@ -1300,7 +1300,7 @@
     ]
   },
   {
-    "id": "F73",
+    "id": "F073",
     "origNum": 73,
     "chapter": 2,
     "question": "Tìm đáp án sai theo quan điểm của chủ nghĩa duy vật biện chứng:",
@@ -1319,7 +1319,7 @@
     "note": "Lưu ý bộ đề: Phương án A thiếu vế \"có tổ chức cao nhất là bộ óc người\" nên bộ đề chọn A là câu sai — học theo đáp án gốc."
   },
   {
-    "id": "F74",
+    "id": "F074",
     "origNum": 74,
     "chapter": 2,
     "question": "Tìm đáp án sai theo quan điểm của chủ nghĩa duy vật biện chứng về vai trò của thực tiễn đối với nhận thức:",
@@ -1337,7 +1337,7 @@
     ]
   },
   {
-    "id": "F75",
+    "id": "F075",
     "origNum": 75,
     "chapter": 2,
     "question": "Cơ sở lý luận của quan điểm toàn diện là:",
@@ -1355,7 +1355,7 @@
     ]
   },
   {
-    "id": "F76",
+    "id": "F076",
     "origNum": 76,
     "chapter": 2,
     "question": "Trong hoạt động thực tiễn, sai lầm của sự chủ quan nóng vội là do không tôn trọng quy luật nào?",
@@ -1373,7 +1373,7 @@
     ]
   },
   {
-    "id": "F77",
+    "id": "F077",
     "origNum": 77,
     "chapter": 2,
     "question": "Cơ sở lý luận của quan điểm phát triển là:",
@@ -1391,7 +1391,7 @@
     ]
   },
   {
-    "id": "F78",
+    "id": "F078",
     "origNum": 78,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai?",
@@ -1409,7 +1409,7 @@
     ]
   },
   {
-    "id": "F79",
+    "id": "F079",
     "origNum": 79,
     "chapter": 2,
     "question": "Trường phái triết học nào cho vận động là tuyệt đối, đứng im là tương đối?",
@@ -1427,7 +1427,7 @@
     ]
   },
   {
-    "id": "F80",
+    "id": "F080",
     "origNum": 80,
     "chapter": 2,
     "question": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là sai?",
@@ -1445,7 +1445,7 @@
     ]
   },
   {
-    "id": "F81",
+    "id": "F081",
     "origNum": 81,
     "chapter": 3,
     "question": "Phương thức sản xuất bao gồm những yếu tố nào?",
@@ -1463,7 +1463,7 @@
     ]
   },
   {
-    "id": "F82",
+    "id": "F082",
     "origNum": 82,
     "chapter": 3,
     "question": "Phương diện nào trong phương thức sản xuất thể hiện mối quan hệ giữa con người với con người trong quá trình sản xuất vật chất?",
@@ -1481,7 +1481,7 @@
     ]
   },
   {
-    "id": "F83",
+    "id": "F083",
     "origNum": 83,
     "chapter": 3,
     "question": "Quan hệ sản xuất không bao gồm quan hệ nào dưới đây?",
@@ -1499,7 +1499,7 @@
     ]
   },
   {
-    "id": "F84",
+    "id": "F084",
     "origNum": 84,
     "chapter": 3,
     "question": "Trong bối cảnh Cách mạng công nghiệp lần thứ tư, sự phát triển của trí tuệ nhân tạo (AI) có tác động như thế nào đối với hoạt động sản xuất của các doanh nghiệp Việt Nam?",
@@ -1517,7 +1517,7 @@
     ]
   },
   {
-    "id": "F85",
+    "id": "F085",
     "origNum": 85,
     "chapter": 3,
     "question": "Chủ trương thực hiện nhất quán cơ cấu kinh tế nhiều thành phần ở nước ta hiện nay là:",
@@ -1535,7 +1535,7 @@
     ]
   },
   {
-    "id": "F86",
+    "id": "F086",
     "origNum": 86,
     "chapter": 3,
     "question": "Bộ phận có quyền lực mạnh nhất trong kiến trúc thượng tầng của xã hội có đối kháng giai cấp là bộ phận nào?",
@@ -1553,7 +1553,25 @@
     ]
   },
   {
-    "id": "F87",
+    "id": "F087",
+    "origNum": 87,
+    "chapter": 3,
+    "question": "Thực chất của quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng là:",
+    "options": [
+      "Quan hệ giữa kinh tế và chính trị.",
+      "Quan hệ giữa vật chất và tinh thần.",
+      "Quan hệ giữa xã hội và chính trị.",
+      "Quan hệ giữa xã hội và sản xuất."
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Đáp án chuẩn: Quan hệ giữa kinh tế và chính trị"
+    ]
+  },
+  {
+    "id": "F088",
     "origNum": 88,
     "chapter": 3,
     "question": "Yếu tố nào không thuộc kiến trúc thượng tầng của xã hội Việt Nam hiện nay?",
@@ -1571,7 +1589,7 @@
     ]
   },
   {
-    "id": "F88",
+    "id": "F089",
     "origNum": 89,
     "chapter": 3,
     "question": "Bản chất chế độ sở hữu xã hội chủ nghĩa là:",
@@ -1590,7 +1608,25 @@
     "pinLastOption": true
   },
   {
-    "id": "F89",
+    "id": "F090",
+    "origNum": 90,
+    "chapter": 3,
+    "question": "Căn cứ vào đâu để phân chia giai cấp thành giai cấp cơ bản và giai cấp không cơ bản ?",
+    "options": [
+      "Vào phương thức sản xuất mà giai cấp đó đại diện.",
+      "Vào hệ tư tưởng của giai cấp đó.",
+      "Vào số lượng.",
+      "Vào cương lĩnh chính trị, đường lối của giai cấp đó."
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Đáp án chuẩn: Vào phương thức sản xuất mà giai cấp đó đại diện"
+    ]
+  },
+  {
+    "id": "F091",
     "origNum": 91,
     "chapter": 3,
     "question": "Sự phân chia giai cấp trong xã hội bắt đầu từ hình thái kinh tế - xã hội nào?",
@@ -1608,7 +1644,7 @@
     ]
   },
   {
-    "id": "F90",
+    "id": "F092",
     "origNum": 92,
     "chapter": 3,
     "question": "Trong quá trình lãnh đạo con thuyền cách mạng của dân tộc, Đảng Cộng sản Việt Nam luôn khẳng định “lực lượng đi đầu trong sự nghiệp công nghiệp hóa, hiện đại hóa và xây dựng chủ nghĩa xã hội” là:",
@@ -1626,7 +1662,7 @@
     ]
   },
   {
-    "id": "F91",
+    "id": "F093",
     "origNum": 93,
     "chapter": 3,
     "question": "Hiện nay, Việt Nam tham gia nhiều hiệp ước và tổ chức kinh tế quốc tế lớn như WTO, APEC, ASEAN, CPTPP v.v... Theo quan điểm của chủ nghĩa duy vật lịch sử, hoạt động này phản ánh chức năng nào của nhà nước?",
@@ -1644,7 +1680,25 @@
     ]
   },
   {
-    "id": "F92",
+    "id": "F094",
+    "origNum": 94,
+    "chapter": 3,
+    "question": "Việc các trường đại học đưa nội dung phòng chống tham nhũng, an ninh mạng vào chương trình đào tạo là sự vận dụng chủ yếu của hình thái ý thức xã hội nào?",
+    "options": [
+      "Ý thức pháp quyền.",
+      "Ý thức đạo đức.",
+      "Ý thức khoa học.",
+      "Ý thức chính trị."
+    ],
+    "answer": [
+      "A"
+    ],
+    "keywords": [
+      "Đáp án chuẩn: Ý thức pháp quyền"
+    ]
+  },
+  {
+    "id": "F095",
     "origNum": 95,
     "chapter": 3,
     "question": "Chủ trương bảo tồn di sản văn hóa ở Việt Nam hiện nay là sự vận dụng tính độc lập tương đối của ý thức xã hội ở phương diện nào?",
@@ -1662,7 +1716,7 @@
     ]
   },
   {
-    "id": "F93",
+    "id": "F096",
     "origNum": 96,
     "chapter": 3,
     "question": "Quá trình chuyển đổi số và phát triển kinh tế số ở Việt Nam đã làm thay đổi phương thức sáng tạo, phổ biến và tiếp nhận các sản phẩm văn hóa. Đây là sự phản ánh của nội dung nào trong chủ nghĩa duy vật lịch sử?",
@@ -1680,7 +1734,7 @@
     ]
   },
   {
-    "id": "F94",
+    "id": "F097",
     "origNum": 97,
     "chapter": 3,
     "question": "Nhóm sinh viên được giao chuẩn bị bài thuyết trình về tính độc lập tương đối của ý thức xã hội, một thành viên cho rằng: “ý thức xã hội phụ thuộc hoàn toàn vào tồn tại xã hội”. Để nhóm đạt kết quả tốt nhất, các thành viên nên làm gì?",
@@ -1698,7 +1752,7 @@
     ]
   },
   {
-    "id": "F95",
+    "id": "F098",
     "origNum": 98,
     "chapter": 3,
     "question": "Khi thuyết trình về nội dung ý thức thẩm mỹ, sinh viên chỉ nêu tên tác phẩm nghệ thuật mà không giải thích. Đây là biểu hiện hạn chế của kỹ năng nào trong thuyết trình?",
@@ -1716,7 +1770,7 @@
     ]
   },
   {
-    "id": "F96",
+    "id": "F099",
     "origNum": 99,
     "chapter": 3,
     "question": "Để viết báo cáo nội dung tính lạc hậu của ý thức xã hội, nguồn minh chứng nào sau đây phù hợp nhất?",
@@ -1735,7 +1789,7 @@
     "pinLastOption": true
   },
   {
-    "id": "F97",
+    "id": "F100",
     "origNum": 100,
     "chapter": 3,
     "question": "Theo quan điểm của chủ nghĩa duy vật lịch sử, con người là gì?",

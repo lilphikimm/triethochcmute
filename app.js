@@ -1,6 +1,6 @@
 /* Ôn thi Triết học Mác - Lênin — Học từng chương & Học vẹt cấp tốc */
 const CHAPTER_META = {
-  focus: { title: 'Bộ 97 câu tủ', subtitle: 'Có 15 câu thi — Ưu tiên học thuộc đầu tiên' },
+  focus: { title: 'Bộ 100 câu tủ', subtitle: 'Có 15 câu thi — Ưu tiên học thuộc đầu tiên' },
   1: { title: 'Chương 1', subtitle: 'Triết học và vai trò của triết học trong đời sống xã hội' },
   2: { title: 'Chương 2', subtitle: 'Chủ nghĩa duy vật biện chứng' },
   3: { title: 'Chương 3', subtitle: 'Chủ nghĩa duy vật lịch sử' },
@@ -58,7 +58,7 @@ const CHEAT_FORMULAS = [
 // App State
 const state = {
   questions: [],
-  focus97: [],
+  focus100: [],
   byId: new Map(),
   progress: loadProgress(),
   view: 'home',
@@ -66,6 +66,7 @@ const state = {
   examSource: 'core_focus', // 'core_focus' | 'all'
   // Chapter workspace
   chapter: 1,
+  focusChapter: 'all', // 'all' | 1 | 2 | 3
   mode: 'cram', // 'cram' | 'quiz'
   scope: 'all', // 'all' | 'stage' | 'topic'
   selectedStage: 1,
@@ -186,7 +187,11 @@ function esc(str) {
 }
 
 function chapterQuestions(ch, tierOverride = null) {
-  if (ch === 'focus') return state.focus97;
+  if (ch === 'focus') {
+    return state.focusChapter === 'all'
+      ? state.focus100
+      : state.focus100.filter(q => q.chapter === state.focusChapter);
+  }
   const tier = tierOverride || state.tierFilter;
   return state.questions.filter(q => q.chapter === ch && (tier === 'all' || q.tier === 'core'));
 }
@@ -248,20 +253,20 @@ function renderHome() {
     <div class="stat-box"><strong>${mem}</strong><span>Đã thuộc vẹt</span></div>
   `;
 
-  // Pinned Focus 97 card
-  const f97 = state.focus97;
-  const fOk = f97.filter(q => state.progress.correctIds.has(q.id)).length;
-  const fErr = f97.filter(q => state.progress.wrongIds.has(q.id)).length;
-  const fPct = f97.length ? Math.round((fOk / f97.length) * 100) : 0;
+  // Pinned Focus 100 card
+  const f100 = state.focus100;
+  const fOk = f100.filter(q => state.progress.correctIds.has(q.id)).length;
+  const fErr = f100.filter(q => state.progress.wrongIds.has(q.id)).length;
+  const fPct = f100.length ? Math.round((fOk / f100.length) * 100) : 0;
   document.getElementById('focusPinnedCard').innerHTML = `
     <div class="focus-pinned-card">
       <div class="focus-pinned-main">
         <span class="focus-pin-badge">★ GHIM ĐẦU TRANG · ƯU TIÊN SỐ 1</span>
-        <h3>Bộ 97 câu tủ (Có 15 câu thi)</h3>
-        <p>Bộ đề trọng tâm thầy phát — mặc định đảo đáp án thông minh, chia chặng 30 câu hoặc trọn 97 câu.</p>
+        <h3>Bộ 100 câu tủ (Có 15 câu thi)</h3>
+        <p>Bộ đề trọng tâm thầy phát — chia theo Chương 1–2–3, chặng 30 câu hoặc trọn 100 câu, mặc định đảo đáp án thông minh.</p>
         <div class="progress-bar-wrap">
           <div class="progress-bar"><div class="progress-fill" style="width:${fPct}%"></div></div>
-          <span class="progress-label">${fOk}/${f97.length} (${fPct}%) · Sai: ${fErr}</span>
+          <span class="progress-label">${fOk}/${f100.length} (${fPct}%) · Sai: ${fErr}</span>
         </div>
       </div>
       <div class="focus-pinned-actions">
@@ -327,6 +332,7 @@ function renderHome() {
 
 function openChapter(ch, mode = 'cram') {
   state.chapter = ch;
+  if (ch === 'focus') state.focusChapter = 'all';
   state.mode = mode;
   state.scope = 'all';
   state.selectedStage = 1;
@@ -348,8 +354,9 @@ function renderChapterView() {
   const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
 
   document.getElementById('chTitle').textContent = `${CHAPTER_META[ch].title}: ${CHAPTER_META[ch].subtitle}`;
+  const focusScopeLabel = state.focusChapter === 'all' ? 'Tất cả 100 câu tủ' : `Chương ${state.focusChapter} (${all.length} câu tủ)`;
   document.getElementById('chMeta').textContent = isFocus
-    ? `Tổng ${all.length} câu tủ · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`
+    ? `${focusScopeLabel} · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`
     : `${state.tierFilter === 'core' ? 'Chế độ Cốt lõi' : 'Tất cả câu'}: ${all.length} câu · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`;
   document.getElementById('chProgressFill').style.width = `${pct}%`;
   document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
@@ -361,7 +368,7 @@ function renderChapterView() {
   // Chapter switch pills
   const pillKeys = ['focus', 1, 2, 3];
   document.getElementById('chapterSwitchPills').innerHTML = pillKeys.map(c => `
-    <button class="ch-pill ${c === ch ? 'active' : ''}" data-sw-ch="${c}" type="button">${c === 'focus' ? '★ 97 câu tủ' : `Chương ${c}`}</button>
+    <button class="ch-pill ${c === ch ? 'active' : ''}" data-sw-ch="${c}" type="button">${c === 'focus' ? '★ 100 câu tủ' : `Chương ${c}`}</button>
   `).join('');
   document.querySelectorAll('[data-sw-ch]').forEach(b => {
     b.addEventListener('click', () => {
@@ -369,6 +376,29 @@ function renderChapterView() {
       openChapter(val === 'focus' ? 'focus' : Number(val), state.mode);
     });
   });
+
+  // Focus 100 chapter filter picker
+  const focusPicker = document.getElementById('focusChapterPicker');
+  focusPicker.classList.toggle('hidden', !isFocus);
+  if (isFocus) {
+    const fScopes = ['all', 1, 2, 3];
+    focusPicker.innerHTML = fScopes.map(fc => {
+      const list = fc === 'all' ? state.focus100 : state.focus100.filter(q => q.chapter === fc);
+      const mem = list.filter(q => state.progress.memorizedIds.has(q.id)).length;
+      const label = fc === 'all' ? `Tất cả (${list.length} câu)` : `Chương ${fc} (${list.length} câu)`;
+      return `<button class="pick-chip ${state.focusChapter === fc ? 'active' : ''}" data-focus-ch="${fc}" type="button">${label} <small>${mem}/${list.length} thuộc</small></button>`;
+    }).join('');
+    focusPicker.querySelectorAll('[data-focus-ch]').forEach(b => {
+      b.addEventListener('click', () => {
+        const val = b.dataset.focusCh;
+        state.focusChapter = val === 'all' ? 'all' : Number(val);
+        state.selectedStage = 1;
+        state.fcIndex = 0;
+        state.quiz.isWrongOnly = false;
+        renderChapterView();
+      });
+    });
+  }
 
   // Hide tier toggle and topic scope when inside Focus 97
   const tierToggle = document.getElementById('chapterTierToggle');
@@ -818,19 +848,32 @@ function renderExamView() {
   }
 }
 
+function pickUniqueQuestions(pool, count, seenStems) {
+  const picked = [];
+  for (const q of shuffleArray(pool)) {
+    if (picked.length >= count) break;
+    const stem = q.question.trim().toLowerCase().replace(/\s+/g, ' ');
+    if (seenStems.has(stem)) continue;
+    seenStems.add(stem);
+    picked.push(q);
+  }
+  return picked;
+}
+
 function getExamChapterPool(ch) {
   if (state.examSource === 'all') {
     return state.questions.filter(q => q.chapter === ch);
   }
   const core = state.questions.filter(q => q.chapter === ch && q.tier === 'core');
-  const foc = state.focus97.filter(q => q.chapter === ch);
+  const foc = state.focus100.filter(q => q.chapter === ch);
   return [...core, ...foc];
 }
 
 function startMockExam() {
-  const c1 = shuffleArray(getExamChapterPool(1)).slice(0, 10);
-  const c2 = shuffleArray(getExamChapterPool(2)).slice(0, 26);
-  const c3 = shuffleArray(getExamChapterPool(3)).slice(0, 14);
+  const seenStems = new Set();
+  const c1 = pickUniqueQuestions(getExamChapterPool(1), 10, seenStems);
+  const c2 = pickUniqueQuestions(getExamChapterPool(2), 26, seenStems);
+  const c3 = pickUniqueQuestions(getExamChapterPool(3), 14, seenStems);
   const list = shuffleArray([...c1, ...c2, ...c3]);
 
   const optsMap = new Map();
@@ -1143,7 +1186,7 @@ function bindEvents() {
     document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === 'quiz'));
     document.getElementById('cramArea').classList.add('hidden');
     document.getElementById('quizArea').classList.remove('hidden');
-    startChapterQuiz(errQs, state.chapter === 'focus' ? 'Câu sai Bộ 97 câu tủ' : `Câu sai Chương ${state.chapter}`);
+    startChapterQuiz(errQs, state.chapter === 'focus' ? 'Câu sai Bộ 100 câu tủ' : `Câu sai Chương ${state.chapter}`);
   });
 
   document.querySelectorAll('[data-tier]').forEach(btn => {
@@ -1208,13 +1251,13 @@ async function init() {
   try {
     const [resQ, resF] = await Promise.all([
       fetch('./questions.json', { cache: 'no-cache' }),
-      fetch('./focus_97.json', { cache: 'no-cache' }),
+      fetch('./focus_100.json', { cache: 'no-cache' }),
     ]);
     if (!resQ.ok) throw new Error(`HTTP ${resQ.status} (questions.json)`);
-    if (!resF.ok) throw new Error(`HTTP ${resF.status} (focus_97.json)`);
+    if (!resF.ok) throw new Error(`HTTP ${resF.status} (focus_100.json)`);
     const [data, focusData] = await Promise.all([resQ.json(), resF.json()]);
     state.questions = data;
-    state.focus97 = focusData;
+    state.focus100 = focusData;
     for (const q of data) state.byId.set(q.id, q);
     for (const q of focusData) state.byId.set(q.id, q);
 
