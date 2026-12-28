@@ -8,6 +8,8 @@ data/
 *.txt
 raw_questions.json
 archived_questions.json
+questions.json
+focus_100.json
 scripts/
 
 # OS & editor files

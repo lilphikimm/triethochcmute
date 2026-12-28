@@ -1,4 +1,51 @@
 /* Ôn thi Triết học Mác - Lênin — Học từng chương & Học vẹt cấp tốc */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  collection,
+  onSnapshot,
+  serverTimestamp,
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAOYMiT3XfPmSbcYr7_V04v7G4UgTTUsmw",
+  authDomain: "triethochcmute.firebaseapp.com",
+  projectId: "triethochcmute",
+  storageBucket: "triethochcmute.firebasestorage.app",
+  messagingSenderId: "350122776590",
+  appId: "1:350122776590:web:2af0c8e076ac060bd7845f",
+  measurementId: "G-16SSYG8F1S"
+};
+
+const ADMIN_EMAIL = 'farleyevans0505@gmail.com';
+const STUDENT_DOMAIN = '@student.hcmute.edu.vn';
+const ONLINE_WINDOW_MS = 3 * 60 * 1000;
+
+// Cấu hình EmailJS (để trống nếu chưa dùng — điền serviceId, templateId, publicKey khi cần gửi mail tự động)
+const EMAILJS_CONFIG = {
+  serviceId: '',
+  templateId: '',
+  publicKey: '',
+  adminEmail: ADMIN_EMAIL,
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
+
 const CHAPTER_META = {
   focus: { title: 'Bộ 100 câu tủ', subtitle: 'Có 15 câu thi — Ưu tiên học thuộc đầu tiên' },
   1: { title: 'Chương 1', subtitle: 'Triết học và vai trò của triết học trong đời sống xã hội' },
@@ -98,6 +145,20 @@ const state = {
   },
   // Cheat sheet
   cheatTab: 'stances',
+  // Auth & Realtime
+  user: null,
+  userProfile: null,
+  isAdmin: false,
+  datasetsLoaded: false,
+  datasetsLoading: false,
+  userUnsub: null,
+  adminUnsub: null,
+  heartbeatId: null,
+  adminUsers: [],
+  adminFilter: 'all',
+  adminSearch: '',
+  adminInitialSnap: true,
+  notifiedPendingUids: new Set(),
 };
 
 function loadProgress() {
@@ -215,7 +276,22 @@ function updateWrongBadges() {
 }
 
 // Navigation
+function showGateView(viewId) {
+  document.getElementById('loadingBox').classList.add('hidden');
+  document.getElementById('topNav').classList.add('hidden');
+  document.getElementById('mobileNav').classList.add('hidden');
+  document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
+  document.getElementById(viewId).classList.remove('hidden');
+}
+
 function switchView(view) {
+  if (!state.userProfile || (state.userProfile.status !== 'approved' && !state.isAdmin)) return;
+  if (view === 'admin' && !state.isAdmin) view = 'home';
+  if (view !== 'admin' && !state.datasetsLoaded) {
+    if (state.isAdmin) view = 'admin';
+    else return;
+  }
+
   state.view = view;
   document.querySelectorAll('.view').forEach(el => el.classList.add('hidden'));
   document.getElementById(`view-${view}`).classList.remove('hidden');
@@ -230,7 +306,9 @@ function switchView(view) {
   else if (view === 'wrong') renderWrongView();
   else if (view === 'exam') renderExamView();
   else if (view === 'cheatsheet') renderCheatSheet();
+  else if (view === 'admin') renderAdminView();
 
+  touchPresence();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -1244,20 +1322,186 @@ function bindEvents() {
     t.addEventListener('click', () => { state.cheatTab = t.dataset.tab; renderCheatSheet(); });
   });
   document.getElementById('cheatSearch').addEventListener('input', renderCheatSheet);
+
+  // Auth & Admin events
+  document.getElementById('btnGoogleLogin').addEventListener('click', handleGoogleLogin);
+  document.getElementById('btnLogout').addEventListener('click', handleLogout);
+  document.getElementById('btnPendingLogout').addEventListener('click', handleLogout);
+  document.getElementById('btnRejectedLogout').addEventListener('click', handleLogout);
+
+  document.getElementById('btnEnableNotif').addEventListener('click', requestBrowserNotification);
+  document.getElementById('btnPickDatasets').addEventListener('click', () => {
+    document.getElementById('adminDatasetFiles').click();
+  });
+  document.getElementById('adminDatasetFiles').addEventListener('change', handleDatasetUpload);
+  document.getElementById('adminSearch').addEventListener('input', e => {
+    state.adminSearch = e.target.value;
+    renderAdminUserList();
+  });
+  document.querySelectorAll('[data-admin-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.adminFilter = btn.dataset.adminFilter;
+      document.querySelectorAll('[data-admin-filter]').forEach(b => {
+        b.classList.toggle('active', b.dataset.adminFilter === state.adminFilter);
+      });
+      renderAdminUserList();
+    });
+  });
 }
 
-async function init() {
-  bindEvents();
+// ==========================================
+// AUTH, PRESENCE & FIRESTORE DATASETS
+// ==========================================
+function isAllowedEmail(email) {
+  const e = (email || '').toLowerCase();
+  return e === ADMIN_EMAIL || e.endsWith(STUDENT_DOMAIN);
+}
+
+function extractMssv(email) {
+  const e = (email || '').toLowerCase();
+  if (!e.endsWith(STUDENT_DOMAIN)) return '';
+  return e.slice(0, -STUDENT_DOMAIN.length);
+}
+
+function showAuthError(msg) {
+  const box = document.getElementById('authErrorBox');
+  if (!msg) {
+    box.classList.add('hidden');
+    box.textContent = '';
+    return;
+  }
+  box.textContent = msg;
+  box.classList.remove('hidden');
+}
+
+function showToast(msg) {
+  const stack = document.getElementById('toastStack');
+  if (!stack) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+async function handleGoogleLogin() {
+  showAuthError('');
   try {
-    const [resQ, resF] = await Promise.all([
-      fetch('./questions.json', { cache: 'no-cache' }),
-      fetch('./focus_100.json', { cache: 'no-cache' }),
+    await signInWithPopup(auth, googleProvider);
+  } catch (err) {
+    if (err?.code !== 'auth/popup-closed-by-user') {
+      showAuthError(`Đăng nhập thất bại: ${err.message}`);
+    }
+  }
+}
+
+async function handleLogout() {
+  cleanupRealtime();
+  await signOut(auth);
+}
+
+function cleanupRealtime() {
+  if (state.userUnsub) { state.userUnsub(); state.userUnsub = null; }
+  if (state.adminUnsub) { state.adminUnsub(); state.adminUnsub = null; }
+  if (state.heartbeatId) { clearInterval(state.heartbeatId); state.heartbeatId = null; }
+}
+
+function describeCurrentActivity() {
+  if (state.view === 'home') return 'Trang chủ';
+  if (state.view === 'chapter') {
+    const chTitle = CHAPTER_META[state.chapter]?.title || `Chương ${state.chapter}`;
+    return `${chTitle} · ${state.mode === 'cram' ? 'Học vẹt' : 'Trắc nghiệm'}`;
+  }
+  if (state.view === 'wrong') return 'Làm lại câu sai';
+  if (state.view === 'exam') return state.exam.active ? 'Đang thi thử 50 câu' : 'Thi thử 50 câu';
+  if (state.view === 'cheatsheet') return 'Bảng tra nhanh';
+  if (state.view === 'admin') return 'Bảng quản trị';
+  return 'Đang học';
+}
+
+async function touchPresence() {
+  if (!state.user || !state.userProfile) return;
+  if (state.userProfile.status !== 'approved' && !state.isAdmin) return;
+  try {
+    await updateDoc(doc(db, 'users', state.user.uid), {
+      lastActiveAt: serverTimestamp(),
+      currentView: describeCurrentActivity(),
+    });
+  } catch (_) {}
+}
+
+function startHeartbeat() {
+  if (state.heartbeatId) return;
+  state.heartbeatId = setInterval(() => {
+    if (document.visibilityState === 'visible') touchPresence();
+  }, 60000);
+}
+
+async function ensureUserDoc(user) {
+  const email = (user.email || '').toLowerCase();
+  const isAdmin = email === ADMIN_EMAIL;
+  const ref = doc(db, 'users', user.uid);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      uid: user.uid,
+      email,
+      displayName: user.displayName || email.split('@')[0],
+      photoURL: user.photoURL || '',
+      mssv: extractMssv(email),
+      role: isAdmin ? 'admin' : 'student',
+      status: isAdmin ? 'approved' : 'pending',
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+      lastActiveAt: serverTimestamp(),
+      currentView: 'Vừa đăng nhập',
+    });
+  } else {
+    await updateDoc(ref, {
+      displayName: user.displayName || snap.data().displayName || email.split('@')[0],
+      photoURL: user.photoURL || snap.data().photoURL || '',
+      lastLoginAt: serverTimestamp(),
+      lastActiveAt: serverTimestamp(),
+    });
+  }
+}
+
+async function loadDatasetsFromFirestore(force = false) {
+  if (state.datasetsLoading || (state.datasetsLoaded && !force)) return;
+  state.datasetsLoading = true;
+  try {
+    const [s1, s2, s3, sf] = await Promise.all([
+      getDoc(doc(db, 'datasets', 'questions_1')),
+      getDoc(doc(db, 'datasets', 'questions_2')),
+      getDoc(doc(db, 'datasets', 'questions_3')),
+      getDoc(doc(db, 'datasets', 'focus_100')),
     ]);
-    if (!resQ.ok) throw new Error(`HTTP ${resQ.status} (questions.json)`);
-    if (!resF.ok) throw new Error(`HTTP ${resF.status} (focus_100.json)`);
-    const [data, focusData] = await Promise.all([resQ.json(), resF.json()]);
+
+    if (!s1.exists() || !s2.exists() || !s3.exists() || !sf.exists()) {
+      state.datasetsLoaded = false;
+      if (state.isAdmin) {
+        document.getElementById('loadingBox').classList.add('hidden');
+        document.getElementById('headerSubtitle').textContent = 'Chưa có đề trên Firestore';
+        switchView('admin');
+        showToast('Chưa có dữ liệu đề trên Firestore. Hãy upload 2 file JSON.');
+      } else {
+        document.getElementById('loadingBox').classList.remove('hidden');
+        document.getElementById('loadingBox').innerHTML = `
+          <div class="empty-state">
+            <h3>Chưa có dữ liệu đề trên hệ thống</h3>
+            <p>Admin chưa đồng bộ bộ câu hỏi lên Firestore. Vui lòng quay lại sau.</p>
+          </div>
+        `;
+      }
+      return;
+    }
+
+    const data = [...(s1.data().items || []), ...(s2.data().items || []), ...(s3.data().items || [])];
+    const focusData = sf.data().items || [];
     state.questions = data;
     state.focus100 = focusData;
+    state.byId.clear();
     for (const q of data) state.byId.set(q.id, q);
     for (const q of focusData) state.byId.set(q.id, q);
 
@@ -1271,16 +1515,337 @@ async function init() {
 
     document.getElementById('headerSubtitle').textContent = `${focusData.length} câu tủ · ${coreCount} cốt lõi / ${data.length} kho`;
     document.getElementById('loadingBox').classList.add('hidden');
+    state.datasetsLoaded = true;
     updateWrongBadges();
-    switchView('home');
+    switchView(state.view === 'admin' && state.isAdmin ? 'admin' : 'home');
   } catch (err) {
+    document.getElementById('loadingBox').classList.remove('hidden');
     document.getElementById('loadingBox').innerHTML = `
       <div class="empty-state">
-        <h3>Không nạp được <code>questions.json</code></h3>
-        <p>Lỗi: ${esc(err.message)}. Hãy mở trang qua local HTTP server (ví dụ <code>python -m http.server 8080</code>).</p>
+        <h3>Không tải được dữ liệu từ Firestore</h3>
+        <p>Lỗi: ${esc(err.message)}</p>
       </div>
     `;
+  } finally {
+    state.datasetsLoading = false;
   }
+}
+
+// ==========================================
+// ADMIN PANEL & REALTIME NOTIFICATIONS
+// ==========================================
+function updateNotifButton() {
+  const btn = document.getElementById('btnEnableNotif');
+  if (!btn) return;
+  if (!('Notification' in window)) {
+    btn.textContent = 'Trình duyệt không hỗ trợ thông báo';
+    btn.disabled = true;
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    btn.textContent = '🔔 Đã bật thông báo';
+  } else if (Notification.permission === 'denied') {
+    btn.textContent = '🔕 Đã chặn thông báo';
+  } else {
+    btn.textContent = '🔔 Bật thông báo';
+  }
+}
+
+async function requestBrowserNotification() {
+  if (!('Notification' in window)) return;
+  const perm = await Notification.requestPermission();
+  updateNotifButton();
+  if (perm === 'granted') showToast('Đã bật thông báo trình duyệt khi có sinh viên mới xin duyệt.');
+}
+
+async function notifyAdminViaEmailJS(student) {
+  if (!EMAILJS_CONFIG.serviceId || !EMAILJS_CONFIG.templateId || !EMAILJS_CONFIG.publicKey) return;
+  try {
+    await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: EMAILJS_CONFIG.serviceId,
+        template_id: EMAILJS_CONFIG.templateId,
+        user_id: EMAILJS_CONFIG.publicKey,
+        template_params: {
+          to_email: EMAILJS_CONFIG.adminEmail,
+          student_name: student.displayName || '',
+          student_email: student.email || '',
+          student_mssv: student.mssv || '',
+        },
+      }),
+    });
+  } catch (_) {}
+}
+
+function startAdminListener() {
+  if (state.adminUnsub) return;
+  state.adminInitialSnap = true;
+  state.adminUnsub = onSnapshot(collection(db, 'users'), snap => {
+    const users = [];
+    snap.forEach(d => users.push(d.data()));
+    state.adminUsers = users;
+
+    if (!state.adminInitialSnap) {
+      for (const change of snap.docChanges()) {
+        if (change.type === 'added' || change.type === 'modified') {
+          const u = change.doc.data();
+          if (u.status === 'pending' && !state.notifiedPendingUids.has(u.uid)) {
+            state.notifiedPendingUids.add(u.uid);
+            const label = `${u.displayName || u.email} (${u.email})`;
+            showToast(`Sinh viên mới xin duyệt: ${label}`);
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification('Yêu cầu duyệt tài khoản HCMUTE', { body: label });
+            }
+            notifyAdminViaEmailJS(u);
+          }
+        }
+      }
+    } else {
+      users.filter(u => u.status === 'pending').forEach(u => state.notifiedPendingUids.add(u.uid));
+      state.adminInitialSnap = false;
+    }
+
+    const pendingCount = users.filter(u => u.status === 'pending').length;
+    const navBadge = document.getElementById('navPendingCount');
+    const mBadge = document.getElementById('mPendingCount');
+    if (navBadge) {
+      navBadge.textContent = pendingCount;
+      navBadge.classList.toggle('hidden', pendingCount === 0);
+    }
+    if (mBadge) mBadge.textContent = pendingCount;
+
+    if (state.view === 'admin') renderAdminView();
+  }, err => {
+    showToast(`Lỗi tải danh sách người dùng: ${err.message}`);
+  });
+}
+
+function toMillis(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === 'function') return ts.toMillis();
+  if (typeof ts.seconds === 'number') return ts.seconds * 1000;
+  return 0;
+}
+
+function isUserOnline(u) {
+  const ms = toMillis(u.lastActiveAt);
+  return ms > 0 && (Date.now() - ms) <= ONLINE_WINDOW_MS;
+}
+
+function formatTimeVi(ts) {
+  const ms = toMillis(ts);
+  if (!ms) return 'Chưa rõ';
+  return new Date(ms).toLocaleString('vi-VN', {
+    hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit',
+  });
+}
+
+function renderAdminView() {
+  updateNotifButton();
+  const users = state.adminUsers;
+  const onlineCount = users.filter(isUserOnline).length;
+  const pendingCount = users.filter(u => u.status === 'pending').length;
+  const approvedCount = users.filter(u => u.status === 'approved').length;
+  const rejectedCount = users.filter(u => u.status === 'rejected').length;
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="admin-stat"><strong>${users.length}</strong><span>Tổng tài khoản</span></div>
+    <div class="admin-stat"><strong>${onlineCount}</strong><span>Đang học (&lt;3p)</span></div>
+    <div class="admin-stat"><strong>${pendingCount}</strong><span>Chờ duyệt</span></div>
+    <div class="admin-stat"><strong>${approvedCount}</strong><span>Đã duyệt</span></div>
+    <div class="admin-stat"><strong>${rejectedCount}</strong><span>Đã khóa</span></div>
+  `;
+
+  if (state.datasetsLoaded) {
+    document.getElementById('adminSyncStatus').textContent =
+      `Đang có ${state.questions.length} câu kho chính + ${state.focus100.length} câu tủ trên Firestore.`;
+  }
+  renderAdminUserList();
+}
+
+function renderAdminUserList() {
+  const q = state.adminSearch.trim().toLowerCase();
+  const rank = { pending: 0, approved: 1, rejected: 2 };
+
+  const filtered = state.adminUsers
+    .filter(u => {
+      if (state.adminFilter === 'online' && !isUserOnline(u)) return false;
+      if (['pending', 'approved', 'rejected'].includes(state.adminFilter) && u.status !== state.adminFilter) return false;
+      if (!q) return true;
+      return (u.displayName || '').toLowerCase().includes(q)
+        || (u.mssv || '').toLowerCase().includes(q)
+        || (u.email || '').toLowerCase().includes(q);
+    })
+    .sort((a, b) => {
+      const ra = rank[a.status] ?? 9;
+      const rb = rank[b.status] ?? 9;
+      if (ra !== rb) return ra - rb;
+      return toMillis(b.lastActiveAt) - toMillis(a.lastActiveAt);
+    });
+
+  const container = document.getElementById('adminUserList');
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty-state"><p>Không có tài khoản nào khớp bộ lọc.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(u => {
+    const online = isUserOnline(u);
+    const statusLabel = u.status === 'pending' ? 'Chờ duyệt' : u.status === 'approved' ? 'Đã duyệt' : 'Đã khóa';
+    const isSelfAdmin = (u.email || '').toLowerCase() === ADMIN_EMAIL;
+
+    return `
+      <div class="admin-user-card">
+        <div class="admin-user-main">
+          <div class="admin-user-title">
+            <strong>${esc(u.displayName || 'Sinh viên')}</strong>
+            ${u.mssv ? `<code>${esc(u.mssv)}</code>` : ''}
+            <span class="status-pill status-${esc(u.status)}">${statusLabel}</span>
+            ${online ? '<span class="status-pill status-online">● Đang học</span>' : ''}
+          </div>
+          <div class="admin-user-meta">
+            <span>${esc(u.email)}</span>
+            <span>Mục: <strong>${esc(u.currentView || 'Chưa rõ')}</strong></span>
+            <span>Hoạt động: ${formatTimeVi(u.lastActiveAt || u.lastLoginAt)}</span>
+          </div>
+        </div>
+        <div class="admin-user-actions">
+          ${isSelfAdmin ? '<span class="muted">Admin</span>' : `
+            ${u.status !== 'approved' ? `<button class="btn-primary btn-sm" data-set-status="approved" data-uid="${esc(u.uid)}" type="button">Duyệt</button>` : ''}
+            ${u.status !== 'rejected' ? `<button class="btn-danger-outline btn-sm" data-set-status="rejected" data-uid="${esc(u.uid)}" type="button">${u.status === 'pending' ? 'Từ chối' : 'Khóa'}</button>` : ''}
+          `}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('[data-set-status]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const uid = btn.dataset.uid;
+      const status = btn.dataset.setStatus;
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, 'users', uid), { status });
+        showToast(status === 'approved' ? 'Đã duyệt tài khoản.' : 'Đã khóa tài khoản.');
+      } catch (err) {
+        showToast(`Lỗi cập nhật: ${err.message}`);
+        btn.disabled = false;
+      }
+    });
+  });
+}
+
+async function handleDatasetUpload(e) {
+  const files = [...(e.target.files || [])];
+  e.target.value = '';
+  if (!files.length) return;
+
+  const statusEl = document.getElementById('adminSyncStatus');
+  statusEl.textContent = 'Đang đọc và kiểm tra file JSON...';
+
+  try {
+    let mainQuestions = null;
+    let focusQuestions = null;
+
+    for (const file of files) {
+      const parsed = JSON.parse(await file.text());
+      if (!Array.isArray(parsed)) continue;
+      if (file.name.includes('focus') || parsed.length <= 150) {
+        focusQuestions = parsed;
+      } else {
+        mainQuestions = parsed;
+      }
+    }
+
+    if (!mainQuestions || !focusQuestions) {
+      statusEl.textContent = 'Cần chọn đủ cả 2 file: questions.json và focus_100.json.';
+      return;
+    }
+
+    statusEl.textContent = 'Đang tải bộ đề lên Firestore...';
+    await Promise.all([
+      setDoc(doc(db, 'datasets', 'questions_1'), { items: mainQuestions.filter(q => q.chapter === 1), updatedAt: serverTimestamp() }),
+      setDoc(doc(db, 'datasets', 'questions_2'), { items: mainQuestions.filter(q => q.chapter === 2), updatedAt: serverTimestamp() }),
+      setDoc(doc(db, 'datasets', 'questions_3'), { items: mainQuestions.filter(q => q.chapter === 3), updatedAt: serverTimestamp() }),
+      setDoc(doc(db, 'datasets', 'focus_100'), { items: focusQuestions, updatedAt: serverTimestamp() }),
+    ]);
+
+    showToast(`Đã đồng bộ ${mainQuestions.length} câu + ${focusQuestions.length} câu tủ lên Firestore.`);
+    await loadDatasetsFromFirestore(true);
+  } catch (err) {
+    statusEl.textContent = `Lỗi upload: ${err.message}`;
+  }
+}
+
+function init() {
+  bindEvents();
+  onAuthStateChanged(auth, async user => {
+    cleanupRealtime();
+    state.user = user;
+    state.userProfile = null;
+    state.isAdmin = false;
+
+    if (!user) {
+      state.datasetsLoaded = false;
+      document.getElementById('userBar').classList.add('hidden');
+      document.getElementById('navAdminBtn').classList.add('hidden');
+      document.getElementById('mNavAdminBtn').classList.add('hidden');
+      document.getElementById('headerSubtitle').textContent = 'Cổng ôn thi sinh viên HCMUTE';
+      showGateView('view-auth');
+      return;
+    }
+
+    const email = (user.email || '').toLowerCase();
+    if (!isAllowedEmail(email)) {
+      await signOut(auth);
+      showAuthError(`Email "${email}" không hợp lệ. Chỉ chấp nhận @student.hcmute.edu.vn.`);
+      showGateView('view-auth');
+      return;
+    }
+
+    state.isAdmin = email === ADMIN_EMAIL;
+    document.getElementById('userChip').textContent = user.displayName || email;
+    document.getElementById('userBar').classList.remove('hidden');
+
+    try {
+      await ensureUserDoc(user);
+    } catch (err) {
+      showAuthError(`Không thể khởi tạo hồ sơ: ${err.message}`);
+      showGateView('view-auth');
+      return;
+    }
+
+    state.userUnsub = onSnapshot(doc(db, 'users', user.uid), snap => {
+      if (!snap.exists()) return;
+      const profile = snap.data();
+      state.userProfile = profile;
+
+      if (profile.status === 'pending' && !state.isAdmin) {
+        document.getElementById('pendingUserInfo').textContent = `${profile.displayName} (${profile.email})`;
+        showGateView('view-pending');
+        return;
+      }
+      if (profile.status === 'rejected' && !state.isAdmin) {
+        document.getElementById('rejectedUserInfo').textContent = `${profile.displayName} (${profile.email})`;
+        showGateView('view-rejected');
+        return;
+      }
+
+      document.getElementById('topNav').classList.remove('hidden');
+      document.getElementById('mobileNav').classList.remove('hidden');
+      document.getElementById('navAdminBtn').classList.toggle('hidden', !state.isAdmin);
+      document.getElementById('mNavAdminBtn').classList.toggle('hidden', !state.isAdmin);
+
+      startHeartbeat();
+      if (state.isAdmin) startAdminListener();
+      loadDatasetsFromFirestore();
+    }, err => {
+      showAuthError(`Lỗi kết nối Firestore: ${err.message}`);
+      showGateView('view-auth');
+    });
+  });
 }
 
 init();

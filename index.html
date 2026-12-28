@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261228" />
 </head>
 <body>
   <header class="topbar">
@@ -16,26 +16,73 @@
         <span class="brand-badge">MLN</span>
         <span class="brand-text">
           <strong>Triết Học Mác - Lênin</strong>
-          <small id="headerSubtitle">Đang tải bộ câu hỏi...</small>
+          <small id="headerSubtitle">Cổng ôn thi sinh viên HCMUTE</small>
         </span>
       </button>
 
-      <nav class="topnav" aria-label="Điều hướng chính">
+      <nav class="topnav hidden" id="topNav" aria-label="Điều hướng chính">
         <button class="nav-btn active" data-view="home" type="button">Học theo chương</button>
         <button class="nav-btn" data-view="wrong" type="button">
           Câu sai <span class="pill-count pill-danger" id="navWrongCount">0</span>
         </button>
         <button class="nav-btn" data-view="exam" type="button">Thi thử 50 câu</button>
         <button class="nav-btn" data-view="cheatsheet" type="button">Tra nhanh</button>
+        <button class="nav-btn hidden" id="navAdminBtn" data-view="admin" type="button">
+          Quản trị <span class="pill-count pill-danger hidden" id="navPendingCount">0</span>
+        </button>
       </nav>
+
+      <div class="user-bar hidden" id="userBar">
+        <span class="user-chip" id="userChip"></span>
+        <button class="btn-ghost btn-sm" id="btnLogout" type="button">Đăng xuất</button>
+      </div>
     </div>
   </header>
 
   <main class="container" id="appRoot">
     <div class="loading-box" id="loadingBox">
       <div class="spinner"></div>
-      <p>Đang nạp dữ liệu từ <code>questions.json</code>...</p>
+      <p id="loadingText">Đang kiểm tra phiên đăng nhập...</p>
     </div>
+
+    <!-- AUTH GATE: LOGIN -->
+    <section id="view-auth" class="view hidden">
+      <div class="gate-card">
+        <span class="badge-pill">HCMUTE · TRIẾT HỌC MÁC - LÊNIN</span>
+        <h1>Đăng nhập để vào ôn thi</h1>
+        <p class="muted">
+          Hệ thống chỉ dành cho sinh viên HCMUTE sử dụng email <code>@student.hcmute.edu.vn</code>. Tài khoản mới cần được Admin duyệt trước khi truy cập bộ đề.
+        </p>
+        <div id="authErrorBox" class="gate-alert hidden"></div>
+        <button class="btn-primary btn-lg gate-btn" id="btnGoogleLogin" type="button">
+          Đăng nhập với Google (@student.hcmute.edu.vn)
+        </button>
+      </div>
+    </section>
+
+    <!-- AUTH GATE: PENDING APPROVAL -->
+    <section id="view-pending" class="view hidden">
+      <div class="gate-card">
+        <span class="badge-pill badge-amber">CHỜ DUYỆT TÀI KHOẢN</span>
+        <h1>Đang chờ Admin phê duyệt</h1>
+        <p class="muted" id="pendingUserInfo"></p>
+        <p class="muted">
+          Trang sẽ <strong>tự động mở khóa</strong> ngay khi Admin bấm Duyệt — bạn không cần tải lại trang.
+        </p>
+        <button class="btn-outline" id="btnPendingLogout" type="button">Đổi tài khoản khác</button>
+      </div>
+    </section>
+
+    <!-- AUTH GATE: REJECTED / LOCKED -->
+    <section id="view-rejected" class="view hidden">
+      <div class="gate-card">
+        <span class="badge-pill badge-danger">CHƯA ĐƯỢC CẤP QUYỀN</span>
+        <h1>Tài khoản đã bị từ chối hoặc khóa</h1>
+        <p class="muted" id="rejectedUserInfo"></p>
+        <p class="muted">Liên hệ Admin nếu bạn cho rằng đây là nhầm lẫn.</p>
+        <button class="btn-outline" id="btnRejectedLogout" type="button">Đăng xuất</button>
+      </div>
+    </section>
 
     <!-- VIEW 1: HOME (3 CHAPTER CARDS) -->
     <section id="view-home" class="view hidden">
@@ -259,16 +306,58 @@
 
       <div id="cheatBody" class="cheat-body"></div>
     </section>
+
+    <!-- VIEW 6: ADMIN PANEL -->
+    <section id="view-admin" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>Bảng quản trị &amp; Theo dõi học tập</h1>
+          <p class="muted">Duyệt tài khoản sinh viên HCMUTE theo thời gian thực và đồng bộ bộ đề lên Firestore.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-outline btn-sm" id="btnEnableNotif" type="button">🔔 Bật thông báo</button>
+        </div>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-sync-card">
+        <div>
+          <strong>Đồng bộ đề lên Firestore</strong>
+          <p class="muted" id="adminSyncStatus">Chọn cả 2 file <code>questions.json</code> và <code>focus_100.json</code> trên máy để nạp lên Firestore.</p>
+        </div>
+        <div class="admin-sync-actions">
+          <input type="file" id="adminDatasetFiles" accept=".json,application/json" multiple class="hidden" />
+          <button class="btn-primary btn-sm" id="btnPickDatasets" type="button">Chọn file JSON &amp; Upload</button>
+        </div>
+      </div>
+
+      <div class="toolbar-card admin-toolbar">
+        <input type="search" id="adminSearch" class="search-input" placeholder="Tìm theo tên, MSSV hoặc email..." />
+        <div class="admin-filter-tabs" id="adminFilterTabs" role="group" aria-label="Lọc tài khoản">
+          <button class="tier-btn active" data-admin-filter="all" type="button">Tất cả</button>
+          <button class="tier-btn" data-admin-filter="online" type="button">Đang học</button>
+          <button class="tier-btn" data-admin-filter="pending" type="button">Chờ duyệt</button>
+          <button class="tier-btn" data-admin-filter="approved" type="button">Đã duyệt</button>
+          <button class="tier-btn" data-admin-filter="rejected" type="button">Đã khóa</button>
+        </div>
+      </div>
+
+      <div id="adminUserList" class="admin-user-list"></div>
+    </section>
   </main>
 
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
   <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav" aria-label="Điều hướng di động">
+  <nav class="mobile-nav hidden" id="mobileNav" aria-label="Điều hướng di động">
     <button class="mnav-btn active" data-view="home" type="button"><span>📚</span><small>Chương</small></button>
     <button class="mnav-btn" data-view="wrong" type="button"><span>↺</span><small>Câu sai (<b id="mWrongCount">0</b>)</small></button>
     <button class="mnav-btn" data-view="exam" type="button"><span>⏱</span><small>Thi thử</small></button>
     <button class="mnav-btn" data-view="cheatsheet" type="button"><span>⚡</span><small>Tra nhanh</small></button>
+    <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261228"></script>
 </body>
 </html>
