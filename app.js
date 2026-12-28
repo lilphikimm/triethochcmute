@@ -30,7 +30,10 @@ const firebaseConfig = {
 
 const ADMIN_EMAIL = 'farleyevans0505@gmail.com';
 const STUDENT_DOMAIN = '@student.hcmute.edu.vn';
-const ONLINE_WINDOW_MS = 3 * 60 * 1000;
+const ONLINE_WINDOW_MS = 7 * 60 * 1000;
+const HEARTBEAT_INTERVAL_MS = 300_000;
+const PRESENCE_THROTTLE_MS = 15_000;
+const ADMIN_RENDER_DEBOUNCE_MS = 1500;
 
 // Cấu hình EmailJS (để trống nếu chưa dùng — điền serviceId, templateId, publicKey khi cần gửi mail tự động)
 const EMAILJS_CONFIG = {
@@ -55,6 +58,7 @@ const CHAPTER_META = {
 
 const STAGE_SIZE = 30;
 const STORAGE_KEY = 'triethoc_mln_progress_v1';
+const DATASETS_CACHE_KEY = 'triethoc_datasets_cache_v1';
 const THEME_KEY = 'triethoc_theme_v1';
 const ADMIN_SOUND_KEY = 'triethoc_admin_sound_v1';
 const BASE_TITLE = document.title;
@@ -217,6 +221,10 @@ const state = {
   userUnsub: null,
   adminUnsub: null,
   heartbeatId: null,
+  lastPresenceAt: 0,
+  presenceTimerId: null,
+  adminRenderTimerId: null,
+  adminHasLoadedOnce: false,
   adminUsers: [],
   adminFilter: 'all',
   adminSearch: '',
@@ -1663,6 +1671,7 @@ function bindEvents() {
     document.getElementById('adminDatasetFiles').click();
   });
   document.getElementById('adminDatasetFiles').addEventListener('change', handleDatasetUpload);
+  document.addEventListener('visibilitychange', syncAdminListenerVisibility);
   document.getElementById('adminSearch').addEventListener('input', e => {
     state.adminSearch = e.target.value;
     renderAdminUserList();
@@ -1733,8 +1742,11 @@ async function handleLogout() {
 
 function cleanupRealtime() {
   if (state.userUnsub) { state.userUnsub(); state.userUnsub = null; }
-  if (state.adminUnsub) { state.adminUnsub(); state.adminUnsub = null; }
+  stopAdminListener();
   if (state.heartbeatId) { clearInterval(state.heartbeatId); state.heartbeatId = null; }
+  if (state.presenceTimerId) { clearTimeout(state.presenceTimerId); state.presenceTimerId = null; }
+  state.lastPresenceAt = 0;
+  state.adminHasLoadedOnce = false;
   state.notifiedPendingUids.clear();
   state.pendingBannerDismissed = false;
   state.lastPendingCount = 0;
@@ -1755,8 +1767,25 @@ function describeCurrentActivity() {
 }
 
 async function touchPresence() {
+  if (document.visibilityState !== 'visible') return;
   if (!state.user || !state.userProfile) return;
   if (state.userProfile.status !== 'approved' && !state.isAdmin) return;
+  const now = Date.now();
+  const elapsed = now - state.lastPresenceAt;
+  if (elapsed < PRESENCE_THROTTLE_MS) {
+    if (!state.presenceTimerId) {
+      state.presenceTimerId = setTimeout(() => {
+        state.presenceTimerId = null;
+        touchPresence();
+      }, PRESENCE_THROTTLE_MS - elapsed);
+    }
+    return;
+  }
+  if (state.presenceTimerId) {
+    clearTimeout(state.presenceTimerId);
+    state.presenceTimerId = null;
+  }
+  state.lastPresenceAt = now;
   try {
     await updateDoc(doc(db, 'users', state.user.uid), {
       lastActiveAt: serverTimestamp(),
@@ -1769,7 +1798,7 @@ function startHeartbeat() {
   if (state.heartbeatId) return;
   state.heartbeatId = setInterval(() => {
     if (document.visibilityState === 'visible') touchPresence();
-  }, 60000);
+  }, HEARTBEAT_INTERVAL_MS);
 }
 
 async function ensureUserDoc(user) {
@@ -1802,39 +1831,83 @@ async function ensureUserDoc(user) {
   }
 }
 
+function readDatasetsCache(expectedVersion) {
+  if (expectedVersion == null || expectedVersion === '') return null;
+  try {
+    const raw = localStorage.getItem(DATASETS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed
+      && parsed.version === expectedVersion
+      && Array.isArray(parsed.questions)
+      && parsed.questions.length > 0
+      && Array.isArray(parsed.focus100)
+      && parsed.focus100.length > 0
+    ) {
+      return { questions: parsed.questions, focus100: parsed.focus100 };
+    }
+  } catch (_) {}
+  return null;
+}
+
+function writeDatasetsCache(version, questions, focus100) {
+  if (version == null || version === '') return;
+  try {
+    localStorage.setItem(DATASETS_CACHE_KEY, JSON.stringify({ version, questions, focus100 }));
+  } catch (_) {}
+}
+
 async function loadDatasetsFromFirestore(force = false) {
   if (state.datasetsLoading || (!force && (state.datasetsLoaded || state.datasetsChecked))) return;
   state.datasetsLoading = true;
   state.datasetsChecked = true;
   try {
-    const [s1, s2, s3, sf] = await Promise.all([
-      getDoc(doc(db, 'datasets', 'questions_1')),
-      getDoc(doc(db, 'datasets', 'questions_2')),
-      getDoc(doc(db, 'datasets', 'questions_3')),
-      getDoc(doc(db, 'datasets', 'focus_100')),
-    ]);
-
-    if (!s1.exists() || !s2.exists() || !s3.exists() || !sf.exists()) {
-      state.datasetsLoaded = false;
-      if (state.isAdmin) {
-        document.getElementById('loadingBox').classList.add('hidden');
-        document.getElementById('headerSubtitle').textContent = 'Chưa có đề trên Firestore';
-        switchView('admin');
-        showToast('Chưa có dữ liệu đề trên Firestore. Hãy upload 2 file JSON.');
-      } else {
-        document.getElementById('loadingBox').classList.remove('hidden');
-        document.getElementById('loadingBox').innerHTML = `
-          <div class="empty-state">
-            <h3>Chưa có dữ liệu đề trên hệ thống</h3>
-            <p>Admin chưa đồng bộ bộ câu hỏi lên Firestore. Vui lòng quay lại sau.</p>
-          </div>
-        `;
+    let metaVersion = null;
+    try {
+      const metaSnap = await getDoc(doc(db, 'datasets', 'meta'));
+      if (metaSnap.exists()) {
+        const v = metaSnap.data()?.version;
+        if (v !== undefined && v !== null && v !== '') metaVersion = v;
       }
-      return;
+    } catch (_) {}
+
+    const cached = !force ? readDatasetsCache(metaVersion) : null;
+    let data = cached?.questions || null;
+    let focusData = cached?.focus100 || null;
+
+    if (!data || !focusData) {
+      const [s1, s2, s3, sf] = await Promise.all([
+        getDoc(doc(db, 'datasets', 'questions_1')),
+        getDoc(doc(db, 'datasets', 'questions_2')),
+        getDoc(doc(db, 'datasets', 'questions_3')),
+        getDoc(doc(db, 'datasets', 'focus_100')),
+      ]);
+
+      if (!s1.exists() || !s2.exists() || !s3.exists() || !sf.exists()) {
+        state.datasetsLoaded = false;
+        if (state.isAdmin) {
+          document.getElementById('loadingBox').classList.add('hidden');
+          document.getElementById('headerSubtitle').textContent = 'Chưa có đề trên Firestore';
+          switchView('admin');
+          showToast('Chưa có dữ liệu đề trên Firestore. Hãy upload 2 file JSON.');
+        } else {
+          document.getElementById('loadingBox').classList.remove('hidden');
+          document.getElementById('loadingBox').innerHTML = `
+            <div class="empty-state">
+              <h3>Chưa có dữ liệu đề trên hệ thống</h3>
+              <p>Admin chưa đồng bộ bộ câu hỏi lên Firestore. Vui lòng quay lại sau.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      data = [...(s1.data().items || []), ...(s2.data().items || []), ...(s3.data().items || [])];
+      focusData = sf.data().items || [];
+      if (metaVersion !== null) writeDatasetsCache(metaVersion, data, focusData);
     }
 
-    const data = [...(s1.data().items || []), ...(s2.data().items || []), ...(s3.data().items || [])];
-    const focusData = sf.data().items || [];
     state.questions = data;
     state.focus100 = focusData;
     state.byId.clear();
@@ -1979,8 +2052,27 @@ function updatePendingAlertUI(pendingUsers, hasNewPending, latestNewPending = nu
   }
 }
 
+function stopAdminListener() {
+  if (state.adminUnsub) { state.adminUnsub(); state.adminUnsub = null; }
+  if (state.adminRenderTimerId) { clearTimeout(state.adminRenderTimerId); state.adminRenderTimerId = null; }
+}
+
+function syncAdminListenerVisibility() {
+  if (!state.isAdmin || !state.user || !state.userProfile) return;
+  if (document.visibilityState === 'visible') startAdminListener();
+  else stopAdminListener();
+}
+
+function scheduleAdminRender() {
+  if (state.adminRenderTimerId) clearTimeout(state.adminRenderTimerId);
+  state.adminRenderTimerId = setTimeout(() => {
+    state.adminRenderTimerId = null;
+    if (state.view === 'admin') renderAdminView();
+  }, ADMIN_RENDER_DEBOUNCE_MS);
+}
+
 function startAdminListener() {
-  if (state.adminUnsub) return;
+  if (state.adminUnsub || document.visibilityState !== 'visible') return;
   state.adminInitialSnap = true;
   state.adminUnsub = onSnapshot(collection(db, 'users'), snap => {
     const users = [];
@@ -1988,8 +2080,13 @@ function startAdminListener() {
     state.adminUsers = users;
     let hasNewPending = false;
     let latestNewPending = null;
+    const wasInitialSnap = state.adminInitialSnap;
 
-    if (!state.adminInitialSnap) {
+    if (!state.adminHasLoadedOnce) {
+      users.filter(u => u.status === 'pending').forEach(u => state.notifiedPendingUids.add(u.uid));
+      state.adminHasLoadedOnce = true;
+      state.adminInitialSnap = false;
+    } else {
       for (const change of snap.docChanges()) {
         if (change.type === 'added' || change.type === 'modified') {
           const u = change.doc.data();
@@ -2006,8 +2103,6 @@ function startAdminListener() {
           }
         }
       }
-    } else {
-      users.filter(u => u.status === 'pending').forEach(u => state.notifiedPendingUids.add(u.uid));
       state.adminInitialSnap = false;
     }
 
@@ -2018,7 +2113,10 @@ function startAdminListener() {
     state.lastPendingCount = pendingUsers.length;
     updatePendingAlertUI(pendingUsers, hasNewPending, latestNewPending);
 
-    if (state.view === 'admin') renderAdminView();
+    if (state.view === 'admin') {
+      if (wasInitialSnap) renderAdminView();
+      else scheduleAdminRender();
+    }
   }, err => {
     showToast(`Lỗi tải danh sách người dùng: ${err.message}`);
   });
@@ -2045,6 +2143,10 @@ function formatTimeVi(ts) {
 }
 
 function renderAdminView() {
+  if (state.adminRenderTimerId) {
+    clearTimeout(state.adminRenderTimerId);
+    state.adminRenderTimerId = null;
+  }
   updateNotifButton();
   updateAdminSoundButton();
   const users = state.adminUsers;
@@ -2055,7 +2157,7 @@ function renderAdminView() {
 
   document.getElementById('adminStats').innerHTML = `
     <div class="admin-stat"><strong>${users.length}</strong><span>Tổng tài khoản</span></div>
-    <div class="admin-stat"><strong>${onlineCount}</strong><span>Đang học (&lt;3p)</span></div>
+    <div class="admin-stat"><strong>${onlineCount}</strong><span>Đang học (&lt;7p)</span></div>
     <div class="admin-stat"><strong>${pendingCount}</strong><span>Chờ duyệt</span></div>
     <div class="admin-stat"><strong>${approvedCount}</strong><span>Đã duyệt</span></div>
     <div class="admin-stat"><strong>${rejectedCount}</strong><span>Đã khóa</span></div>
@@ -2168,11 +2270,13 @@ async function handleDatasetUpload(e) {
     }
 
     statusEl.textContent = 'Đang tải bộ đề lên Firestore...';
+    const version = Date.now();
     await Promise.all([
       setDoc(doc(db, 'datasets', 'questions_1'), { items: mainQuestions.filter(q => q.chapter === 1), updatedAt: serverTimestamp() }),
       setDoc(doc(db, 'datasets', 'questions_2'), { items: mainQuestions.filter(q => q.chapter === 2), updatedAt: serverTimestamp() }),
       setDoc(doc(db, 'datasets', 'questions_3'), { items: mainQuestions.filter(q => q.chapter === 3), updatedAt: serverTimestamp() }),
       setDoc(doc(db, 'datasets', 'focus_100'), { items: focusQuestions, updatedAt: serverTimestamp() }),
+      setDoc(doc(db, 'datasets', 'meta'), { version, updatedAt: serverTimestamp() }),
     ]);
 
     showToast(`Đã đồng bộ ${mainQuestions.length} câu + ${focusQuestions.length} câu tủ lên Firestore.`);
@@ -2243,7 +2347,7 @@ function init() {
       document.getElementById('mNavAdminBtn').classList.toggle('hidden', !state.isAdmin);
 
       startHeartbeat();
-      if (state.isAdmin) startAdminListener();
+      if (state.isAdmin) syncAdminListenerVisibility();
       loadDatasetsFromFirestore();
     }, err => {
       showAuthError(`Lỗi kết nối Firestore: ${err.message}`);
