@@ -58,6 +58,7 @@ const CHAPTER_META = {
 
 const STAGE_SIZE = 30;
 const STORAGE_KEY = 'triethoc_mln_progress_v1';
+const ACTIVE_SESSION_KEY = 'triethoc_active_quiz_session_v1';
 const DATASETS_CACHE_KEY = 'triethoc_datasets_cache_v1';
 const THEME_KEY = 'triethoc_theme_v1';
 const ADMIN_SOUND_KEY = 'triethoc_admin_sound_v1';
@@ -164,6 +165,23 @@ const CHEAT_FORMULAS = [
   { group: 'Tồn tại xã hội & Ý thức xã hội', content: 'TTXH = Phương thức sản xuất (quyết định nhất) + Điều kiện tự nhiên + Dân số. 5 biểu hiện tính độc lập tương đối của YTXH: Lạc hậu hơn, Vượt trước, Kế thừa, Tác động qua lại lẫn nhau, Tác động trở lại TTXH.' },
 ];
 
+function createEmptyQuizState() {
+  return {
+    list: [],
+    index: 0,
+    answered: new Map(), // qid -> { chosen: [], isCorrect: bool, opts: [{origLetter, text}] }
+    multiTemp: new Set(),
+    isWrongOnly: false,
+    title: '',
+    streak: 0,
+    bestStreak: 0,
+    confettiFired: false,
+    justAnsweredQid: null,
+    scopeKey: '',
+    meta: null,
+  };
+}
+
 // App State
 const state = {
   questions: [],
@@ -183,19 +201,10 @@ const state = {
   flashcardMode: false,
   fcIndex: 0,
   fcRevealed: false,
-  // Quiz session
-  quiz: {
-    list: [],
-    index: 0,
-    answered: new Map(), // qid -> { chosen: [], isCorrect: bool, opts: [{origLetter, text}] }
-    multiTemp: new Set(),
-    isWrongOnly: false,
-    title: '',
-    streak: 0,
-    bestStreak: 0,
-    confettiFired: false,
-    justAnsweredQid: null,
-  },
+  // Quiz session (chapter / focus_100) & Global wrong session
+  quiz: createEmptyQuizState(),
+  wrongQuiz: createEmptyQuizState(),
+  activeSessionMode: null, // 'chapter' | 'focus_100' | 'wrong' | 'mock' | null
   // Global wrong view
   wrongAsCram: false,
   // Exam
@@ -370,12 +379,325 @@ function showGateView(viewId) {
   document.getElementById(viewId).classList.remove('hidden');
 }
 
+function getChapterQuizScopeKey(src = state) {
+  const tier = src.chapter === 'focus' ? 'focus' : src.tierFilter;
+  const fc = src.chapter === 'focus' ? src.focusChapter : '';
+  const sub = src.scope === 'stage' ? src.selectedStage
+    : src.scope === 'topic' ? src.selectedTopic
+    : '';
+  return `${src.chapter}|${fc}|${tier}|${src.scope}|${sub}`;
+}
+
+function clearActiveSessionStorage() {
+  try {
+    sessionStorage.removeItem(ACTIVE_SESSION_KEY);
+  } catch (_) {}
+}
+
+function resetAllActiveSessions() {
+  state.quiz = createEmptyQuizState();
+  state.wrongQuiz = createEmptyQuizState();
+  if (state.exam.timerId) clearInterval(state.exam.timerId);
+  state.exam = {
+    active: false,
+    list: [],
+    optsMap: new Map(),
+    index: 0,
+    answers: new Map(),
+    flags: new Set(),
+    secondsLeft: 45 * 60,
+    timerId: null,
+  };
+  state.activeSessionMode = null;
+  clearActiveSessionStorage();
+}
+
+function saveActiveSessionSnapshot() {
+  const mode = state.activeSessionMode;
+  if (!mode) {
+    clearActiveSessionStorage();
+    return;
+  }
+  let payload = null;
+  if (mode === 'mock') {
+    if (!state.exam.active || !state.exam.list.length) {
+      clearActiveSessionStorage();
+      return;
+    }
+    const answered = {};
+    let answeredCount = 0;
+    for (const [qid, set] of state.exam.answers.entries()) {
+      const arr = [...set];
+      if (arr.length > 0) answeredCount++;
+      answered[qid] = arr;
+    }
+    const optsByQid = {};
+    for (const [qid, opts] of state.exam.optsMap.entries()) {
+      optsByQid[qid] = opts.map(o => o.origLetter);
+    }
+    payload = {
+      mode: 'mock',
+      examSource: state.examSource,
+      questionIds: state.exam.list.map(q => q.id),
+      currentIndex: state.exam.index,
+      answered,
+      flags: [...state.exam.flags],
+      optsByQid,
+      secondsLeft: state.exam.secondsLeft,
+      answeredCount,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+    };
+  } else {
+    const quiz = mode === 'wrong' ? state.wrongQuiz : state.quiz;
+    if (!quiz.list.length || quiz.index >= quiz.list.length || (quiz.answered.size === 0 && quiz.index === 0)) {
+      clearActiveSessionStorage();
+      return;
+    }
+    const answered = {};
+    let correctCount = 0;
+    for (const [qid, val] of quiz.answered.entries()) {
+      if (val.isCorrect) correctCount++;
+      answered[qid] = {
+        chosen: val.chosen,
+        isCorrect: val.isCorrect,
+        optOrder: (val.opts || []).map(o => o.origLetter),
+      };
+    }
+    const meta = quiz.meta || {};
+    payload = {
+      mode,
+      chapter: meta.chapter ?? null,
+      focusChapter: meta.focusChapter ?? 'all',
+      scope: meta.scope ?? 'all',
+      selectedStage: meta.selectedStage ?? 1,
+      selectedTopic: meta.selectedTopic ?? '',
+      tierFilter: meta.tierFilter ?? 'core',
+      shuffleQ: Boolean(meta.shuffleQ),
+      shuffleOpts: meta.shuffleOpts !== false,
+      isWrongOnly: Boolean(quiz.isWrongOnly),
+      title: quiz.title || '',
+      questionIds: quiz.list.map(q => q.id),
+      currentIndex: quiz.index,
+      answered,
+      correctCount,
+      answeredCount: quiz.answered.size,
+      streak: quiz.streak || 0,
+      bestStreak: quiz.bestStreak || 0,
+    };
+  }
+  try {
+    sessionStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
+
+function rebuildOptionsFromOrder(q, orderLetters) {
+  if (!Array.isArray(orderLetters) || !orderLetters.length) return buildOptionsForQuestion(q, false);
+  const built = [];
+  for (const letter of orderLetters) {
+    const idx = letter.charCodeAt(0) - 65;
+    if (idx >= 0 && idx < q.options.length) {
+      built.push({ origLetter: letter, text: q.options[idx] });
+    }
+  }
+  return built.length === q.options.length ? built : buildOptionsForQuestion(q, false);
+}
+
+function restoreActiveSessionFromStorage() {
+  let snap = null;
+  try {
+    const raw = sessionStorage.getItem(ACTIVE_SESSION_KEY);
+    if (!raw) return;
+    snap = JSON.parse(raw);
+  } catch (_) {
+    return;
+  }
+  if (!snap || !Array.isArray(snap.questionIds) || !snap.questionIds.length) return;
+  const list = snap.questionIds.map(id => state.byId.get(id)).filter(Boolean);
+  if (!list.length) {
+    clearActiveSessionStorage();
+    return;
+  }
+
+  if (snap.mode === 'mock') {
+    const optsMap = new Map();
+    for (const q of list) {
+      optsMap.set(q.id, rebuildOptionsFromOrder(q, snap.optsByQid?.[q.id]));
+    }
+    const answers = new Map();
+    for (const [qid, arr] of Object.entries(snap.answered || {})) {
+      if (Array.isArray(arr) && arr.length) answers.set(qid, new Set(arr));
+    }
+    if (snap.examSource) state.examSource = snap.examSource;
+    if (state.exam.timerId) clearInterval(state.exam.timerId);
+    state.exam = {
+      active: true,
+      list,
+      optsMap,
+      index: Math.max(0, Math.min(snap.currentIndex || 0, list.length - 1)),
+      answers,
+      flags: new Set(snap.flags || []),
+      secondsLeft: Math.max(1, Number(snap.secondsLeft) || 45 * 60),
+      timerId: setInterval(tickExamTimer, 1000),
+    };
+    state.activeSessionMode = 'mock';
+    return;
+  }
+
+  const idx = Math.max(0, snap.currentIndex || 0);
+  if (idx >= list.length) {
+    clearActiveSessionStorage();
+    return;
+  }
+  const answered = new Map();
+  for (const [qid, val] of Object.entries(snap.answered || {})) {
+    const q = state.byId.get(qid);
+    if (!q || !val) continue;
+    answered.set(qid, {
+      chosen: Array.isArray(val.chosen) ? val.chosen : [],
+      isCorrect: Boolean(val.isCorrect),
+      opts: rebuildOptionsFromOrder(q, val.optOrder),
+    });
+  }
+  const meta = {
+    chapter: snap.chapter ?? 1,
+    focusChapter: snap.focusChapter ?? 'all',
+    tierFilter: snap.tierFilter ?? 'core',
+    scope: snap.scope ?? 'all',
+    selectedStage: snap.selectedStage ?? 1,
+    selectedTopic: snap.selectedTopic ?? '',
+    shuffleQ: Boolean(snap.shuffleQ),
+    shuffleOpts: snap.shuffleOpts !== false,
+  };
+  const restored = {
+    list,
+    index: idx,
+    answered,
+    multiTemp: new Set(),
+    isWrongOnly: Boolean(snap.isWrongOnly),
+    title: snap.title || '',
+    streak: snap.streak || 0,
+    bestStreak: snap.bestStreak || 0,
+    confettiFired: false,
+    justAnsweredQid: null,
+    scopeKey: snap.mode === 'wrong' ? '' : getChapterQuizScopeKey(meta),
+    meta,
+  };
+  if (snap.mode === 'wrong') {
+    state.wrongQuiz = restored;
+    state.activeSessionMode = 'wrong';
+  } else {
+    state.quiz = restored;
+    state.activeSessionMode = snap.mode === 'focus_100' ? 'focus_100' : 'chapter';
+  }
+}
+
+function formatChapterSessionLabel(meta) {
+  if (!meta) return 'Luyện trắc nghiệm';
+  const base = meta.chapter === 'focus'
+    ? (meta.focusChapter === 'all' ? 'Bộ 100 câu tủ' : `Bộ 100 câu tủ · Chương ${meta.focusChapter}`)
+    : `Chương ${meta.chapter}`;
+  if (meta.scope === 'stage') return `${base} · Chặng ${meta.selectedStage}`;
+  if (meta.scope === 'topic' && meta.selectedTopic) return `${base} · Mục ${meta.selectedTopic}`;
+  return base;
+}
+
+function getActiveSessionSummary() {
+  const candidates = [];
+  if (state.activeSessionMode) candidates.push(state.activeSessionMode);
+  candidates.push('chapter', 'focus_100', 'wrong', 'mock');
+
+  for (const mode of candidates) {
+    if (mode === 'mock' && state.exam.active && state.exam.list.length) {
+      let answeredCount = 0;
+      for (const s of state.exam.answers.values()) if (s.size > 0) answeredCount++;
+      return {
+        mode: 'mock',
+        label: `Thi thử 50 câu · Đã chọn ${answeredCount}/${state.exam.list.length}`,
+        currentNum: state.exam.index + 1,
+        total: state.exam.list.length,
+        answeredCount,
+        correctCount: 0,
+      };
+    }
+    if (mode === 'wrong' && state.wrongQuiz.list.length && state.wrongQuiz.index < state.wrongQuiz.list.length) {
+      let ok = 0;
+      for (const v of state.wrongQuiz.answered.values()) if (v.isCorrect) ok++;
+      return {
+        mode: 'wrong',
+        label: `Làm lại câu sai · ${ok}/${state.wrongQuiz.answered.size} đúng`,
+        currentNum: state.wrongQuiz.index + 1,
+        total: state.wrongQuiz.list.length,
+        answeredCount: state.wrongQuiz.answered.size,
+        correctCount: ok,
+      };
+    }
+    if ((mode === 'chapter' || mode === 'focus_100') && state.quiz.list.length && state.quiz.index < state.quiz.list.length) {
+      let ok = 0;
+      for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+      const actualMode = state.quiz.meta?.chapter === 'focus' ? 'focus_100' : 'chapter';
+      return {
+        mode: actualMode,
+        label: `${formatChapterSessionLabel(state.quiz.meta)} · ${ok}/${state.quiz.answered.size} đúng`,
+        currentNum: state.quiz.index + 1,
+        total: state.quiz.list.length,
+        answeredCount: state.quiz.answered.size,
+        correctCount: ok,
+      };
+    }
+  }
+  return null;
+}
+
+function resumeActiveSession(preferredMode = null) {
+  const mode = preferredMode || getActiveSessionSummary()?.mode;
+  if (!mode) return;
+  if (mode === 'mock' && state.exam.active) {
+    switchView('exam');
+    return;
+  }
+  if (mode === 'wrong' && state.wrongQuiz.list.length && state.wrongQuiz.index < state.wrongQuiz.list.length) {
+    state.wrongAsCram = false;
+    state.activeSessionMode = 'wrong';
+    switchView('wrong');
+    return;
+  }
+  if ((mode === 'chapter' || mode === 'focus_100') && state.quiz.list.length && state.quiz.index < state.quiz.list.length) {
+    const meta = state.quiz.meta || {};
+    state.chapter = meta.chapter ?? 1;
+    state.focusChapter = meta.focusChapter ?? 'all';
+    state.tierFilter = meta.tierFilter ?? 'core';
+    state.scope = meta.scope ?? 'all';
+    state.selectedStage = meta.selectedStage ?? 1;
+    state.selectedTopic = meta.selectedTopic ?? '';
+    state.mode = 'quiz';
+    state.flashcardMode = false;
+    const sqEl = document.getElementById('optShuffleQ');
+    const soEl = document.getElementById('optShuffleOpts');
+    if (sqEl) sqEl.checked = Boolean(meta.shuffleQ);
+    if (soEl) soEl.checked = meta.shuffleOpts !== false;
+    state.activeSessionMode = state.chapter === 'focus' ? 'focus_100' : 'chapter';
+    switchView('chapter');
+  }
+}
+
+function hasInProgressChapterSession(ch) {
+  return state.quiz.list.length > 0
+    && state.quiz.index < state.quiz.list.length
+    && state.quiz.meta?.chapter === ch
+    && (state.quiz.answered.size > 0 || state.quiz.index > 0);
+}
+
 function switchView(view) {
   if (!state.userProfile || (state.userProfile.status !== 'approved' && !state.isAdmin)) return;
   if (view === 'admin' && !state.isAdmin) view = 'home';
   if (view !== 'admin' && !state.datasetsLoaded) {
     if (state.isAdmin) view = 'admin';
     else return;
+  }
+  if (state.view === 'exam' && view !== 'exam' && state.exam.active) {
+    saveActiveSessionSnapshot();
   }
 
   state.view = view;
@@ -422,6 +744,7 @@ function renderHome() {
   const fOk = f100.filter(q => state.progress.correctIds.has(q.id)).length;
   const fErr = f100.filter(q => state.progress.wrongIds.has(q.id)).length;
   const fPct = f100.length ? Math.round((fOk / f100.length) * 100) : 0;
+  const hasFocusResume = hasInProgressChapterSession('focus');
   document.getElementById('focusPinnedCard').innerHTML = `
     <div class="focus-pinned-card">
       <div class="focus-pinned-main">
@@ -434,6 +757,7 @@ function renderHome() {
         </div>
       </div>
       <div class="focus-pinned-actions">
+        ${hasFocusResume ? `<button class="resume-pill-btn" id="btnResumeFocusQuiz" type="button">▶ Tiếp tục làm dở (Câu ${state.quiz.index + 1}/${state.quiz.list.length})</button>` : ''}
         <div class="ch-actions-row">
           <button class="mini-cta" type="button" id="btnFocusCram">⚡ Học vẹt</button>
           <button class="mini-cta primary" type="button" id="btnFocusQuiz">✍️ Trắc nghiệm</button>
@@ -441,6 +765,8 @@ function renderHome() {
       </div>
     </div>
   `;
+  const btnResumeFocus = document.getElementById('btnResumeFocusQuiz');
+  if (btnResumeFocus) btnResumeFocus.addEventListener('click', () => resumeActiveSession('focus_100'));
   document.getElementById('btnFocusCram').addEventListener('click', () => openChapter('focus', 'cram'));
   document.getElementById('btnFocusQuiz').addEventListener('click', () => openChapter('focus', 'quiz'));
 
@@ -455,6 +781,7 @@ function renderHome() {
     const chErr = qs.filter(q => state.progress.wrongIds.has(q.id)).length;
     const pct = qs.length ? Math.round((chOk / qs.length) * 100) : 0;
     const stages = Math.ceil(qs.length / STAGE_SIZE);
+    const hasResume = hasInProgressChapterSession(ch);
     return `
       <div class="chapter-card" data-open-ch="${ch}">
         <div class="ch-top">
@@ -470,6 +797,7 @@ function renderHome() {
           <span class="ok-txt">Đúng: ${chOk}/${qs.length}</span>
           <span class="err-txt">Đang sai: ${chErr}</span>
         </div>
+        ${hasResume ? `<button class="resume-pill-btn" type="button" data-resume-ch="${ch}">▶ Tiếp tục làm dở (Câu ${state.quiz.index + 1}/${state.quiz.list.length})</button>` : ''}
         <div class="ch-actions-row">
           <button class="mini-cta" type="button" data-ch-mode="${ch}:cram">⚡ Học vẹt</button>
           <button class="mini-cta primary" type="button" data-ch-mode="${ch}:quiz">✍️ Trắc nghiệm</button>
@@ -478,6 +806,12 @@ function renderHome() {
     `;
   }).join('');
 
+  grid.querySelectorAll('[data-resume-ch]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resumeActiveSession('chapter');
+    });
+  });
   grid.querySelectorAll('[data-ch-mode]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -489,9 +823,20 @@ function renderHome() {
     card.addEventListener('click', () => openChapter(Number(card.dataset.openCh), 'cram'));
   });
 
-  document.getElementById('homeWrongSummary').textContent = err > 0
-    ? `Hiện có ${err} câu làm sai cần ôn lại đến khi đúng.`
-    : 'Tuyệt vời! Chưa có câu nào đang sai.';
+  const wrongResume = state.wrongQuiz.list.length > 0 && state.wrongQuiz.index < state.wrongQuiz.list.length
+    && (state.wrongQuiz.answered.size > 0 || state.wrongQuiz.index > 0);
+  const wrongSummaryEl = document.getElementById('homeWrongSummary');
+  wrongSummaryEl.innerHTML = (err > 0
+    ? esc(`Hiện có ${err} câu làm sai cần ôn lại đến khi đúng.`)
+    : 'Tuyệt vời! Chưa có câu nào đang sai.')
+    + (wrongResume ? `<br><span class="resume-tag">Tiếp tục làm dở (Câu ${state.wrongQuiz.index + 1}/${state.wrongQuiz.list.length})</span>` : '');
+
+  const examDescEl = document.querySelector('.quick-card[data-goto="exam"] .quick-body p');
+  if (examDescEl) {
+    examDescEl.innerHTML = state.exam.active && state.exam.list.length
+      ? `Trộn đều cả 3 chương, bấm giờ &amp; chấm điểm chi tiết<br><span class="resume-tag">Tiếp tục làm dở (Câu ${state.exam.index + 1}/${state.exam.list.length})</span>`
+      : 'Trộn đều cả 3 chương, bấm giờ &amp; chấm điểm chi tiết';
+  }
 }
 
 function getCurrentScopeMeta() {
@@ -519,22 +864,20 @@ function resetProgressForScope(resetAll = false) {
     state.progress.correctIds.clear();
     state.progress.wrongIds.clear();
     state.progress.memorizedIds.clear();
+    resetAllActiveSessions();
   } else {
     for (const q of list) {
       state.progress.correctIds.delete(q.id);
       state.progress.wrongIds.delete(q.id);
       state.progress.memorizedIds.delete(q.id);
     }
+    state.quiz = createEmptyQuizState();
+    if (state.activeSessionMode === 'chapter' || state.activeSessionMode === 'focus_100') {
+      state.activeSessionMode = null;
+      clearActiveSessionStorage();
+    }
   }
   saveProgress();
-  state.quiz.isWrongOnly = false;
-  state.quiz.index = 0;
-  state.quiz.answered.clear();
-  state.quiz.multiTemp.clear();
-  state.quiz.streak = 0;
-  state.quiz.bestStreak = 0;
-  state.quiz.confettiFired = false;
-  state.quiz.justAnsweredQid = null;
   state.fcIndex = 0;
   renderChapterView();
   showToast(resetAll ? 'Đã đặt lại tiến độ toàn bộ mọi chương.' : `Đã đặt lại tiến độ ${label}.`);
@@ -554,6 +897,15 @@ function closeResetModal() {
   document.getElementById('resetModal').classList.add('hidden');
 }
 function openChapter(ch, mode = 'cram') {
+  if (
+    mode === 'quiz'
+    && state.quiz.list.length > 0
+    && state.quiz.index < state.quiz.list.length
+    && state.quiz.meta?.chapter === ch
+  ) {
+    resumeActiveSession(ch === 'focus' ? 'focus_100' : 'chapter');
+    return;
+  }
   state.chapter = ch;
   if (ch === 'focus') state.focusChapter = 'all';
   state.mode = mode;
@@ -561,7 +913,9 @@ function openChapter(ch, mode = 'cram') {
   state.selectedStage = 1;
   state.selectedTopic = '';
   state.flashcardMode = false;
-  state.quiz.isWrongOnly = false;
+  if (mode === 'quiz' && (state.quiz.meta?.chapter !== ch || state.quiz.index >= state.quiz.list.length)) {
+    state.quiz = createEmptyQuizState();
+  }
   switchView('chapter');
 }
 
@@ -658,8 +1012,18 @@ function renderChapterView() {
   } else {
     document.getElementById('cramArea').classList.add('hidden');
     document.getElementById('quizArea').classList.remove('hidden');
-    if (!state.quiz.isWrongOnly) startChapterQuiz();
-    else renderQuizCard(document.getElementById('quizContainer'));
+    const curScopeKey = getChapterQuizScopeKey();
+    if (state.quiz.list.length > 0 && (state.quiz.isWrongOnly || state.quiz.scopeKey === curScopeKey)) {
+      const sqEl = document.getElementById('optShuffleQ');
+      const soEl = document.getElementById('optShuffleOpts');
+      if (state.quiz.meta) {
+        if (sqEl) sqEl.checked = Boolean(state.quiz.meta.shuffleQ);
+        if (soEl) soEl.checked = state.quiz.meta.shuffleOpts !== false;
+      }
+      renderQuizCard(document.getElementById('quizContainer'), null, state.quiz);
+    } else {
+      startChapterQuiz();
+    }
   }
 }
 
@@ -869,6 +1233,7 @@ function renderFlashcard(list, container) {
 function startChapterQuiz(customList = null, title = '') {
   const base = customList || getScopedChapterQuestions();
   const shuffleQ = document.getElementById('optShuffleQ').checked;
+  const shuffleOpts = document.getElementById('optShuffleOpts') ? document.getElementById('optShuffleOpts').checked : true;
   state.quiz = {
     list: shuffleQ ? shuffleArray(base) : base.slice(),
     index: 0,
@@ -880,19 +1245,33 @@ function startChapterQuiz(customList = null, title = '') {
     bestStreak: 0,
     confettiFired: false,
     justAnsweredQid: null,
+    scopeKey: customList ? '' : getChapterQuizScopeKey(),
+    meta: {
+      chapter: state.chapter,
+      focusChapter: state.focusChapter,
+      tierFilter: state.tierFilter,
+      scope: state.scope,
+      selectedStage: state.selectedStage,
+      selectedTopic: state.selectedTopic,
+      shuffleQ,
+      shuffleOpts,
+    },
   };
-  renderQuizCard(document.getElementById('quizContainer'));
+  state.activeSessionMode = state.chapter === 'focus' ? 'focus_100' : 'chapter';
+  saveActiveSessionSnapshot();
+  renderQuizCard(document.getElementById('quizContainer'), null, state.quiz);
 }
 
-function updateQuizScoreBadge() {
-  const total = state.quiz.answered.size;
+function updateQuizScoreBadge(quiz = state.quiz) {
+  if (quiz !== state.quiz) return;
+  const total = quiz.answered.size;
   let ok = 0;
-  for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+  for (const v of quiz.answered.values()) if (v.isCorrect) ok++;
   const badge = document.getElementById('quizScoreBadge');
   if (badge) badge.textContent = `${ok}/${total} đúng`;
   const streakBadge = document.getElementById('quizStreakBadge');
   if (streakBadge) {
-    const s = state.quiz.streak || 0;
+    const s = quiz.streak || 0;
     streakBadge.textContent = `🔥 x${s}`;
     streakBadge.classList.toggle('hidden', s < 2);
   }
@@ -947,24 +1326,31 @@ function getNextQuizAction() {
   return { label: 'Về danh sách chương', run: () => switchView('home') };
 }
 
-function renderQuizCard(container, onFinishCustom = null) {
-  updateQuizScoreBadge();
-  const list = state.quiz.list;
+function renderQuizCard(container, onFinishCustom = null, quiz = state.quiz) {
+  updateQuizScoreBadge(quiz);
+  const list = quiz.list;
   if (!list.length) {
     container.innerHTML = `<div class="empty-state">Không có câu hỏi nào trong phạm vi đã chọn.</div>`;
     return;
   }
 
-  if (state.quiz.index >= list.length) {
+  if (quiz.index >= list.length) {
+    if (
+      (quiz === state.wrongQuiz && state.activeSessionMode === 'wrong')
+      || (quiz === state.quiz && (state.activeSessionMode === 'chapter' || state.activeSessionMode === 'focus_100'))
+    ) {
+      state.activeSessionMode = null;
+      clearActiveSessionStorage();
+    }
     let ok = 0;
-    for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+    for (const v of quiz.answered.values()) if (v.isCorrect) ok++;
     const pct = Math.round((ok / list.length) * 100);
-    const bestStreak = state.quiz.bestStreak || 0;
-    const wrongInRound = list.filter(q => state.quiz.answered.get(q.id)?.isCorrect === false);
+    const bestStreak = quiz.bestStreak || 0;
+    const wrongInRound = list.filter(q => quiz.answered.get(q.id)?.isCorrect === false);
     const nextAction = getNextQuizAction();
 
-    if (pct >= 80 && !state.quiz.confettiFired) {
-      state.quiz.confettiFired = true;
+    if (pct >= 80 && !quiz.confettiFired) {
+      quiz.confettiFired = true;
       launchConfetti();
     }
 
@@ -1001,53 +1387,53 @@ function renderQuizCard(container, onFinishCustom = null) {
         if (state.view === 'chapter') {
           startChapterQuiz(wrongInRound, 'Làm lại câu sai lượt vừa rồi');
         } else {
-          state.quiz = {
+          state.wrongQuiz = {
+            ...createEmptyQuizState(),
             list: shuffleArray(wrongInRound),
-            index: 0,
-            answered: new Map(),
-            multiTemp: new Set(),
             isWrongOnly: true,
-            title: state.quiz.title,
-            streak: 0,
-            bestStreak: 0,
-            confettiFired: false,
-            justAnsweredQid: null,
+            title: quiz.title,
           };
-          renderQuizCard(container, onFinishCustom);
+          state.activeSessionMode = 'wrong';
+          saveActiveSessionSnapshot();
+          renderQuizCard(container, onFinishCustom, state.wrongQuiz);
         }
       });
     }
     document.getElementById('btnQuizDoneRestart').addEventListener('click', () => {
-      if (onFinishCustom) onFinishCustom();
-      else startChapterQuiz();
+      if (onFinishCustom) {
+        if (quiz === state.wrongQuiz) state.wrongQuiz = createEmptyQuizState();
+        onFinishCustom();
+      } else {
+        startChapterQuiz();
+      }
     });
     document.getElementById('btnQuizDoneNext').addEventListener('click', nextAction.run);
     return;
   }
 
-  const q = list[state.quiz.index];
+  const q = list[quiz.index];
   const smartShuffle = document.getElementById('optShuffleOpts') ? document.getElementById('optShuffleOpts').checked : true;
-  const prev = state.quiz.answered.get(q.id);
+  const prev = quiz.answered.get(q.id);
   const opts = prev ? prev.opts : buildOptionsForQuestion(q, smartShuffle);
   if (!prev) {
     // cache displayed option order while user interacts with this question
-    if (!q._cachedOptsKey || q._cachedOptsKey !== `${state.quiz.index}-${smartShuffle}`) {
+    if (!q._cachedOptsKey || q._cachedOptsKey !== `${quiz.index}-${smartShuffle}`) {
       q._cachedOpts = opts;
-      q._cachedOptsKey = `${state.quiz.index}-${smartShuffle}`;
+      q._cachedOptsKey = `${quiz.index}-${smartShuffle}`;
     }
   }
   const displayOpts = prev ? prev.opts : q._cachedOpts;
   const isMulti = q.answer.length > 1;
   const pinnedD = smartShuffle && isPinLastOption(q);
   const lockedNoShuffle = smartShuffle && !pinnedD && hasReferenceOption(q.options);
-  const answeredCount = state.quiz.answered.size;
+  const answeredCount = quiz.answered.size;
   const roundPct = list.length ? Math.round((answeredCount / list.length) * 100) : 0;
 
   container.innerHTML = `
     <div class="quiz-card">
       <div class="quiz-top">
         <div>
-          <strong>Câu ${state.quiz.index + 1} / ${list.length}</strong>
+          <strong>Câu ${quiz.index + 1} / ${list.length}</strong>
           <span class="tag">${q.topicId ? `${esc(q.topicId)} · ${esc(q.topic)}` : `Câu tủ #${esc(q.origNum)} · Chương ${esc(q.chapter)}`}</span>
           ${q.corrected ? `<span class="tag tag-corrected">Đã đính chính</span>` : ''}
           ${pinnedD ? `<span class="tag">Đảo A–C, giữ D</span>` : (lockedNoShuffle ? `<span class="tag">Giữ thứ tự đáp án</span>` : '')}
@@ -1066,13 +1452,13 @@ function renderQuizCard(container, onFinishCustom = null) {
         ${displayOpts.map((o, idx) => {
           const dispLetter = String.fromCharCode(65 + idx);
           let cls = 'opt-btn';
-          const animateNow = state.quiz.justAnsweredQid === q.id;
+          const animateNow = quiz.justAnsweredQid === q.id;
           if (prev) {
             const isRight = q.answer.includes(o.origLetter);
             const isPicked = prev.chosen.includes(o.origLetter);
             if (isRight) cls += animateNow ? ' correct just-correct' : ' correct';
             else if (isPicked) cls += animateNow ? ' wrong just-wrong' : ' wrong';
-          } else if (isMulti && state.quiz.multiTemp.has(o.origLetter)) {
+          } else if (isMulti && quiz.multiTemp.has(o.origLetter)) {
             cls += ' selected';
           }
           return `
@@ -1086,7 +1472,7 @@ function renderQuizCard(container, onFinishCustom = null) {
 
       ${isMulti && !prev ? `
         <div style="margin-top:12px">
-          <button class="btn-primary" id="btnCheckMulti" type="button" ${state.quiz.multiTemp.size === 0 ? 'disabled' : ''}>Kiểm tra đáp án</button>
+          <button class="btn-primary" id="btnCheckMulti" type="button" ${quiz.multiTemp.size === 0 ? 'disabled' : ''}>Kiểm tra đáp án</button>
         </div>
       ` : ''}
 
@@ -1102,8 +1488,8 @@ function renderQuizCard(container, onFinishCustom = null) {
       ` : ''}
 
       <div class="quiz-nav-row">
-        <button class="btn-outline btn-sm" id="btnQuizPrev" ${state.quiz.index === 0 ? 'disabled' : ''} type="button">← Câu trước</button>
-        <button class="btn-primary btn-sm" id="btnQuizNext" type="button">${state.quiz.index === list.length - 1 ? 'Hoàn thành & Xem tổng kết' : 'Câu tiếp →'}</button>
+        <button class="btn-outline btn-sm" id="btnQuizPrev" ${quiz.index === 0 ? 'disabled' : ''} type="button">← Câu trước</button>
+        <button class="btn-primary btn-sm" id="btnQuizNext" type="button">${quiz.index === list.length - 1 ? 'Hoàn thành & Xem tổng kết' : 'Câu tiếp →'}</button>
       </div>
     </div>
   `;
@@ -1113,53 +1499,59 @@ function renderQuizCard(container, onFinishCustom = null) {
       btn.addEventListener('click', () => {
         const orig = btn.dataset.orig;
         if (isMulti) {
-          if (state.quiz.multiTemp.has(orig)) state.quiz.multiTemp.delete(orig);
-          else state.quiz.multiTemp.add(orig);
-          renderQuizCard(container, onFinishCustom);
+          if (quiz.multiTemp.has(orig)) quiz.multiTemp.delete(orig);
+          else quiz.multiTemp.add(orig);
+          renderQuizCard(container, onFinishCustom, quiz);
         } else {
-          submitQuizAnswer(q, [orig], displayOpts, container, onFinishCustom);
+          submitQuizAnswer(q, [orig], displayOpts, container, onFinishCustom, quiz);
         }
       });
     });
     const chk = document.getElementById('btnCheckMulti');
     if (chk) {
       chk.addEventListener('click', () => {
-        submitQuizAnswer(q, [...state.quiz.multiTemp], displayOpts, container, onFinishCustom);
+        submitQuizAnswer(q, [...quiz.multiTemp], displayOpts, container, onFinishCustom, quiz);
       });
     }
   }
 
   document.getElementById('btnQuizPrev').addEventListener('click', () => {
-    if (state.quiz.index > 0) {
-      state.quiz.index--;
-      state.quiz.multiTemp.clear();
-      renderQuizCard(container, onFinishCustom);
+    if (quiz.index > 0) {
+      quiz.index--;
+      quiz.multiTemp.clear();
+      state.activeSessionMode = quiz === state.wrongQuiz ? 'wrong' : (state.chapter === 'focus' ? 'focus_100' : 'chapter');
+      saveActiveSessionSnapshot();
+      renderQuizCard(container, onFinishCustom, quiz);
     }
   });
   document.getElementById('btnQuizNext').addEventListener('click', () => {
-    state.quiz.index++;
-    state.quiz.multiTemp.clear();
-    renderQuizCard(container, onFinishCustom);
+    quiz.index++;
+    quiz.multiTemp.clear();
+    state.activeSessionMode = quiz === state.wrongQuiz ? 'wrong' : (state.chapter === 'focus' ? 'focus_100' : 'chapter');
+    saveActiveSessionSnapshot();
+    renderQuizCard(container, onFinishCustom, quiz);
   });
-  state.quiz.justAnsweredQid = null;
+  quiz.justAnsweredQid = null;
 }
 
-function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom) {
+function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom, quiz = state.quiz) {
   const a = chosen.slice().sort().join(',');
   const b = q.answer.slice().sort().join(',');
   const isCorrect = a === b;
-  state.quiz.answered.set(q.id, { chosen, isCorrect, opts: displayOpts });
-  state.quiz.streak = isCorrect ? (state.quiz.streak || 0) + 1 : 0;
-  state.quiz.bestStreak = Math.max(state.quiz.bestStreak || 0, state.quiz.streak);
-  state.quiz.justAnsweredQid = q.id;
-  state.quiz.multiTemp.clear();
+  quiz.answered.set(q.id, { chosen, isCorrect, opts: displayOpts });
+  quiz.streak = isCorrect ? (quiz.streak || 0) + 1 : 0;
+  quiz.bestStreak = Math.max(quiz.bestStreak || 0, quiz.streak);
+  quiz.justAnsweredQid = q.id;
+  quiz.multiTemp.clear();
   recordResult(q.id, isCorrect);
+  state.activeSessionMode = quiz === state.wrongQuiz ? 'wrong' : (state.chapter === 'focus' ? 'focus_100' : 'chapter');
+  saveActiveSessionSnapshot();
   // Update chapter header progress live if in chapter view
   if (state.view === 'chapter') {
     const all = updateChapterHeaderProgress();
     renderScopePicker(all);
   }
-  renderQuizCard(container, onFinishCustom);
+  renderQuizCard(container, onFinishCustom, quiz);
 }
 
 // ==========================================
@@ -1170,7 +1562,8 @@ function renderWrongView() {
   const box = document.getElementById('wrongContent');
   document.getElementById('btnWrongModeToggle').textContent = state.wrongAsCram ? '✍️ Chuyển sang Làm lại trắc nghiệm' : '⚡ Xem dạng Học vẹt';
 
-  if (!wrongQs.length) {
+  const hasSavedWrong = state.wrongQuiz.list.length > 0 && state.wrongQuiz.index < state.wrongQuiz.list.length;
+  if (!wrongQs.length && !hasSavedWrong) {
     box.innerHTML = `<div class="empty-state"><h3>Danh sách câu sai đang trống!</h3><p>Các câu bạn trả lời sai khi luyện tập hoặc thi thử sẽ tự động xuất hiện ở đây.</p></div>`;
     return;
   }
@@ -1179,19 +1572,19 @@ function renderWrongView() {
     box.innerHTML = `<div class="cram-list">${wrongQs.map((q, i) => renderCramCardHTML(q, i + 1)).join('')}</div>`;
     bindMemorizeButtons(box, () => renderWrongView());
   } else {
-    state.quiz = {
-      list: shuffleArray(wrongQs),
-      index: 0,
-      answered: new Map(),
-      multiTemp: new Set(),
-      isWrongOnly: true,
-      title: 'Ôn câu sai tổng hợp',
-      streak: 0,
-      bestStreak: 0,
-      confettiFired: false,
-      justAnsweredQid: null,
-    };
-    renderQuizCard(box, () => renderWrongView());
+    if (!hasSavedWrong) {
+      state.wrongQuiz = {
+        ...createEmptyQuizState(),
+        list: shuffleArray(wrongQs),
+        isWrongOnly: true,
+        title: 'Ôn câu sai tổng hợp',
+      };
+      if (!state.activeSessionMode) {
+        state.activeSessionMode = 'wrong';
+        saveActiveSessionSnapshot();
+      }
+    }
+    renderQuizCard(box, () => renderWrongView(), state.wrongQuiz);
   }
 }
 
@@ -1203,6 +1596,8 @@ function renderExamView() {
     document.getElementById('examLobby').classList.add('hidden');
     document.getElementById('examResult').classList.add('hidden');
     document.getElementById('examRunning').classList.remove('hidden');
+    updateExamTimerUI();
+    renderExamQuestion();
     return;
   }
   document.getElementById('examLobby').classList.remove('hidden');
@@ -1272,6 +1667,8 @@ function startMockExam() {
   document.getElementById('examLobby').classList.add('hidden');
   document.getElementById('examResult').classList.add('hidden');
   document.getElementById('examRunning').classList.remove('hidden');
+  state.activeSessionMode = 'mock';
+  saveActiveSessionSnapshot();
   updateExamTimerUI();
   renderExamQuestion();
 }
@@ -1349,6 +1746,8 @@ function renderExamQuestion() {
         cur.add(lettr);
       }
       answers.set(q.id, cur);
+      state.activeSessionMode = 'mock';
+      saveActiveSessionSnapshot();
       renderExamQuestion();
     });
   });
@@ -1356,10 +1755,12 @@ function renderExamQuestion() {
   document.getElementById('btnExamFlag').addEventListener('click', () => {
     if (flags.has(q.id)) flags.delete(q.id);
     else flags.add(q.id);
+    state.activeSessionMode = 'mock';
+    saveActiveSessionSnapshot();
     renderExamQuestion();
   });
-  document.getElementById('btnExamPrev').addEventListener('click', () => { state.exam.index--; renderExamQuestion(); });
-  document.getElementById('btnExamNext').addEventListener('click', () => { state.exam.index++; renderExamQuestion(); });
+  document.getElementById('btnExamPrev').addEventListener('click', () => { state.exam.index--; state.activeSessionMode = 'mock'; saveActiveSessionSnapshot(); renderExamQuestion(); });
+  document.getElementById('btnExamNext').addEventListener('click', () => { state.exam.index++; state.activeSessionMode = 'mock'; saveActiveSessionSnapshot(); renderExamQuestion(); });
 
   // Sidebar grid
   const nav = document.getElementById('examNavGrid');
@@ -1370,13 +1771,17 @@ function renderExamQuestion() {
     return `<button class="${cls}" data-jump="${i}" type="button">${i + 1}</button>`;
   }).join('');
   nav.querySelectorAll('[data-jump]').forEach(b => {
-    b.addEventListener('click', () => { state.exam.index = Number(b.dataset.jump); renderExamQuestion(); });
+    b.addEventListener('click', () => { state.exam.index = Number(b.dataset.jump); state.activeSessionMode = 'mock'; saveActiveSessionSnapshot(); renderExamQuestion(); });
   });
 }
 
 function finishMockExam() {
   if (state.exam.timerId) clearInterval(state.exam.timerId);
   state.exam.active = false;
+  if (state.activeSessionMode === 'mock') {
+    state.activeSessionMode = null;
+    clearActiveSessionStorage();
+  }
   const { list, answers, optsMap, secondsLeft } = state.exam;
 
   const used = 45 * 60 - Math.max(0, secondsLeft);
@@ -1458,7 +1863,28 @@ function finishMockExam() {
 // ==========================================
 // VIEW 5: CHEAT SHEET
 // ==========================================
+function renderCheatResumeBanner() {
+  const banner = document.getElementById('cheatResumeBanner');
+  if (!banner) return;
+  const summary = getActiveSessionSummary();
+  if (!summary) {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+    return;
+  }
+  banner.classList.remove('hidden');
+  banner.innerHTML = `
+    <div class="resume-banner-info">
+      <strong>Phiên trắc nghiệm đang làm dở</strong>
+      <span>${esc(summary.label)}</span>
+    </div>
+    <button class="btn-primary btn-sm" id="btnCheatResumeQuiz" type="button">← Quay lại câu đang làm (Câu ${summary.currentNum}/${summary.total})</button>
+  `;
+  document.getElementById('btnCheatResumeQuiz').addEventListener('click', () => resumeActiveSession(summary.mode));
+}
+
 function renderCheatSheet() {
+  renderCheatResumeBanner();
   document.querySelectorAll('.cheat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.cheatTab));
   const kw = document.getElementById('cheatSearch').value.trim().toLowerCase();
   const body = document.getElementById('cheatBody');
@@ -1536,6 +1962,7 @@ function bindEvents() {
   document.getElementById('btnResetProgress').addEventListener('click', () => {
     if (confirm('Xóa toàn bộ tiến độ đúng/sai và danh sách đã thuộc?')) {
       state.progress = { correctIds: new Set(), wrongIds: new Set(), memorizedIds: new Set(), examHistory: [] };
+      resetAllActiveSessions();
       saveProgress();
       renderHome();
     }
@@ -1610,7 +2037,13 @@ function bindEvents() {
   });
 
   document.getElementById('optShuffleQ').addEventListener('change', () => startChapterQuiz());
-  document.getElementById('optShuffleOpts').addEventListener('change', () => renderQuizCard(document.getElementById('quizContainer')));
+  document.getElementById('optShuffleOpts').addEventListener('change', () => {
+    if (state.quiz.meta) {
+      state.quiz.meta.shuffleOpts = document.getElementById('optShuffleOpts').checked;
+      saveActiveSessionSnapshot();
+    }
+    renderQuizCard(document.getElementById('quizContainer'), null, state.quiz);
+  });
   document.getElementById('btnRestartQuiz').addEventListener('click', () => startChapterQuiz());
 
   document.getElementById('btnWrongModeToggle').addEventListener('click', () => {
@@ -1620,6 +2053,11 @@ function bindEvents() {
   document.getElementById('btnClearWrong').addEventListener('click', () => {
     if (confirm('Xóa toàn bộ danh sách câu sai?')) {
       state.progress.wrongIds.clear();
+      state.wrongQuiz = createEmptyQuizState();
+      if (state.activeSessionMode === 'wrong') {
+        state.activeSessionMode = null;
+        clearActiveSessionStorage();
+      }
       saveProgress();
       renderWrongView();
     }
@@ -1736,6 +2174,7 @@ async function handleGoogleLogin() {
 }
 
 async function handleLogout() {
+  resetAllActiveSessions();
   cleanupRealtime();
   await signOut(auth);
 }
@@ -1925,6 +2364,7 @@ async function loadDatasetsFromFirestore(force = false) {
     document.getElementById('headerSubtitle').textContent = `${focusData.length} câu tủ · ${coreCount} cốt lõi / ${data.length} kho`;
     document.getElementById('loadingBox').classList.add('hidden');
     state.datasetsLoaded = true;
+    restoreActiveSessionFromStorage();
     updateWrongBadges();
     switchView(state.view === 'admin' && state.isAdmin ? 'admin' : 'home');
   } catch (err) {
@@ -2295,6 +2735,7 @@ function init() {
     state.isAdmin = false;
 
     if (!user) {
+      resetAllActiveSessions();
       state.datasetsLoaded = false;
       state.datasetsChecked = false;
       document.getElementById('userBar').classList.add('hidden');
