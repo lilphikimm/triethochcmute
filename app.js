@@ -186,6 +186,8 @@ const state = {
     isWrongOnly: false,
     title: '',
     streak: 0,
+    bestStreak: 0,
+    confettiFired: false,
     justAnsweredQid: null,
   },
   // Global wrong view
@@ -252,9 +254,11 @@ function recordResult(qid, isCorrect) {
   if (isCorrect) {
     state.progress.correctIds.add(qid);
     state.progress.wrongIds.delete(qid);
+    state.progress.memorizedIds.add(qid);
   } else {
     state.progress.wrongIds.add(qid);
     state.progress.correctIds.delete(qid);
+    state.progress.memorizedIds.delete(qid);
   }
   saveProgress();
 }
@@ -482,7 +486,32 @@ function openChapter(ch, mode = 'cram') {
 // ==========================================
 // VIEW 2: CHAPTER WORKSPACE
 // ==========================================
-function renderChapterView() {
+function renderFocusChapterPicker() {
+  const focusPicker = document.getElementById('focusChapterPicker');
+  if (!focusPicker) return;
+  const isFocus = state.chapter === 'focus';
+  focusPicker.classList.toggle('hidden', !isFocus);
+  if (!isFocus) return;
+  const fScopes = ['all', 1, 2, 3];
+  focusPicker.innerHTML = fScopes.map(fc => {
+    const list = fc === 'all' ? state.focus100 : state.focus100.filter(q => q.chapter === fc);
+    const mem = list.filter(q => state.progress.memorizedIds.has(q.id)).length;
+    const label = fc === 'all' ? `Tất cả (${list.length} câu)` : `Chương ${fc} (${list.length} câu)`;
+    return `<button class="pick-chip ${state.focusChapter === fc ? 'active' : ''}" data-focus-ch="${fc}" type="button">${label} <small>${mem}/${list.length} thuộc</small></button>`;
+  }).join('');
+  focusPicker.querySelectorAll('[data-focus-ch]').forEach(b => {
+    b.addEventListener('click', () => {
+      const val = b.dataset.focusCh;
+      state.focusChapter = val === 'all' ? 'all' : Number(val);
+      state.selectedStage = 1;
+      state.fcIndex = 0;
+      state.quiz.isWrongOnly = false;
+      renderChapterView();
+    });
+  });
+}
+
+function updateChapterHeaderProgress() {
   const ch = state.chapter;
   const isFocus = ch === 'focus';
   const all = chapterQuestions(ch);
@@ -490,17 +519,26 @@ function renderChapterView() {
   const errQs = all.filter(q => state.progress.wrongIds.has(q.id));
   const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
 
-  document.getElementById('chTitle').textContent = `${CHAPTER_META[ch].title}: ${CHAPTER_META[ch].subtitle}`;
   const focusScopeLabel = state.focusChapter === 'all' ? 'Tất cả 100 câu tủ' : `Chương ${state.focusChapter} (${all.length} câu tủ)`;
   document.getElementById('chMeta').textContent = isFocus
     ? `${focusScopeLabel} · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`
     : `${state.tierFilter === 'core' ? 'Chế độ Cốt lõi' : 'Tất cả câu'}: ${all.length} câu · Đã làm đúng ${ok}/${all.length} · Đang sai ${errQs.length} câu`;
   document.getElementById('chProgressFill').style.width = `${pct}%`;
-  document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
+  document.getElementById('chProgressText').textContent =
+    `Độ thành thạo chương: ${ok}/${all.length} câu đúng (${pct}%)${errQs.length > 0 ? ` · Còn ${errQs.length} câu sai để đạt 100%` : ''}`;
 
   const btnWrong = document.getElementById('btnChapterWrong');
   document.getElementById('chWrongCount').textContent = errQs.length;
   btnWrong.disabled = errQs.length === 0;
+  if (isFocus) renderFocusChapterPicker();
+  return all;
+}
+
+function renderChapterView() {
+  const ch = state.chapter;
+  const isFocus = ch === 'focus';
+  document.getElementById('chTitle').textContent = `${CHAPTER_META[ch].title}: ${CHAPTER_META[ch].subtitle}`;
+  const all = updateChapterHeaderProgress();
 
   // Chapter switch pills
   const pillKeys = ['focus', 1, 2, 3];
@@ -515,27 +553,7 @@ function renderChapterView() {
   });
 
   // Focus 100 chapter filter picker
-  const focusPicker = document.getElementById('focusChapterPicker');
-  focusPicker.classList.toggle('hidden', !isFocus);
-  if (isFocus) {
-    const fScopes = ['all', 1, 2, 3];
-    focusPicker.innerHTML = fScopes.map(fc => {
-      const list = fc === 'all' ? state.focus100 : state.focus100.filter(q => q.chapter === fc);
-      const mem = list.filter(q => state.progress.memorizedIds.has(q.id)).length;
-      const label = fc === 'all' ? `Tất cả (${list.length} câu)` : `Chương ${fc} (${list.length} câu)`;
-      return `<button class="pick-chip ${state.focusChapter === fc ? 'active' : ''}" data-focus-ch="${fc}" type="button">${label} <small>${mem}/${list.length} thuộc</small></button>`;
-    }).join('');
-    focusPicker.querySelectorAll('[data-focus-ch]').forEach(b => {
-      b.addEventListener('click', () => {
-        const val = b.dataset.focusCh;
-        state.focusChapter = val === 'all' ? 'all' : Number(val);
-        state.selectedStage = 1;
-        state.fcIndex = 0;
-        state.quiz.isWrongOnly = false;
-        renderChapterView();
-      });
-    });
-  }
+  renderFocusChapterPicker();
 
   // Hide tier toggle and topic scope when inside Focus 97
   const tierToggle = document.getElementById('chapterTierToggle');
@@ -696,6 +714,7 @@ function bindMemorizeButtons(container, onUpdate) {
       if (state.progress.memorizedIds.has(id)) state.progress.memorizedIds.delete(id);
       else state.progress.memorizedIds.add(id);
       saveProgress();
+      if (state.view === 'chapter' && state.chapter === 'focus') renderFocusChapterPicker();
       onUpdate();
     });
   });
@@ -776,6 +795,8 @@ function startChapterQuiz(customList = null, title = '') {
     isWrongOnly: Boolean(customList),
     title,
     streak: 0,
+    bestStreak: 0,
+    confettiFired: false,
     justAnsweredQid: null,
   };
   renderQuizCard(document.getElementById('quizContainer'));
@@ -795,6 +816,55 @@ function updateQuizScoreBadge() {
   }
 }
 
+function getNextQuizAction() {
+  if (state.view !== 'chapter') {
+    return { label: 'Về danh sách chương', run: () => switchView('home') };
+  }
+  if (state.quiz.isWrongOnly) {
+    return {
+      label: 'Về chế độ học chương',
+      run: () => { state.quiz.isWrongOnly = false; renderChapterView(); },
+    };
+  }
+  const all = chapterQuestions(state.chapter);
+  if (state.scope === 'stage') {
+    const nStages = Math.ceil(all.length / STAGE_SIZE);
+    if (state.selectedStage < nStages) {
+      return {
+        label: `Sang chặng ${state.selectedStage + 1} →`,
+        run: () => { state.selectedStage++; renderChapterView(); },
+      };
+    }
+  }
+  if (state.scope === 'topic') {
+    const topics = [...new Set(all.map(q => q.topicId).filter(Boolean))];
+    const idx = topics.indexOf(state.selectedTopic);
+    if (idx >= 0 && idx < topics.length - 1) {
+      return {
+        label: 'Sang mục tiếp theo →',
+        run: () => { state.selectedTopic = topics[idx + 1]; renderChapterView(); },
+      };
+    }
+  }
+  if (state.chapter === 'focus') {
+    if (state.focusChapter !== 'all' && state.focusChapter < 3) {
+      const nextFc = state.focusChapter + 1;
+      return {
+        label: `Sang Chương ${nextFc} (tủ) →`,
+        run: () => { state.focusChapter = nextFc; state.selectedStage = 1; renderChapterView(); },
+      };
+    }
+    return { label: 'Sang Chương 1 →', run: () => openChapter(1, 'quiz') };
+  }
+  if (state.chapter < 3) {
+    return {
+      label: `Sang Chương ${state.chapter + 1} →`,
+      run: () => openChapter(state.chapter + 1, 'quiz'),
+    };
+  }
+  return { label: 'Về danh sách chương', run: () => switchView('home') };
+}
+
 function renderQuizCard(container, onFinishCustom = null) {
   updateQuizScoreBadge();
   const list = state.quiz.list;
@@ -807,18 +877,69 @@ function renderQuizCard(container, onFinishCustom = null) {
     let ok = 0;
     for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
     const pct = Math.round((ok / list.length) * 100);
-    if (pct >= 80 && list.length >= 5) launchConfetti();
+    const bestStreak = state.quiz.bestStreak || 0;
+    const wrongInRound = list.filter(q => state.quiz.answered.get(q.id)?.isCorrect === false);
+    const nextAction = getNextQuizAction();
+
+    if (pct >= 80 && !state.quiz.confettiFired) {
+      state.quiz.confettiFired = true;
+      launchConfetti();
+    }
+
     container.innerHTML = `
-      <div class="exam-hero-card">
+      <div class="exam-hero-card quiz-summary-card">
+        <span class="badge-pill">${pct >= 80 ? 'XUẤT SẮC' : 'TỔNG KẾT LƯỢT'}</span>
         <h2>Hoàn thành lượt luyện tập!</h2>
-        <p class="muted">Bạn trả lời đúng <strong>${ok} / ${list.length}</strong> câu (${pct}%).</p>
-        <button class="btn-primary" id="btnQuizDoneRestart" type="button">Làm lại lượt này</button>
+        <p class="muted"><strong>${ok} / ${list.length} câu đúng</strong> · <strong>${pct}%</strong></p>
+        <div class="quiz-summary-stats">
+          <div><strong>${ok}/${list.length}</strong><span>Số câu đúng (${pct}%)</span></div>
+          <div><strong>🔥 ${bestStreak}</strong><span>Chuỗi đúng dài nhất</span></div>
+          <div><strong>${wrongInRound.length} câu</strong><span>Làm sai trong lượt</span></div>
+        </div>
+        ${wrongInRound.length ? `
+          <div class="quiz-summary-wrong">
+            <h4>Các câu làm sai (${wrongInRound.length} câu):</h4>
+            <ul>
+              ${wrongInRound.map(wq => {
+                const ans = wq.answer.map(a => wq.options[a.charCodeAt(0) - 65] || a).join(' | ');
+                return `<li><strong>${esc(wq.question)}</strong><span>Đáp án đúng: ${esc(ans)}</span></li>`;
+              }).join('')}
+            </ul>
+          </div>
+        ` : `<p class="quiz-summary-perfect">Tuyệt vời! Bạn không làm sai câu nào trong lượt này.</p>`}
+        <div class="quiz-summary-actions">
+          ${wrongInRound.length ? `<button class="btn-danger-outline" id="btnQuizRetryWrong" type="button">Làm lại các câu sai (${wrongInRound.length} câu)</button>` : ''}
+          <button class="btn-outline" id="btnQuizDoneRestart" type="button">Làm lại lượt này</button>
+          <button class="btn-primary" id="btnQuizDoneNext" type="button">${esc(nextAction.label)}</button>
+        </div>
       </div>
     `;
+    if (wrongInRound.length) {
+      document.getElementById('btnQuizRetryWrong').addEventListener('click', () => {
+        if (state.view === 'chapter') {
+          startChapterQuiz(wrongInRound, 'Làm lại câu sai lượt vừa rồi');
+        } else {
+          state.quiz = {
+            list: shuffleArray(wrongInRound),
+            index: 0,
+            answered: new Map(),
+            multiTemp: new Set(),
+            isWrongOnly: true,
+            title: state.quiz.title,
+            streak: 0,
+            bestStreak: 0,
+            confettiFired: false,
+            justAnsweredQid: null,
+          };
+          renderQuizCard(container, onFinishCustom);
+        }
+      });
+    }
     document.getElementById('btnQuizDoneRestart').addEventListener('click', () => {
       if (onFinishCustom) onFinishCustom();
       else startChapterQuiz();
     });
+    document.getElementById('btnQuizDoneNext').addEventListener('click', nextAction.run);
     return;
   }
 
@@ -837,6 +958,8 @@ function renderQuizCard(container, onFinishCustom = null) {
   const isMulti = q.answer.length > 1;
   const pinnedD = smartShuffle && isPinLastOption(q);
   const lockedNoShuffle = smartShuffle && !pinnedD && hasReferenceOption(q.options);
+  const answeredCount = state.quiz.answered.size;
+  const roundPct = list.length ? Math.round((answeredCount / list.length) * 100) : 0;
 
   container.innerHTML = `
     <div class="quiz-card">
@@ -848,6 +971,10 @@ function renderQuizCard(container, onFinishCustom = null) {
           ${pinnedD ? `<span class="tag">Đảo A–C, giữ D</span>` : (lockedNoShuffle ? `<span class="tag">Giữ thứ tự đáp án</span>` : '')}
         </div>
         <span class="tag tag-page">${esc(q.page || '')}</span>
+      </div>
+      <div class="quiz-round-progress">
+        <div class="progress-bar"><div class="progress-fill quiz-round-fill" style="width:${roundPct}%"></div></div>
+        <span class="progress-label">Đã làm ${answeredCount}/${list.length} câu trong lượt này (${roundPct}%)</span>
       </div>
 
       ${isMulti ? `<div class="multi-hint">Câu có ${q.answer.length} đáp án đúng — chọn đủ rồi bấm Kiểm tra</div>` : ''}
@@ -894,7 +1021,7 @@ function renderQuizCard(container, onFinishCustom = null) {
 
       <div class="quiz-nav-row">
         <button class="btn-outline btn-sm" id="btnQuizPrev" ${state.quiz.index === 0 ? 'disabled' : ''} type="button">← Câu trước</button>
-        <button class="btn-primary btn-sm" id="btnQuizNext" type="button">${state.quiz.index === list.length - 1 ? 'Xem tổng kết' : 'Câu tiếp →'}</button>
+        <button class="btn-primary btn-sm" id="btnQuizNext" type="button">${state.quiz.index === list.length - 1 ? 'Hoàn thành & Xem tổng kết' : 'Câu tiếp →'}</button>
       </div>
     </div>
   `;
@@ -941,20 +1068,13 @@ function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom) {
   const isCorrect = a === b;
   state.quiz.answered.set(q.id, { chosen, isCorrect, opts: displayOpts });
   state.quiz.streak = isCorrect ? (state.quiz.streak || 0) + 1 : 0;
+  state.quiz.bestStreak = Math.max(state.quiz.bestStreak || 0, state.quiz.streak);
   state.quiz.justAnsweredQid = q.id;
   state.quiz.multiTemp.clear();
   recordResult(q.id, isCorrect);
   // Update chapter header progress live if in chapter view
   if (state.view === 'chapter') {
-    const all = chapterQuestions(state.chapter);
-    const ok = all.filter(x => state.progress.correctIds.has(x.id)).length;
-    const err = all.filter(x => state.progress.wrongIds.has(x.id)).length;
-    const pct = all.length ? Math.round((ok / all.length) * 100) : 0;
-    document.getElementById('chMeta').textContent = `Tổng ${all.length} câu độc nhất · Đã làm đúng ${ok}/${all.length} · Đang sai ${err} câu`;
-    document.getElementById('chProgressFill').style.width = `${pct}%`;
-    document.getElementById('chProgressText').textContent = `${ok}/${all.length} (${pct}%)`;
-    document.getElementById('chWrongCount').textContent = err;
-    document.getElementById('btnChapterWrong').disabled = err === 0;
+    const all = updateChapterHeaderProgress();
     renderScopePicker(all);
   }
   renderQuizCard(container, onFinishCustom);
@@ -984,6 +1104,10 @@ function renderWrongView() {
       multiTemp: new Set(),
       isWrongOnly: true,
       title: 'Ôn câu sai tổng hợp',
+      streak: 0,
+      bestStreak: 0,
+      confettiFired: false,
+      justAnsweredQid: null,
     };
     renderQuizCard(box, () => renderWrongView());
   }
