@@ -6,10 +6,11 @@
   <title>Ôn Thi Triết Học Mác - Lênin | Học Từng Chương & Học Vẹt Cấp Tốc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228-2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-3" />
 </head>
 <body>
+  <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand" id="btnHomeLogo" type="button">
@@ -32,9 +33,12 @@
         </button>
       </nav>
 
-      <div class="user-bar hidden" id="userBar">
-        <span class="user-chip" id="userChip"></span>
-        <button class="btn-ghost btn-sm" id="btnLogout" type="button">Đăng xuất</button>
+      <div class="topbar-right">
+        <button class="theme-toggle" id="btnThemeToggle" type="button" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng / Tối">🌙</button>
+        <div class="user-bar hidden" id="userBar">
+          <span class="user-chip" id="userChip"></span>
+          <button class="btn-ghost btn-sm" id="btnLogout" type="button">Đăng xuất</button>
+        </div>
       </div>
     </div>
   </header>
@@ -220,6 +224,7 @@
             </label>
           </div>
           <div class="subbar-actions">
+            <span class="streak-badge hidden" id="quizStreakBadge">🔥 x0</span>
             <span class="quiz-score-badge" id="quizScoreBadge">0/0 đúng</span>
             <button class="btn-outline btn-sm" id="btnRestartQuiz" type="button">Làm lại lượt này</button>
           </div>
@@ -347,6 +352,10 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    Created by 26143040 and Gemini · Mọi thắc mắc xin liên hệ <a href="tel:0356062838">0356062838</a>
+  </footer>
+
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <!-- Mobile Bottom Navigation -->
@@ -358,6 +367,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261228-2"></script>
+  <script type="module" src="./app.js?v=20261228-3"></script>
 </body>
 </html>

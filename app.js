@@ -55,6 +55,62 @@ const CHAPTER_META = {
 
 const STAGE_SIZE = 30;
 const STORAGE_KEY = 'triethoc_mln_progress_v1';
+const THEME_KEY = 'triethoc_theme_v1';
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  const btn = document.getElementById('btnThemeToggle');
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+function launchConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999';
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  ctx.scale(dpr, dpr);
+
+  const colors = ['#4353ff', '#10b981', '#f59e0b', '#ec4899', '#22d3ee'];
+  const pieces = Array.from({ length: 65 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: -20 - Math.random() * 140,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 3 + Math.random() * 4.5,
+    size: 5 + Math.random() * 5,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.2,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+
+  const start = performance.now();
+  function frame(now) {
+    const elapsed = now - start;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const alpha = elapsed > 1900 ? Math.max(0, 1 - (elapsed - 1900) / 600) : 1;
+    ctx.globalAlpha = alpha;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.06;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    }
+    if (elapsed < 2500) requestAnimationFrame(frame);
+    else canvas.remove();
+  }
+  requestAnimationFrame(frame);
+}
 
 // Mẫu nhận diện lựa chọn tham chiếu (KHÔNG đảo đáp án)
 const REF_OPT_REGEX = /(cả\s*[a-d0-9]|tất\s*cả|cả\s*hai|cả\s*ba|cả\s*3|cả\s*2|[a-d]\s*và\s*[a-d]|[a-d]\s*,\s*[a-d]|không\s*có\s*(câu|đáp\s*án|phương\s*án)|ý\s*kiến\s*khác|các\s*(ý|phương\s*án|đáp\s*án|câu)\s*trên|^khác\.?$)/i;
@@ -129,6 +185,8 @@ const state = {
     multiTemp: new Set(),
     isWrongOnly: false,
     title: '',
+    streak: 0,
+    justAnsweredQid: null,
   },
   // Global wrong view
   wrongAsCram: false,
@@ -651,25 +709,39 @@ function renderFlashcard(list, container) {
   const isMem = state.progress.memorizedIds.has(q.id);
 
   container.innerHTML = `
-    <div class="fc-card">
-      <div>
-        <div class="cram-meta">
-          <span class="tag">Thẻ ${state.fcIndex + 1} / ${list.length} · ${esc(q.topicId || `Câu tủ #${q.origNum}`)}</span>
-          <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
-            ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
-          </button>
+    <div class="fc-scene">
+      <div class="fc-inner ${state.fcRevealed ? 'flipped' : ''}" id="fcInner">
+        <div class="fc-face fc-front">
+          <div>
+            <div class="cram-meta">
+              <span class="tag">Thẻ ${state.fcIndex + 1} / ${list.length} · ${esc(q.topicId || `Câu tủ #${q.origNum}`)}</span>
+              <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
+                ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+              </button>
+            </div>
+            <p class="quiz-stem">${esc(q.question)}</p>
+          </div>
+          <div>
+            <button class="btn-primary" id="btnRevealFc" type="button" style="width:100%">Lật xem đáp án &amp; Từ khóa</button>
+          </div>
         </div>
-        <p class="quiz-stem">${esc(q.question)}</p>
-      </div>
-      <div>
-        ${state.fcRevealed ? `
-          <div class="cram-ans">✓ ${ansTexts.map(esc).join(' | ')}</div>
-          <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
-          ${q.corrected && q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
-          ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
-        ` : `
-          <button class="btn-primary" id="btnRevealFc" type="button" style="width:100%">Hiện đáp án & Từ khóa</button>
-        `}
+        <div class="fc-face fc-back">
+          <div>
+            <div class="cram-meta">
+              <span class="tag">Đáp án · Thẻ ${state.fcIndex + 1} / ${list.length}</span>
+              <button class="btn-mem ${isMem ? 'done' : ''}" data-mem="${q.id}" type="button">
+                ${isMem ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+              </button>
+            </div>
+            <div class="cram-ans">✓ ${ansTexts.map(esc).join(' | ')}</div>
+            <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
+            ${q.corrected && q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+            ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
+          </div>
+          <div>
+            <button class="btn-outline" id="btnUnflipFc" type="button" style="width:100%">↺ Lật lại câu hỏi</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="fc-controls">
@@ -679,8 +751,15 @@ function renderFlashcard(list, container) {
   `;
 
   bindMemorizeButtons(container, () => renderFlashcard(list, container));
-  const rev = document.getElementById('btnRevealFc');
-  if (rev) rev.addEventListener('click', () => { state.fcRevealed = true; renderFlashcard(list, container); });
+  const inner = document.getElementById('fcInner');
+  document.getElementById('btnRevealFc').addEventListener('click', () => {
+    state.fcRevealed = true;
+    inner.classList.add('flipped');
+  });
+  document.getElementById('btnUnflipFc').addEventListener('click', () => {
+    state.fcRevealed = false;
+    inner.classList.remove('flipped');
+  });
   document.getElementById('btnFcPrev').addEventListener('click', () => { state.fcIndex--; state.fcRevealed = false; renderFlashcard(list, container); });
   document.getElementById('btnFcNext').addEventListener('click', () => { state.fcIndex++; state.fcRevealed = false; renderFlashcard(list, container); });
 }
@@ -696,6 +775,8 @@ function startChapterQuiz(customList = null, title = '') {
     multiTemp: new Set(),
     isWrongOnly: Boolean(customList),
     title,
+    streak: 0,
+    justAnsweredQid: null,
   };
   renderQuizCard(document.getElementById('quizContainer'));
 }
@@ -706,6 +787,12 @@ function updateQuizScoreBadge() {
   for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
   const badge = document.getElementById('quizScoreBadge');
   if (badge) badge.textContent = `${ok}/${total} đúng`;
+  const streakBadge = document.getElementById('quizStreakBadge');
+  if (streakBadge) {
+    const s = state.quiz.streak || 0;
+    streakBadge.textContent = `🔥 x${s}`;
+    streakBadge.classList.toggle('hidden', s < 2);
+  }
 }
 
 function renderQuizCard(container, onFinishCustom = null) {
@@ -719,10 +806,12 @@ function renderQuizCard(container, onFinishCustom = null) {
   if (state.quiz.index >= list.length) {
     let ok = 0;
     for (const v of state.quiz.answered.values()) if (v.isCorrect) ok++;
+    const pct = Math.round((ok / list.length) * 100);
+    if (pct >= 80 && list.length >= 5) launchConfetti();
     container.innerHTML = `
       <div class="exam-hero-card">
         <h2>Hoàn thành lượt luyện tập!</h2>
-        <p class="muted">Bạn trả lời đúng <strong>${ok} / ${list.length}</strong> câu (${Math.round((ok / list.length) * 100)}%).</p>
+        <p class="muted">Bạn trả lời đúng <strong>${ok} / ${list.length}</strong> câu (${pct}%).</p>
         <button class="btn-primary" id="btnQuizDoneRestart" type="button">Làm lại lượt này</button>
       </div>
     `;
@@ -768,11 +857,12 @@ function renderQuizCard(container, onFinishCustom = null) {
         ${displayOpts.map((o, idx) => {
           const dispLetter = String.fromCharCode(65 + idx);
           let cls = 'opt-btn';
+          const animateNow = state.quiz.justAnsweredQid === q.id;
           if (prev) {
             const isRight = q.answer.includes(o.origLetter);
             const isPicked = prev.chosen.includes(o.origLetter);
-            if (isRight) cls += ' correct';
-            else if (isPicked) cls += ' wrong';
+            if (isRight) cls += animateNow ? ' correct just-correct' : ' correct';
+            else if (isPicked) cls += animateNow ? ' wrong just-wrong' : ' wrong';
           } else if (isMulti && state.quiz.multiTemp.has(o.origLetter)) {
             cls += ' selected';
           }
@@ -842,6 +932,7 @@ function renderQuizCard(container, onFinishCustom = null) {
     state.quiz.multiTemp.clear();
     renderQuizCard(container, onFinishCustom);
   });
+  state.quiz.justAnsweredQid = null;
 }
 
 function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom) {
@@ -849,6 +940,8 @@ function submitQuizAnswer(q, chosen, displayOpts, container, onFinishCustom) {
   const b = q.answer.slice().sort().join(',');
   const isCorrect = a === b;
   state.quiz.answered.set(q.id, { chosen, isCorrect, opts: displayOpts });
+  state.quiz.streak = isCorrect ? (state.quiz.streak || 0) + 1 : 0;
+  state.quiz.justAnsweredQid = q.id;
   state.quiz.multiTemp.clear();
   recordResult(q.id, isCorrect);
   // Update chapter header progress live if in chapter view
@@ -1114,6 +1207,7 @@ function finishMockExam() {
   document.getElementById('examRunning').classList.add('hidden');
   const res = document.getElementById('examResult');
   res.classList.remove('hidden');
+  if (correct / list.length >= 0.8) launchConfetti();
 
   res.innerHTML = `
     <div class="exam-hero-card" style="margin-bottom:18px">
@@ -1325,6 +1419,11 @@ function bindEvents() {
   document.getElementById('cheatSearch').addEventListener('input', renderCheatSheet);
 
   // Auth & Admin events
+  document.getElementById('btnThemeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
   document.getElementById('btnGoogleLogin').addEventListener('click', handleGoogleLogin);
   document.getElementById('btnLogout').addEventListener('click', handleLogout);
   document.getElementById('btnPendingLogout').addEventListener('click', handleLogout);
