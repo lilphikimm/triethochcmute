@@ -150,6 +150,7 @@ const state = {
   userProfile: null,
   isAdmin: false,
   datasetsLoaded: false,
+  datasetsChecked: false,
   datasetsLoading: false,
   userUnsub: null,
   adminUnsub: null,
@@ -1377,11 +1378,13 @@ function showAuthError(msg) {
 function showToast(msg) {
   const stack = document.getElementById('toastStack');
   if (!stack) return;
+  if ([...stack.children].some(el => el.textContent === msg)) return;
+  while (stack.children.length >= 2) stack.firstElementChild.remove();
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = msg;
   stack.appendChild(el);
-  setTimeout(() => el.remove(), 5000);
+  setTimeout(() => el.remove(), 4000);
 }
 
 async function handleGoogleLogin() {
@@ -1468,8 +1471,9 @@ async function ensureUserDoc(user) {
 }
 
 async function loadDatasetsFromFirestore(force = false) {
-  if (state.datasetsLoading || (state.datasetsLoaded && !force)) return;
+  if (state.datasetsLoading || (!force && (state.datasetsLoaded || state.datasetsChecked))) return;
   state.datasetsLoading = true;
+  state.datasetsChecked = true;
   try {
     const [s1, s2, s3, sf] = await Promise.all([
       getDoc(doc(db, 'datasets', 'questions_1')),
@@ -1789,6 +1793,7 @@ function init() {
 
     if (!user) {
       state.datasetsLoaded = false;
+      state.datasetsChecked = false;
       document.getElementById('userBar').classList.add('hidden');
       document.getElementById('navAdminBtn').classList.add('hidden');
       document.getElementById('mNavAdminBtn').classList.add('hidden');
