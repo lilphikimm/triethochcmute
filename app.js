@@ -56,6 +56,8 @@ const CHAPTER_META = {
 const STAGE_SIZE = 30;
 const STORAGE_KEY = 'triethoc_mln_progress_v1';
 const THEME_KEY = 'triethoc_theme_v1';
+const ADMIN_SOUND_KEY = 'triethoc_admin_sound_v1';
+const BASE_TITLE = document.title;
 
 function applyTheme(theme) {
   const isDark = theme === 'dark';
@@ -220,6 +222,9 @@ const state = {
   adminSearch: '',
   adminInitialSnap: true,
   notifiedPendingUids: new Set(),
+  pendingBannerDismissed: false,
+  lastPendingCount: 0,
+  adminSoundEnabled: localStorage.getItem(ADMIN_SOUND_KEY) !== 'off',
 };
 
 function loadProgress() {
@@ -515,6 +520,13 @@ function resetProgressForScope(resetAll = false) {
   }
   saveProgress();
   state.quiz.isWrongOnly = false;
+  state.quiz.index = 0;
+  state.quiz.answered.clear();
+  state.quiz.multiTemp.clear();
+  state.quiz.streak = 0;
+  state.quiz.bestStreak = 0;
+  state.quiz.confettiFired = false;
+  state.quiz.justAnsweredQid = null;
   state.fcIndex = 0;
   renderChapterView();
   showToast(resetAll ? 'Đã đặt lại tiến độ toàn bộ mọi chương.' : `Đã đặt lại tiến độ ${label}.`);
@@ -1548,7 +1560,7 @@ function bindEvents() {
     startChapterQuiz(errQs, state.chapter === 'focus' ? 'Câu sai Bộ 100 câu tủ' : `Câu sai Chương ${state.chapter}`);
   });
 
-  document.getElementById('btnResetProgress').addEventListener('click', openResetModal);
+  document.getElementById('btnChapterReset').addEventListener('click', openResetModal);
   document.getElementById('btnResetCancel').addEventListener('click', closeResetModal);
   document.getElementById('resetModal').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeResetModal();
@@ -1626,6 +1638,26 @@ function bindEvents() {
   document.getElementById('btnPendingLogout').addEventListener('click', handleLogout);
   document.getElementById('btnRejectedLogout').addEventListener('click', handleLogout);
 
+  document.getElementById('btnToggleAdminSound').addEventListener('click', () => {
+    state.adminSoundEnabled = !state.adminSoundEnabled;
+    localStorage.setItem(ADMIN_SOUND_KEY, state.adminSoundEnabled ? 'on' : 'off');
+    updateAdminSoundButton();
+    if (state.adminSoundEnabled) playAdminChime();
+  });
+  document.getElementById('btnPendingGoAdmin').addEventListener('click', () => {
+    state.adminFilter = 'pending';
+    document.querySelectorAll('[data-admin-filter]').forEach(b => {
+      b.classList.toggle('active', b.dataset.adminFilter === 'pending');
+    });
+    switchView('admin');
+    const listEl = document.getElementById('adminFilterTabs');
+    if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('btnPendingDismiss').addEventListener('click', () => {
+    state.pendingBannerDismissed = true;
+    const banner = document.getElementById('pendingBanner');
+    if (banner) banner.classList.add('hidden');
+  });
   document.getElementById('btnEnableNotif').addEventListener('click', requestBrowserNotification);
   document.getElementById('btnPickDatasets').addEventListener('click', () => {
     document.getElementById('adminDatasetFiles').click();
@@ -1703,6 +1735,10 @@ function cleanupRealtime() {
   if (state.userUnsub) { state.userUnsub(); state.userUnsub = null; }
   if (state.adminUnsub) { state.adminUnsub(); state.adminUnsub = null; }
   if (state.heartbeatId) { clearInterval(state.heartbeatId); state.heartbeatId = null; }
+  state.notifiedPendingUids.clear();
+  state.pendingBannerDismissed = false;
+  state.lastPendingCount = 0;
+  updatePendingAlertUI([], false);
 }
 
 function describeCurrentActivity() {
@@ -1879,6 +1915,70 @@ async function notifyAdminViaEmailJS(student) {
   } catch (_) {}
 }
 
+function updateAdminSoundButton() {
+  const btn = document.getElementById('btnToggleAdminSound');
+  if (!btn) return;
+  btn.textContent = state.adminSoundEnabled ? '🔊 Tiếng chuông: Bật' : '🔇 Tiếng chuông: Tắt';
+}
+
+function playAdminChime() {
+  if (!state.adminSoundEnabled) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.setValueAtTime(1318.5, now + 0.11);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.34);
+    osc.onended = () => ctx.close().catch(() => {});
+  } catch (_) {}
+}
+
+function updatePendingAlertUI(pendingUsers, hasNewPending, latestNewPending = null) {
+  const pendingCount = state.isAdmin ? pendingUsers.length : 0;
+  const navBadge = document.getElementById('navPendingCount');
+  const mBadge = document.getElementById('mPendingCount');
+  if (navBadge) {
+    navBadge.textContent = pendingCount;
+    navBadge.classList.toggle('hidden', pendingCount === 0);
+    navBadge.classList.toggle('pending-badge-pulse', pendingCount > 0);
+  }
+  if (mBadge) mBadge.textContent = pendingCount;
+
+  document.title = pendingCount > 0
+    ? `(${pendingCount}) Có người xin duyệt! · Triết Học HCMUTE`
+    : BASE_TITLE;
+
+  if (hasNewPending) {
+    state.pendingBannerDismissed = false;
+    playAdminChime();
+  }
+
+  const banner = document.getElementById('pendingBanner');
+  if (!banner) return;
+  if (pendingCount > 0 && !state.pendingBannerDismissed) {
+    const sorted = pendingUsers.slice().sort((a, b) => toMillis(b.createdAt || b.lastLoginAt) - toMillis(a.createdAt || a.lastLoginAt));
+    const latest = latestNewPending || sorted[0];
+    document.getElementById('pendingBannerTitle').textContent = `Có ${pendingCount} sinh viên mới đang chờ duyệt!`;
+    document.getElementById('pendingBannerDetail').textContent =
+      `Mới nhất: ${latest.displayName || latest.email} (${latest.email})`;
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
 function startAdminListener() {
   if (state.adminUnsub) return;
   state.adminInitialSnap = true;
@@ -1886,6 +1986,8 @@ function startAdminListener() {
     const users = [];
     snap.forEach(d => users.push(d.data()));
     state.adminUsers = users;
+    let hasNewPending = false;
+    let latestNewPending = null;
 
     if (!state.adminInitialSnap) {
       for (const change of snap.docChanges()) {
@@ -1893,6 +1995,8 @@ function startAdminListener() {
           const u = change.doc.data();
           if (u.status === 'pending' && !state.notifiedPendingUids.has(u.uid)) {
             state.notifiedPendingUids.add(u.uid);
+            hasNewPending = true;
+            latestNewPending = u;
             const label = `${u.displayName || u.email} (${u.email})`;
             showToast(`Sinh viên mới xin duyệt: ${label}`);
             if ('Notification' in window && Notification.permission === 'granted') {
@@ -1907,14 +2011,12 @@ function startAdminListener() {
       state.adminInitialSnap = false;
     }
 
-    const pendingCount = users.filter(u => u.status === 'pending').length;
-    const navBadge = document.getElementById('navPendingCount');
-    const mBadge = document.getElementById('mPendingCount');
-    if (navBadge) {
-      navBadge.textContent = pendingCount;
-      navBadge.classList.toggle('hidden', pendingCount === 0);
+    const pendingUsers = users.filter(u => u.status === 'pending');
+    if (pendingUsers.length > state.lastPendingCount && state.lastPendingCount > 0) {
+      hasNewPending = true;
     }
-    if (mBadge) mBadge.textContent = pendingCount;
+    state.lastPendingCount = pendingUsers.length;
+    updatePendingAlertUI(pendingUsers, hasNewPending, latestNewPending);
 
     if (state.view === 'admin') renderAdminView();
   }, err => {
@@ -1944,6 +2046,7 @@ function formatTimeVi(ts) {
 
 function renderAdminView() {
   updateNotifButton();
+  updateAdminSoundButton();
   const users = state.adminUsers;
   const onlineCount = users.filter(isUserOnline).length;
   const pendingCount = users.filter(u => u.status === 'pending').length;

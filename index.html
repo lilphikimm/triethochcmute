@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228-5" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-6" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -42,6 +42,20 @@
       </div>
     </div>
   </header>
+
+  <div id="pendingBanner" class="pending-banner hidden" role="alert" aria-live="assertive">
+    <div class="pending-banner-body">
+      <span class="pending-bell" aria-hidden="true">🔔</span>
+      <div class="pending-banner-text">
+        <strong id="pendingBannerTitle">Có sinh viên mới đang chờ duyệt!</strong>
+        <span id="pendingBannerDetail"></span>
+      </div>
+    </div>
+    <div class="pending-banner-actions">
+      <button class="btn-primary btn-sm pending-banner-cta" id="btnPendingGoAdmin" type="button">Xem &amp; Duyệt ngay</button>
+      <button class="btn-outline btn-sm pending-banner-close" id="btnPendingDismiss" type="button" aria-label="Đóng thông báo">✕ Đóng</button>
+    </div>
+  </div>
 
   <main class="container" id="appRoot">
     <div class="loading-box" id="loadingBox">
@@ -156,7 +170,7 @@
             <p id="chMeta" class="muted"></p>
           </div>
           <div class="chapter-head-actions">
-            <button class="btn-ghost-danger btn-sm" id="btnResetProgress" type="button">↺ Reset tiến độ</button>
+            <button class="btn-ghost-danger btn-sm" id="btnChapterReset" type="button">↺ Reset tiến độ</button>
             <button class="btn-danger-outline btn-sm" id="btnChapterWrong" type="button">
               Làm lại câu sai chương này (<span id="chWrongCount">0</span>)
             </button>
@@ -323,6 +337,7 @@
           <p class="muted">Duyệt tài khoản sinh viên HCMUTE theo thời gian thực và đồng bộ bộ đề lên Firestore.</p>
         </div>
         <div class="head-actions">
+          <button class="btn-outline btn-sm" id="btnToggleAdminSound" type="button">🔊 Tiếng chuông: Bật</button>
           <button class="btn-outline btn-sm" id="btnEnableNotif" type="button">🔔 Bật thông báo</button>
         </div>
       </div>
@@ -385,6 +400,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261228-5"></script>
+  <script type="module" src="./app.js?v=20261228-6"></script>
 </body>
 </html>
