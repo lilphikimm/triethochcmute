@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261229-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261229-2" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -312,22 +312,51 @@
     <!-- VIEW 5: CHEAT SHEET -->
     <section id="view-cheatsheet" class="view hidden">
       <div id="cheatResumeBanner" class="resume-banner hidden"></div>
-      <div class="page-head">
-        <div>
-          <h1>Bảng tra nhanh Từ khóa & Tác phẩm</h1>
-          <p class="muted">Tóm tắt cốt lõi chuẩn giáo trình để lướt nhanh 10 phút trước giờ vào phòng thi.</p>
+      <div class="cheat-mode-switch" role="tablist" aria-label="Chế độ Tra nhanh">
+        <button class="cheat-mode-btn active" data-cheat-mode="lookup" type="button">🔎 Bảng tra từ khóa</button>
+        <button class="cheat-mode-btn" data-cheat-mode="summary" type="button">📚 Tóm tắt 3 chương</button>
+      </div>
+
+      <div id="cheatLookupPane">
+        <div class="page-head">
+          <div>
+            <h1>Bảng tra nhanh Từ khóa & Tác phẩm</h1>
+            <p class="muted">Tóm tắt cốt lõi chuẩn giáo trình để lướt nhanh 10 phút trước giờ vào phòng thi.</p>
+          </div>
+          <input type="search" id="cheatSearch" class="search-input" placeholder="Lọc nhanh tác giả, tác phẩm, lập trường..." />
         </div>
-        <input type="search" id="cheatSearch" class="search-input" placeholder="Lọc nhanh tác giả, tác phẩm, lập trường..." />
+
+        <div class="cheat-tabs">
+          <button class="cheat-tab active" data-tab="stances" type="button">Nhận diện lập trường</button>
+          <button class="cheat-tab" data-tab="works" type="button">Tác giả – Tác phẩm – Câu trích</button>
+          <button class="cheat-tab" data-tab="formulas" type="button">Cấu trúc & Quy luật cốt lõi</button>
+          <button class="cheat-tab" data-tab="corrected" type="button">12 câu PDF gốc sai (Đã sửa)</button>
+        </div>
+
+        <div id="cheatBody" class="cheat-body"></div>
       </div>
 
-      <div class="cheat-tabs">
-        <button class="cheat-tab active" data-tab="stances" type="button">Nhận diện lập trường</button>
-        <button class="cheat-tab" data-tab="works" type="button">Tác giả – Tác phẩm – Câu trích</button>
-        <button class="cheat-tab" data-tab="formulas" type="button">Cấu trúc & Quy luật cốt lõi</button>
-        <button class="cheat-tab" data-tab="corrected" type="button">12 câu PDF gốc sai (Đã sửa)</button>
-      </div>
+      <div id="cheatSummaryPane" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1>Tóm tắt kiến thức 3 Chương</h1>
+            <p class="muted">Định nghĩa ngắn, quan hệ biện chứng &amp; ý nghĩa phương pháp luận chuẩn giáo trình.</p>
+          </div>
+          <input type="search" id="summarySearch" class="search-input" placeholder="Tìm nhanh: nhân quả, lượng chất, LLSX..." />
+        </div>
 
-      <div id="cheatBody" class="cheat-body"></div>
+        <div class="sum-toolbar">
+          <div class="sum-chapter-pills" id="summaryChapterPills" role="group" aria-label="Chọn chương tóm tắt">
+            <button class="ch-pill active" data-sum-ch="1" type="button">Chương 1</button>
+            <button class="ch-pill" data-sum-ch="2" type="button">Chương 2</button>
+            <button class="ch-pill" data-sum-ch="3" type="button">Chương 3</button>
+          </div>
+          <button class="btn-outline btn-sm" id="btnSummaryToggleAll" type="button">Mở tất cả</button>
+        </div>
+
+        <div id="summaryMetaInfo" class="count-info"></div>
+        <div id="summaryBody" class="sum-list"></div>
+      </div>
     </section>
 
     <!-- VIEW 6: ADMIN PANEL -->
@@ -401,6 +430,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261229-1"></script>
+  <script type="module" src="./app.js?v=20261229-2"></script>
 </body>
 </html>

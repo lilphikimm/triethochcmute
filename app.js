@@ -1,5 +1,6 @@
 /* Ôn thi Triết học Mác - Lênin — Học từng chương & Học vẹt cấp tốc */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { CHAPTER_SUMMARIES } from './summaries.js?v=20261229-2';
 import {
   getAuth,
   GoogleAuthProvider,
@@ -219,7 +220,10 @@ const state = {
     timerId: null,
   },
   // Cheat sheet
+  cheatMode: 'lookup', // 'lookup' | 'summary'
   cheatTab: 'stances',
+  summaryChapter: 1,
+  summaryOpenIds: new Set(['c1-concept', 'c2-matter', 'c3-production']),
   // Auth & Realtime
   user: null,
   userProfile: null,
@@ -1883,8 +1887,118 @@ function renderCheatResumeBanner() {
   document.getElementById('btnCheatResumeQuiz').addEventListener('click', () => resumeActiveSession(summary.mode));
 }
 
+function normalizeSearchText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[-–—.,:/()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getSummarySearchItems(kw) {
+  if (!kw) {
+    const chData = CHAPTER_SUMMARIES[state.summaryChapter] || CHAPTER_SUMMARIES[1];
+    return chData.sections.map(sec => ({ ...sec, chapter: chData.chapter }));
+  }
+  const tokens = normalizeSearchText(kw).split(' ').filter(Boolean);
+  const matches = [];
+  for (const ch of [1, 2, 3]) {
+    const chData = CHAPTER_SUMMARIES[ch];
+    if (!chData) continue;
+    for (const sec of chData.sections) {
+      const pts = (sec.points || []).map(p => `${p.label || ''} ${p.text || ''}`).join(' ');
+      const hay = normalizeSearchText(`${sec.title} ${sec.definition} ${(sec.keywords || []).join(' ')} ${pts} ${sec.methodology || ''}`);
+      if (tokens.every(t => hay.includes(t))) matches.push({ ...sec, chapter: ch });
+    }
+  }
+  return matches;
+}
+
+function updateSummaryToggleAllBtn(items) {
+  const btn = document.getElementById('btnSummaryToggleAll');
+  if (!btn) return;
+  const allOpen = items.length > 0 && items.every(sec => state.summaryOpenIds.has(sec.id));
+  btn.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở tất cả';
+  btn.disabled = items.length === 0;
+}
+
+function renderSummaryPane() {
+  const kwEl = document.getElementById('summarySearch');
+  const kw = kwEl ? kwEl.value.trim().toLowerCase() : '';
+  document.querySelectorAll('[data-sum-ch]').forEach(b => {
+    b.classList.toggle('active', !kw && Number(b.dataset.sumCh) === state.summaryChapter);
+  });
+
+  const items = getSummarySearchItems(kw);
+  const metaEl = document.getElementById('summaryMetaInfo');
+  const bodyEl = document.getElementById('summaryBody');
+  if (!bodyEl) return;
+
+  if (kw) {
+    metaEl.textContent = `Tìm thấy ${items.length} mục khớp "${kwEl.value.trim()}" trên cả 3 chương`;
+  } else {
+    const chData = CHAPTER_SUMMARIES[state.summaryChapter];
+    metaEl.textContent = `${chData.title} — ${items.length} mục trọng tâm`;
+  }
+
+  if (!items.length) {
+    bodyEl.innerHTML = `<div class="empty-state">Không tìm thấy mục kiến thức nào khớp "${esc(kwEl ? kwEl.value.trim() : '')}".</div>`;
+    updateSummaryToggleAllBtn([]);
+    return;
+  }
+
+  bodyEl.innerHTML = items.map(sec => {
+    const isOpen = state.summaryOpenIds.has(sec.id);
+    return `
+      <details class="sum-card" data-sum-id="${esc(sec.id)}" ${isOpen ? 'open' : ''}>
+        <summary class="sum-head">
+          <span class="sum-head-title">
+            ${kw ? `<span class="tag">Chương ${sec.chapter}</span>` : ''}
+            <span>${esc(sec.title)}</span>
+          </span>
+          <span class="sum-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="sum-content">
+          ${(sec.keywords || []).length ? `<div class="sum-kw-row">${sec.keywords.map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>` : ''}
+          ${sec.definition ? `<div class="sum-def"><strong>Khái niệm / Ý chính:</strong> ${esc(sec.definition)}</div>` : ''}
+          ${(sec.points || []).length ? `
+            <ul class="sum-points">
+              ${sec.points.map(p => `<li>${p.label ? `<strong>${esc(p.label)}:</strong> ` : ''}${esc(p.text)}</li>`).join('')}
+            </ul>
+          ` : ''}
+          ${sec.methodology ? `<div class="sum-method"><strong>💡 Ý nghĩa phương pháp luận:</strong> ${esc(sec.methodology)}</div>` : ''}
+        </div>
+      </details>
+    `;
+  }).join('');
+
+  bodyEl.querySelectorAll('details.sum-card').forEach(det => {
+    det.addEventListener('toggle', () => {
+      const id = det.dataset.sumId;
+      if (det.open) state.summaryOpenIds.add(id);
+      else state.summaryOpenIds.delete(id);
+      updateSummaryToggleAllBtn(items);
+    });
+  });
+
+  updateSummaryToggleAllBtn(items);
+}
+
 function renderCheatSheet() {
   renderCheatResumeBanner();
+  document.querySelectorAll('[data-cheat-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cheatMode === state.cheatMode);
+  });
+  const lookupPane = document.getElementById('cheatLookupPane');
+  const summaryPane = document.getElementById('cheatSummaryPane');
+  if (lookupPane) lookupPane.classList.toggle('hidden', state.cheatMode !== 'lookup');
+  if (summaryPane) summaryPane.classList.toggle('hidden', state.cheatMode !== 'summary');
+
+  if (state.cheatMode === 'summary') {
+    renderSummaryPane();
+    return;
+  }
+
   document.querySelectorAll('.cheat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === state.cheatTab));
   const kw = document.getElementById('cheatSearch').value.trim().toLowerCase();
   const body = document.getElementById('cheatBody');
@@ -2068,6 +2182,43 @@ function bindEvents() {
     if (confirm('Bạn chắc chắn muốn nộp bài thi thử ngay bây giờ?')) finishMockExam();
   });
 
+  document.querySelectorAll('[data-cheat-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cheatMode = btn.dataset.cheatMode;
+      renderCheatSheet();
+    });
+  });
+  document.querySelectorAll('[data-sum-ch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.summaryChapter = Number(btn.dataset.sumCh);
+      const sInput = document.getElementById('summarySearch');
+      if (sInput) sInput.value = '';
+      renderSummaryPane();
+    });
+  });
+  const sumSearchEl = document.getElementById('summarySearch');
+  if (sumSearchEl) {
+    sumSearchEl.addEventListener('input', () => {
+      const kw = sumSearchEl.value.trim().toLowerCase();
+      if (kw) {
+        for (const sec of getSummarySearchItems(kw)) state.summaryOpenIds.add(sec.id);
+      }
+      renderSummaryPane();
+    });
+  }
+  const btnToggleAll = document.getElementById('btnSummaryToggleAll');
+  if (btnToggleAll) {
+    btnToggleAll.addEventListener('click', () => {
+      const kw = sumSearchEl ? sumSearchEl.value.trim().toLowerCase() : '';
+      const items = getSummarySearchItems(kw);
+      const allOpen = items.length > 0 && items.every(sec => state.summaryOpenIds.has(sec.id));
+      for (const sec of items) {
+        if (allOpen) state.summaryOpenIds.delete(sec.id);
+        else state.summaryOpenIds.add(sec.id);
+      }
+      renderSummaryPane();
+    });
+  }
   document.querySelectorAll('.cheat-tab').forEach(t => {
     t.addEventListener('click', () => { state.cheatTab = t.dataset.tab; renderCheatSheet(); });
   });

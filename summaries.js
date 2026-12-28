@@ -1,0 +1,312 @@
+// Dữ liệu tóm tắt kiến thức cốt lõi Triết học Mác - Lênin (3 Chương) — 0 tốn Firestore reads
+export const CHAPTER_SUMMARIES = {
+  1: {
+    chapter: 1,
+    title: 'Chương 1: Khái luận về triết học và triết học Mác - Lênin',
+    subtitle: 'Nguồn gốc, vấn đề cơ bản, phương pháp luận và sự ra đời của Triết học Mác - Lênin',
+    sections: [
+      {
+        id: 'c1-concept',
+        title: '1. Nguồn gốc, khái niệm Triết học & Thế giới quan',
+        keywords: ['Nguồn gốc nhận thức', 'Nguồn gốc xã hội', 'Hệ thống tri thức lý luận chung nhất', 'Thế giới quan', 'I. Kant (Cantơ)'],
+        definition: 'Triết học ra đời khoảng thế kỷ VIII–VI TCN ở cả phương Đông (Ấn Độ, Trung Hoa) và phương Tây (Hy Lạp cổ đại); là hệ thống tri thức lý luận chung nhất của con người về thế giới và vị trí, vai trò của con người trong thế giới đó.',
+        points: [
+          { label: 'Nguồn gốc nhận thức', text: 'Tư duy con người đạt trình độ khái quát hóa, trừu tượng hóa cao (tách khỏi các hiện tượng riêng lẻ để tìm cái chung, quy luật phổ biến).' },
+          { label: 'Nguồn gốc xã hội', text: 'Phân công lao động xã hội tách lao động trí óc khỏi lao động chân tay; xã hội phân chia giai cấp (xuất hiện tầng lớp trí thức).' },
+          { label: 'Thế giới quan', text: 'Hệ thống quan điểm, quan niệm của con người về thế giới và bản thân. I. Kant (1790) dùng đầu tiên khái niệm "Thế giới quan" (Weltanschauung). Triết học là hạt nhân lý luận của thế giới quan.' },
+        ],
+        methodology: 'Thế giới quan duy vật biện chứng đóng vai trò định hướng nhận thức khoa học và hoạt động thực tiễn cải tạo thế giới.',
+      },
+      {
+        id: 'c1-fundamental',
+        title: '2. Vấn đề cơ bản của Triết học (2 mặt) & Các trường phái',
+        keywords: ['Tư duy và Tồn tại', 'Bản thể luận', 'Nhận thức luận', 'CNDV (3 hình thức)', 'CNDT (chủ quan / khách quan)', 'Khả tri / Bất khả tri'],
+        definition: 'Theo Ph. Ăngghen (tác phẩm "Lútvích Phoiơbắc và sự cáo chung của triết học cổ điển Đức", 1886), vấn đề cơ bản lớn của mọi triết học là mối quan hệ giữa tư duy và tồn tại (ý thức và vật chất).',
+        points: [
+          { label: 'Mặt 1 (Bản thể luận)', text: 'Giữa vật chất và ý thức, cái nào có trước, cái nào quyết định cái nào? Trả lời mặt này chia triết học thành Nhất nguyên (CNDV hoặc CNDT) và Nhị nguyên (vật chất & tinh thần song song độc lập).' },
+          { label: 'Chủ nghĩa duy vật (3 hình thức)', text: '1) CNDV chất phác cổ đại (đồng nhất vật chất với nước, lửa, nguyên tử... trực quan). 2) CNDV siêu hình TK XVII–XVIII (đồng nhất vật chất với khối lượng, xem sự vật cô lập, tĩnh tại, cỗ máy). 3) CNDV biện chứng (Mác – Ăngghen sáng lập, Lênin phát triển — đỉnh cao nhất).' },
+          { label: 'Chủ nghĩa duy tâm (2 hình thức)', text: 'CNDT chủ quan (tuyệt đối hóa ý thức CON NGƯỜI: Berkeley "Tồn tại là được tri giác", Hume) và CNDT khách quan (tuyệt đối hóa tinh thần KHÁCH QUAN có trước con người: Platôn "Ý niệm", Hêghen "Ý niệm tuyệt đối").' },
+          { label: 'Mặt 2 (Nhận thức luận)', text: 'Con người có khả năng nhận thức được thế giới hay không? → Thuyết khả tri (có thể nhận thức được) đối lập Thuyết bất khả tri (phủ nhận khả năng nhận thức bản chất — tiêu biểu: Hume, Kant với "vật tự nó").' },
+        ],
+        methodology: 'Khi phân tích một quan điểm triết học, luôn xét lập trường ở cả hai mặt của vấn đề cơ bản để nhận diện đúng CNDVBC hay CNDT / siêu hình.',
+      },
+      {
+        id: 'c1-method',
+        title: '3. Phương pháp Biện chứng vs Phương pháp Siêu hình',
+        keywords: ['Liên hệ phổ biến', 'Vận động & phát triển', 'Mâu thuẫn nội tại', 'Cô lập – tĩnh tại', 'Hoặc là... hoặc là'],
+        definition: 'Hai phương pháp tư duy đối lập nhau trong lịch sử triết học khi xem xét thế giới.',
+        points: [
+          { label: 'Phương pháp siêu hình', text: 'Xem xét sự vật trong trạng thái cô lập, tách rời, tĩnh tại, bất biến; chỉ thừa nhận biến đổi về lượng thuần túy; nguyên nhân biến đổi nằm BÊN NGOÀI sự vật; tư duy cứng nhắc ("hoặc là... hoặc là...").' },
+          { label: 'Phương pháp biện chứng', text: 'Xem xét sự vật trong mối liên hệ phổ biến, ràng buộc, chuyển hóa lẫn nhau và trong trạng thái vận động, phát triển không ngừng; nguồn gốc phát triển là mâu thuẫn BÊN TRONG sự vật; tư duy mềm dẻo ("vừa là... vừa là...").' },
+          { label: '3 hình thức phép biện chứng', text: 'PBC tự phát cổ đại → PBC duy tâm (Hêghen — lấy ý niệm làm gốc) → PBC duy vật (Mác – Ăngghen — khoa học nhất).' },
+        ],
+        methodology: 'Tránh tư duy phiến diện, bảo thủ, cứng nhắc của phương pháp siêu hình; luôn đặt sự vật trong sự vận động và liên hệ qua lại.',
+      },
+      {
+        id: 'c1-marxism',
+        title: '4. Sự ra đời & Vai trò của Triết học Mác - Lênin',
+        keywords: ['3 nguồn gốc lý luận', '3 phát minh KHTN TK XIX', 'Bước ngoặt cách mạng', 'V.I. Lênin', 'Cải tạo thế giới'],
+        definition: 'Triết học Mác ra đời vào những năm 40 của thế kỷ XIX như một tất yếu lịch sử, thống nhất giữa chủ nghĩa duy vật và phép biện chứng.',
+        points: [
+          { label: '3 nguồn gốc lý luận', text: '1) Triết học cổ điển Đức (trực tiếp: phép biện chứng của Hêghen và chủ nghĩa duy vật của Phoiơbắc). 2) Kinh tế chính trị học cổ điển Anh (A. Smith, D. Ricardo). 3) Chủ nghĩa xã hội không tưởng Pháp (Saint-Simon, Fourier, Owen).' },
+          { label: '3 tiền đề KHTN (TK XIX)', text: 'Định luật bảo toàn và chuyển hóa năng lượng + Học thuyết tế bào + Học thuyết tiến hóa của Đácuyn.' },
+          { label: 'Các giai đoạn phát triển', text: '1841–1844 (chuyển biến từ duy tâm/dân chủ cách mạng sang duy vật/cộng sản) → 1844–1848 (đề xuất nguyên lý CNDVLS, đỉnh cao "Tuyên ngôn của Đảng Cộng sản" 2/1848) → 1848–1895 (bổ sung qua "Bộ Tư bản" 1867, "Chống Đuyrinh" 1878) → Giai đoạn V.I. Lênin bảo vệ & phát triển trong thời đại đế quốc chủ nghĩa.' },
+          { label: 'Thực chất bước ngoặt', text: 'Sáng tạo ra CNDV lịch sử; biến triết học từ công cụ chỉ giải thích thế giới thành vũ khí lý luận cải tạo thế giới ("Luận cương về Phoiơbắc", 1845).' },
+        ],
+        methodology: 'Triết học Mác - Lênin không phải giáo điều bất biến mà là kim chỉ nam cho hành động, đòi hỏi vận dụng sáng tạo theo điều kiện lịch sử cụ thể.',
+      },
+    ],
+  },
+
+  2: {
+    chapter: 2,
+    title: 'Chương 2: Chủ nghĩa duy vật biện chứng',
+    subtitle: 'Vật chất – Ý thức, 2 Nguyên lý, 6 Cặp phạm trù, 3 Quy luật & Lý luận nhận thức',
+    sections: [
+      {
+        id: 'c2-matter',
+        title: '1. Vật chất & Phương thức, hình thức tồn tại của vật chất',
+        keywords: ['Định nghĩa vật chất của Lênin', 'Thực tại khách quan', '5 hình thức vận động', 'Không gian – Thời gian', 'Đứng im tương đối'],
+        definition: 'Trong "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán" (1909), V.I. Lênin định nghĩa: "Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh, và tồn tại không lệ thuộc vào cảm giác."',
+        points: [
+          { label: 'Thuộc tính chung nhất của vật chất', text: 'Tồn tại khách quan (tồn tại bên ngoài, độc lập với ý thức con người). Không đồng nhất vật chất với dạng cụ thể (nước, nguyên tử, khối lượng).' },
+          { label: 'Phương thức tồn tại — Vận động', text: 'Vận động là mọi sự biến đổi nói chung, là thuộc tính cố hữu của vật chất (tự thân vận động). 5 hình thức cơ bản từ thấp đến cao (Ăngghen): Cơ học → Vật lý → Hóa học → Sinh học → Xã hội (cao bao hàm thấp, không quy về thấp). Đứng im chỉ là tương đối, tạm thời.' },
+          { label: 'Hình thức tồn tại', text: 'Không gian (hình thức tồn tại về mặt quảng tính, vị trí, kết cấu — 3 chiều) và Thời gian (độ dài diễn biến, kế tiếp — 1 chiều), đều mang tính khách quan, vĩnh cửu, vô tận.' },
+          { label: 'Tính thống nhất của thế giới', text: 'Thế giới thống nhất ở tính VẬT CHẤT (chỉ có một thế giới duy nhất là thế giới vật chất tồn tại khách quan).' },
+        ],
+        methodology: 'Giải quyết triệt để hai mặt vấn đề cơ bản của triết học trên lập trường CNDVBC; cổ vũ khoa học tự nhiên tiếp tục đi sâu khám phá thế giới vật chất vô tận.',
+      },
+      {
+        id: 'c2-consciousness',
+        title: '2. Nguồn gốc, bản chất & kết cấu của Ý thức',
+        keywords: ['Nguồn gốc tự nhiên', 'Lao động & Ngôn ngữ', 'Hình ảnh chủ quan', 'Năng động sáng tạo', 'Tri thức'],
+        definition: 'Ý thức là hình ảnh chủ quan của thế giới khách quan, là sự phản ánh tích cực, tự giác và sáng tạo thế giới khách quan vào bộ óc người trên cơ sở thực tiễn.',
+        points: [
+          { label: 'Nguồn gốc tự nhiên', text: 'Bộ óc người (cơ quan vật chất có tổ chức cao nhất) + thế giới khách quan tác động lên bộ óc tạo ra sự phản ánh.' },
+          { label: 'Nguồn gốc xã hội (quyết định trực tiếp)', text: 'Lao động (cải tạo thế giới & hoàn thiện bộ óc) và Ngôn ngữ ("vỏ vật chất của tư duy", phương tiện giao tiếp và khái quát hóa).' },
+          { label: 'Bản chất & Kết cấu', text: 'Mang bản chất xã hội; phản ánh năng động, sáng tạo (không sao chép máy móc). Theo chiều ngang gồm: Tri thức (quan trọng nhất, phương thức tồn tại của ý thức), tình cảm, niềm tin, ý chí. Theo chiều sâu gồm: Tự ý thức, tiềm thức, vô thức.' },
+        ],
+        methodology: 'Muốn nâng cao trình độ ý thức phải phát triển tri thức khoa học, gắn với lao động thực tiễn và rèn luyện tư duy ngôn ngữ.',
+      },
+      {
+        id: 'c2-matter-mind',
+        title: '3. Mối quan hệ biện chứng giữa Vật chất và Ý thức',
+        keywords: ['Vật chất quyết định ý thức', 'Tính độc lập tương đối', 'Tác động trở lại qua thực tiễn', 'Tôn trọng khách quan'],
+        definition: 'Vật chất và ý thức có mối quan hệ biện chứng, trong đó vật chất giữ vai trò quyết định, còn ý thức có tính độc lập tương đối và tác động trở lại vật chất.',
+        points: [
+          { label: 'Vật chất quyết định ý thức (4 mặt)', text: 'Quyết định nguồn gốc, nội dung, bản chất và sự vận động, biến đổi của ý thức.' },
+          { label: 'Ý thức tác động trở lại vật chất', text: 'Thông qua hoạt động thực tiễn của con người: ý thức đúng đắn thúc đẩy sự phát triển; ý thức sai lầm kìm hãm sự phát triển.' },
+        ],
+        methodology: 'Xuất phát từ thực tế khách quan, tôn trọng quy luật khách quan; đồng thời phát huy tính năng động chủ quan (sáng tạo, tri thức, ý chí). Chống bệnh chủ quan duy ý chí lẫn thái độ thụ động, ỷ lại.',
+      },
+      {
+        id: 'c2-principles',
+        title: '4. Hai Nguyên lý cơ bản của Phép biện chứng duy vật',
+        keywords: ['Mối liên hệ phổ biến', 'Quan điểm toàn diện', 'Lịch sử - cụ thể', 'Sự phát triển', 'Chống chiết trung & ngụy biện'],
+        definition: 'Hai nguyên lý nền tảng chi phối toàn bộ các cặp phạm trù và quy luật của phép biện chứng duy vật.',
+        points: [
+          { label: 'Nguyên lý về mối liên hệ phổ biến', text: 'Mọi sự vật, hiện tượng đều nằm trong sự ràng buộc, quy định, tác động và chuyển hóa lẫn nhau (tính khách quan, phổ biến, đa dạng phong phú). → Rút ra QUAN ĐIỂM TOÀN DIỆN (xem xét đủ các mặt, phân biệt mặt cơ bản/không cơ bản) và QUAN ĐIỂM LỊCH SỬ - CỤ THỂ (gắn không gian, thời gian, điều kiện cụ thể).' },
+          { label: 'Nguyên lý về sự phát triển', text: 'Phát triển là quá trình vận động theo khuynh hướng đi lên: từ thấp đến cao, từ kém hoàn thiện đến hoàn thiện hơn (tính khách quan, phổ biến, kế thừa, đa dạng). → Rút ra QUAN ĐIỂM PHÁT TRIỂN (nhìn thấy xu hướng tương lai, ủng hộ cái mới hợp quy luật).' },
+        ],
+        methodology: 'Chống phiến diện, cào bằng, chiết trung (lắp ghép vô nguyên tắc) và ngụy biện (đánh tráo cơ bản với không cơ bản); chống bảo thủ, định kiến.',
+      },
+      {
+        id: 'c2-pair-1',
+        title: '5.1. Cặp phạm trù: Cái riêng – Cái chung (và Cái đơn nhất)',
+        keywords: ['Cái riêng', 'Cái chung', 'Cái đơn nhất', 'Chuyển hóa lẫn nhau'],
+        definition: 'Cái riêng chỉ một sự vật, hiện tượng nhất định; Cái chung chỉ những mặt, thuộc tính lặp lại ở nhiều sự vật; Cái đơn nhất chỉ đặc điểm chỉ có ở một sự vật.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Cái chung chỉ tồn tại TRONG cái riêng và thông qua cái riêng để biểu hiện. Cái riêng chỉ tồn tại trong mối liên hệ đưa tới cái chung. Cái riêng phong phú hơn cái chung, cái chung sâu sắc hơn cái riêng. Cái đơn nhất và cái chung có thể chuyển hóa cho nhau.' },
+        ],
+        methodology: 'Không thể nhận thức cái chung tách rời cái riêng; áp dụng cái chung vào cái riêng phải cá biệt hóa cho phù hợp. Tạo điều kiện cho cái đơn nhất tích cực trở thành cái chung và ngược lại.',
+      },
+      {
+        id: 'c2-pair-2',
+        title: '5.2. Cặp phạm trù: Nguyên nhân – Kết quả',
+        keywords: ['Nguyên nhân', 'Kết quả', 'Nguyên cớ', 'Điều kiện', 'Một nguyên nhân nhiều kết quả'],
+        definition: 'Nguyên nhân là sự tương tác giữa các mặt trong sự vật hoặc giữa các sự vật gây ra biến đổi; Kết quả là những biến đổi xuất hiện do sự tương tác đó.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Nguyên nhân sinh ra kết quả (có trước kết quả về thời gian và quan hệ sản sinh). Phân biệt nguyên nhân với nguyên cớ (giả tạo bên ngoài) và điều kiện (yếu tố giúp nguyên nhân phát huy tác dụng). Một nguyên nhân có thể sinh nhiều kết quả và ngược lại; nguyên nhân và kết quả chuyển hóa thành chuỗi vô tận.' },
+        ],
+        methodology: 'Muốn tìm hiểu hoặc loại bỏ một kết quả phải tìm đúng nguyên nhân sinh ra nó (ưu tiên nguyên nhân bên trong, chủ yếu), không nhầm với nguyên cớ; tận dụng điều kiện thuận lợi và lường trước nhiều khả năng kết quả.',
+      },
+      {
+        id: 'c2-pair-3',
+        title: '5.3. Cặp phạm trù: Tất nhiên – Ngẫu nhiên',
+        keywords: ['Tất nhiên (bên trong)', 'Ngẫu nhiên (bên ngoài)', 'Vạch đường đi xuyên qua ngẫu nhiên'],
+        definition: 'Tất nhiên do nguyên nhân cơ bản bên trong kết cấu sự vật quyết định và nhất định xảy ra như thế; Ngẫu nhiên do nguyên nhân bên ngoài, ngẫu hợp nhiều hoàn cảnh, có thể xảy ra hoặc không.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Đều tồn tại khách quan. Cái tất nhiên vạch đường đi cho mình XUYÊN QUA vô số cái ngẫu nhiên; cái ngẫu nhiên là hình thức biểu hiện và bổ sung cho cái tất nhiên. Ranh giới mang tính tương đối và có thể chuyển hóa.' },
+        ],
+        methodology: 'Trong hoạt động thực tiễn phải dựa vào cái tất nhiên chứ không dựa vào cái ngẫu nhiên; nhưng không được bỏ qua cái ngẫu nhiên mà phải có phương án dự phòng trước các biến cố bất ngờ.',
+      },
+      {
+        id: 'c2-pair-4',
+        title: '5.4. Cặp phạm trù: Nội dung – Hình thức',
+        keywords: ['Nội dung', 'Hình thức', 'Nội dung quyết định hình thức'],
+        definition: 'Nội dung là tổng hợp tất cả các mặt, yếu tố, quá trình tạo nên sự vật; Hình thức là phương thức tồn tại, biểu hiện và phát triển của sự vật, là hệ thống mối liên hệ tương đối bền vững giữa các yếu tố nội dung.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Thống nhất biện chứng: không có nội dung nào không có hình thức và ngược lại. Nội dung giữ vai trò quyết định hình thức (nội dung biến đổi đòi hỏi hình thức đổi theo). Hình thức có tính độc lập tương đối, tác động trở lại nội dung (phù hợp → thúc đẩy; không phù hợp → kìm hãm).' },
+        ],
+        methodology: 'Ưu tiên căn cứ vào nội dung, đồng thời chủ động đổi mới hình thức phù hợp; biết sử dụng nhiều hình thức cho một nội dung và chống bệnh hình thức chủ nghĩa.',
+      },
+      {
+        id: 'c2-pair-5',
+        title: '5.5. Cặp phạm trù: Bản chất – Hiện tượng',
+        keywords: ['Bản chất (tương đối ổn định)', 'Hiện tượng (biến đổi nhanh)', 'Giả tượng'],
+        definition: 'Bản chất là tổng hợp các mặt, mối liên hệ tất nhiên, tương đối ổn định bên trong quy định sự vận động của sự vật; Hiện tượng là sự biểu hiện ra bên ngoài của bản chất.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Bản chất bộc lộ qua hiện tượng, hiện tượng là biểu hiện của bản chất (kể cả giả tượng cũng phản ánh bản chất ở góc độ xuyên tạc). Bản chất sâu sắc, ổn định hơn; hiện tượng phong phú, biến đổi nhanh hơn.' },
+        ],
+        methodology: 'Nhận thức không dừng ở hiện tượng bề ngoài mà phải đi sâu tìm bản chất; phải khảo sát nhiều hiện tượng điển hình để tránh bị đánh lừa bởi giả tượng.',
+      },
+      {
+        id: 'c2-pair-6',
+        title: '5.6. Cặp phạm trù: Khả năng – Hiện thực',
+        keywords: ['Khả năng (mầm mống tương lai)', 'Hiện thực (đang tồn tại)', 'Điều kiện khách quan & chủ quan'],
+        definition: 'Hiện thực là những gì đang có, đang tồn tại thực sự; Khả năng là cái hiện chưa có nhưng sẽ có, sẽ tới khi có điều kiện thích hợp.',
+        points: [
+          { label: 'Quan hệ biện chứng', text: 'Khả năng và hiện thực tồn tại trong mối liên hệ chặt chẽ và chuyển hóa lẫn nhau. Phân biệt khả năng tất nhiên vs ngẫu nhiên, khả năng gần vs xa. Để khả năng biến thành hiện thực cần hội tụ đủ điều kiện khách quan và nhân tố chủ quan.' },
+        ],
+        methodology: 'Hoạch định hành động phải xuất phát từ hiện thực chứ không dựa vào ảo tưởng; đồng thời tính hết các khả năng (đặc biệt khả năng thực tế) để tạo điều kiện thúc đẩy khả năng tốt thành hiện thực.',
+      },
+      {
+        id: 'c2-law-1',
+        title: '6.1. Quy luật Lượng – Chất (Cách thức của sự phát triển)',
+        keywords: ['Cách thức phát triển', 'Chất – Lượng', 'Độ', 'Điểm nút', 'Bước nhảy', 'Chống tả khuynh & hữu khuynh'],
+        definition: 'Chỉ ra CÁCH THỨC chung nhất của mọi sự vận động và phát triển: những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại.',
+        points: [
+          { label: 'Khái niệm cốt lõi', text: 'Chất (tính quy định khách quan vốn có làm sự vật là nó) & Lượng (quy mô, trình độ, tốc độ, số lượng...). Độ: khoảng giới hạn mà lượng đổi chưa làm chất đổi. Điểm nút: giới hạn mà lượng đổi đủ làm chất đổi. Bước nhảy: sự chuyển hóa chất cũ sang chất mới.' },
+          { label: 'Quan hệ hai chiều', text: 'Lượng đổi dần đạt tới điểm nút → thực hiện bước nhảy → Chất mới ra đời → Chất mới lại quy định lượng mới (quy mô, tốc độ mới).' },
+        ],
+        methodology: 'Phải kiên trì tích lũy về lượng; khi đạt điểm nút phải quyết tâm thực hiện bước nhảy. Chống TẢ KHUYNH (nôn nóng, đốt cháy giai đoạn khi chưa đủ lượng) và HỮU KHUYNH (bảo thủ, không dám thực hiện bước nhảy khi đã đủ lượng).',
+      },
+      {
+        id: 'c2-law-2',
+        title: '6.2. Quy luật Mâu thuẫn (Hạt nhân của Phép biện chứng)',
+        keywords: ['Hạt nhân phép biện chứng', 'Nguồn gốc, động lực', 'Thống nhất & Đấu tranh mặt đối lập'],
+        definition: 'Quy luật thống nhất và đấu tranh giữa các mặt đối lập chỉ ra NGUỒN GỐC, ĐỘNG LỰC bên trong của sự vận động và phát triển (V.I. Lênin gọi là HẠT NHÂN của phép biện chứng).',
+        points: [
+          { label: 'Mặt đối lập & Mâu thuẫn', text: 'Hai mặt đối lập có xu hướng trái ngược nhau nhưng nương tựa vào nhau tạo thành mâu thuẫn biện chứng.' },
+          { label: 'Thống nhất vs Đấu tranh', text: 'Thống nhất giữa các mặt đối lập là TẠM THỜI, TƯƠNG ĐỐI (gắn với đứng im tương đối); Đấu tranh giữa các mặt đối lập là TUYỆT ĐỐI (gắn với vận động tuyệt đối), phá vỡ sự thống nhất cũ để thiết lập thống nhất mới → sự vật phát triển.' },
+        ],
+        methodology: 'Phải thừa nhận tính khách quan của mâu thuẫn, phân tích cụ thể từng loại mâu thuẫn (cơ bản/không cơ bản, chủ yếu/thứ yếu, bên trong/bên ngoài) và giải quyết mâu thuẫn bằng đấu tranh đúng phương pháp, không điều hòa mâu thuẫn vô nguyên tắc.',
+      },
+      {
+        id: 'c2-law-3',
+        title: '6.3. Quy luật Phủ định của phủ định (Khuynh hướng phát triển)',
+        keywords: ['Khuynh hướng phát triển', 'Đường xoáy ốc', 'Phủ định biện chứng', 'Kế thừa có chọn lọc'],
+        definition: 'Chỉ ra KHUYNH HƯỚNG (hình thức, con đường) của sự phát triển: tiến lên theo đường xoáy ốc, dường như quay lại cái cũ nhưng trên cơ sở cao hơn.',
+        points: [
+          { label: 'Phủ định biện chứng', text: 'Có 2 đặc trưng cơ bản: tính KHÁCH QUAN (tự thân phủ định do mâu thuẫn nội tại) và tính KẾ THỪA (lọc bỏ yếu tố lỗi thời, giữ lại và cải biến hạt nhân hợp lý). Đối lập với phủ định sạch trơn (siêu hình).' },
+          { label: 'Chu kỳ xoáy ốc', text: 'Qua ít nhất 2 lần phủ định (khẳng định → phủ định lần 1 → phủ định lần 2) tạo thành một chu kỳ phát triển cao hơn về chất.' },
+        ],
+        methodology: 'Có thái độ ủng hộ cái mới tiến bộ, tin vào xu hướng tất thắng của sự phát triển nhưng thấy trước tính quanh co, phức tạp; biết kế thừa có chọn lọc giá trị truyền thống, chống phủ định sạch trơn và bảo thủ.',
+      },
+      {
+        id: 'c2-epistemology',
+        title: '7. Lý luận nhận thức duy vật biện chứng',
+        keywords: ['Thực tiễn (3 hình thức)', 'Tiêu chuẩn chân lý', 'Con đường biện chứng nhận thức', 'Chân lý khách quan / tương đối / tuyệt đối'],
+        definition: 'Nhận thức là quá trình phản ánh tích cực, tự giác và sáng tạo thế giới khách quan vào bộ óc người trên cơ sở thực tiễn.',
+        points: [
+          { label: 'Thực tiễn & 3 hình thức cơ bản', text: 'Thực tiễn là toàn bộ hoạt động VẬT CHẤT - CẢM TÍNH có tính lịch sử - xã hội của con người nhằm cải tạo tự nhiên và xã hội. 3 hình thức: 1) Hoạt động sản xuất vật chất (cơ bản, quyết định nhất), 2) Hoạt động chính trị - xã hội, 3) Thực nghiệm khoa học.' },
+          { label: 'Vai trò của thực tiễn', text: 'Là CƠ SỞ, ĐỘNG LỰC, MỤC ĐÍCH của nhận thức và là TIÊU CHUẨN DUY NHẤT kiểm tra chân lý.' },
+          { label: 'Con đường biện chứng (Lênin, "Bút ký triết học")', text: '"Từ trực quan sinh động (nhận thức cảm tính: Cảm giác → Tri giác → Biểu tượng) đến tư duy trừu tượng (nhận thức lý tính: Khái niệm → Phán đoán → Suy lý), và từ tư duy trừu tượng đến thực tiễn."' },
+          { label: 'Chân lý & 4 tính chất', text: 'Chân lý là tri thức phù hợp với thực tại khách quan và được thực tiễn kiểm nghiệm. Có tính KHÁCH QUAN (nội dung không phụ thuộc ý muốn chủ quan), tính TƯƠNG ĐỐI – TUYỆT ĐỐI và tính CỤ THỂ (gắn điều kiện xác định).' },
+        ],
+        methodology: 'Quán triệt nguyên tắc thống nhất giữa lý luận và thực tiễn; học đi đôi với hành, chống giáo điều (tuyệt đối hóa lý luận) và kinh nghiệm chủ nghĩa (coi thường lý luận).',
+      },
+    ],
+  },
+
+  3: {
+    chapter: 3,
+    title: 'Chương 3: Chủ nghĩa duy vật lịch sử',
+    subtitle: 'Hình thái KT-XH (LLSX–QHSX, CSHT–KTTT), Giai cấp–Dân tộc, Nhà nước, Ý thức XH & Con người',
+    sections: [
+      {
+        id: 'c3-production',
+        title: '1. Sản xuất vật chất & Quy luật QHSX phù hợp trình độ LLSX',
+        keywords: ['Sản xuất vật chất', 'Phương thức sản xuất', 'LLSX (Người LĐ + TLSX)', 'Công cụ lao động', 'QHSX (3 mặt)', 'Quy luật cơ bản nhất'],
+        definition: 'Sản xuất vật chất là quá trình con người sử dụng công cụ lao động tác động vào tự nhiên để tạo ra của cải vật chất — là cơ sở cho sự tồn tại và phát triển của xã hội loài người.',
+        points: [
+          { label: 'Lực lượng sản xuất (LLSX)', text: 'Biểu hiện mối quan hệ giữa con người với tự nhiên. Gồm: Người lao động (giữ vai trò QUYẾT ĐỊNH NHẤT) + Tư liệu sản xuất (Đối tượng lao động + Tư liệu lao động — trong đó CÔNG CỤ LAO ĐỘNG là yếu tố ĐỘNG NHẤT, CÁCH MẠNG NHẤT).' },
+          { label: 'Quan hệ sản xuất (QHSX)', text: 'Quan hệ giữa người với người trong quá trình sản xuất. Gồm 3 mặt: Quan hệ SỞ HỮU về TLSX (quyết định nhất), Quan hệ TỔ CHỨC QUẢN LÝ, Quan hệ PHÂN PHỐI sản phẩm.' },
+          { label: 'Biện chứng LLSX – QHSX', text: 'LLSX quyết định QHSX (LLSX thay đổi sớm hơn đòi hỏi QHSX đổi theo). QHSX tác động trở lại LLSX: phù hợp → thúc đẩy; lỗi thời hoặc đi trước giả tạo → kìm hãm.' },
+        ],
+        methodology: 'Quy luật cơ bản nhất chi phối vận động xã hội. Muốn phát triển kinh tế phải ưu tiên phát triển LLSX (nhân lực & công nghệ), đồng thời điều chỉnh QHSX phù hợp.',
+      },
+      {
+        id: 'c3-base-super',
+        title: '2. Biện chứng giữa Cơ sở hạ tầng (CSHT) và Kiến trúc thượng tầng (KTTT)',
+        keywords: ['CSHT (toàn bộ QHSX)', 'KTTT (tư tưởng + thiết chế)', 'Nhà nước mạnh nhất', 'CSHT quyết định KTTT'],
+        definition: 'CSHT là toàn bộ những QHSX của một xã hội trong sự vận động hiện thực hợp thành cơ cấu kinh tế (gồm QHSX thống trị, tàn dư và mầm mống). KTTT là toàn bộ quan điểm tư tưởng xã hội (chính trị, pháp quyền, đạo đức, tôn giáo...) cùng các thiết chế tương ứng (Nhà nước, đảng phái, giáo hội...).',
+        points: [
+          { label: 'Bộ phận mạnh nhất trong KTTT', text: 'NHÀ NƯỚC là bộ phận có quyền lực mạnh nhất và tác động trực tiếp nhất tới CSHT.' },
+          { label: 'CSHT quyết định KTTT', text: 'CSHT nào sinh ra KTTT ấy; giai cấp thống trị về kinh tế tất yếu thống trị về chính trị - tư tưởng; CSHT thay đổi thì KTTT sớm muộn cũng thay đổi theo.' },
+          { label: 'KTTT tác động trở lại CSHT', text: 'Thông qua chức năng chính trị - xã hội (đặc biệt qua Nhà nước & pháp luật): tác động cùng chiều phát triển kinh tế sẽ thúc đẩy, ngược chiều sẽ kìm hãm.' },
+        ],
+        methodology: 'Là cơ sở lý luận cho đổi mới kinh tế gắn với đổi mới chính trị ở Việt Nam (đổi mới kinh tế làm trọng tâm, từng bước đổi mới hệ thống chính trị vững chắc).',
+      },
+      {
+        id: 'c3-formation',
+        title: '3. Hình thái Kinh tế - Xã hội — Quá trình Lịch sử - Tự nhiên',
+        keywords: ['Hình thái KT-XH', '3 yếu tố cấu thành', 'Quá trình lịch sử - tự nhiên', 'Bỏ qua chế độ TBCN'],
+        definition: 'Theo C. Mác ("Bộ Tư bản", 1867), sự phát triển của các hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên.',
+        points: [
+          { label: 'Cấu trúc 3 yếu tố', text: '1) Lực lượng sản xuất (nền tảng vật chất - kỹ thuật), 2) Quan hệ sản xuất / CSHT (bộ khung quan hệ kinh tế), 3) Kiến trúc thượng tầng (bộ mặt chính trị - tinh thần).' },
+          { label: 'Tính lịch sử - tự nhiên', text: 'Vận động tuân theo các quy luật khách quan (LLSX–QHSX, CSHT–KTTT), không phụ thuộc ý muốn chủ quan. Tuy nhiên, mỗi quốc gia do điều kiện riêng có thể phát triển tuần tự hoặc "bỏ qua" một hay vài hình thái (như Việt Nam quá độ lên CNXH bỏ qua chế độ TBCN).' },
+        ],
+        methodology: 'Phân tích mọi hiện tượng xã hội phải đặt trong chỉnh thể hình thái KT-XH xác định, xuất phát từ LLSX và QHSX.',
+      },
+      {
+        id: 'c3-class-nation',
+        title: '4. Giai cấp, Đấu tranh giai cấp & Dân tộc – Nhân loại',
+        keywords: ['Sáng kiến vĩ đại (1919)', '4 dấu hiệu giai cấp', 'Động lực trực tiếp', 'Dân tộc', 'Lợi ích giai cấp – dân tộc'],
+        definition: 'Định nghĩa giai cấp của V.I. Lênin ("Sáng kiến vĩ đại", 1919) nêu 4 đặc trưng, trong đó sự khác nhau về QUAN HỆ SỞ HỮU ĐỐI VỚI TLSX là đặc trưng cơ bản nhất.',
+        points: [
+          { label: 'Nguồn gốc giai cấp', text: 'Sâu xa: sự phát triển của LLSX tạo ra sản phẩm dư thừa. Trực tiếp: xuất hiện chế độ TƯ HỮU về tư liệu sản xuất.' },
+          { label: 'Đấu tranh giai cấp', text: 'Là cuộc đấu tranh của quần chúng bị tước quyền, bị áp bức chống giai cấp áp bức, bóc lột; là ĐỘNG LỰC TRỰC TIẾP quan trọng của sự phát triển trong xã hội có giai cấp đối kháng.' },
+          { label: 'Dân tộc & Mối quan hệ', text: 'Dân tộc là cộng đồng người ổn định hợp thành nhân dân một nước (chung lãnh thổ, kinh tế, ngôn ngữ, văn hóa - tâm lý). Vấn đề dân tộc gắn bó chặt chẽ với vấn đề giai cấp và lợi ích nhân loại; trong thời đại ngày nay, giải phóng giai cấp gắn liền giải phóng dân tộc.' },
+        ],
+        methodology: 'Nhận thức đúng vị trí giai cấp công nhân, kết hợp sức mạnh dân tộc với sức mạnh thời đại và lợi ích chung của nhân loại.',
+      },
+      {
+        id: 'c3-state-rev',
+        title: '5. Nhà nước và Cách mạng xã hội',
+        keywords: ['Nguồn gốc nhà nước', 'Bản chất giai cấp', '3 đặc trưng', 'Chức năng đối nội – đối ngoại', 'Cách mạng xã hội'],
+        definition: 'Theo Ph. Ăngghen ("Nguồn gốc của gia đình, của chế độ tư hữu và của nhà nước", 1884), nhà nước là sản phẩm tất yếu khi mâu thuẫn giai cấp không thể điều hòa được.',
+        points: [
+          { label: 'Bản chất & 3 đặc trưng Nhà nước', text: 'Là bộ máy thống trị của một giai cấp (bộ máy quyền lực đặc biệt). 3 đặc trưng: 1) Quản lý dân cư theo lãnh thổ, 2) Có hệ thống cơ quan quyền lực chuyên nghiệp mang tính cưỡng chế, 3) Có hệ thống thuế khóa để duy trì bộ máy.' },
+          { label: 'Chức năng', text: 'Chức năng thống trị chính trị của giai cấp & Chức năng xã hội (quản lý công cộng); phân theo phạm vi có Đối nội & Đối ngoại.' },
+          { label: 'Cách mạng xã hội', text: 'Sự biến đổi có tính chất bước ngoặt căn bản về chất toàn bộ các lĩnh vực đời sống xã hội (lật đổ hình thái KT-XH cũ, lập hình thái mới). Nguyên nhân sâu xa: mâu thuẫn giữa LLSX mới và QHSX lỗi thời. Là "đầu tàu của lịch sử".' },
+        ],
+        methodology: 'Hiểu rõ bản chất Nhà nước pháp quyền XHCN (của dân, do dân, vì dân) để xây dựng bộ máy tinh gọn, hiệu lực và gắn bó mật thiết với nhân dân.',
+      },
+      {
+        id: 'c3-social-consciousness',
+        title: '6. Tồn tại xã hội & Ý thức xã hội (5 biểu hiện độc lập tương đối)',
+        keywords: ['TTXH (PTSX quyết định nhất)', 'YTXH', '5 biểu hiện độc lập tương đối', 'Lạc hậu hơn', 'Vượt trước'],
+        definition: 'Tồn tại xã hội (TTXH) là toàn bộ sinh hoạt vật chất và điều kiện sinh hoạt vật chất của xã hội (gồm: Phương thức sản xuất — QUYẾT ĐỊNH NHẤT, điều kiện tự nhiên, dân số). Ý thức xã hội (YTXH) là mặt tinh thần của đời sống xã hội, phản ánh TTXH.',
+        points: [
+          { label: 'Kết cấu & Hình thái YTXH', text: 'Theo trình độ: Tâm lý xã hội & Hệ tư tưởng. Các hình thái: Chính trị, pháp quyền, đạo đức, khoa học, thẩm mỹ, tôn giáo, triết học.' },
+          { label: '5 biểu hiện tính độc lập tương đối của YTXH', text: '1) YTXH thường LẠC HẬU HƠN so với TTXH (do sức ỳ thói quen, tập quán, lợi ích giai cấp). 2) YTXH có thể VƯỢT TRƯỚC TTXH (dự báo khoa học). 3) YTXH có tính KẾ THỪA trong sự phát triển. 4) Sự TÁC ĐỘNG QUA LẠI giữa các hình thái YTXH. 5) YTXH TÁC ĐỘNG TRỞ LẠI TTXH (thúc đẩy hoặc kìm hãm).' },
+        ],
+        methodology: 'Xây dựng đời sống tinh thần phải gắn với phát triển kinh tế - vật chất (TTXH), đồng thời chủ động đấu tranh xóa bỏ tàn dư tư tưởng lạc hậu và phát huy giá trị văn hóa tiên tiến.',
+      },
+      {
+        id: 'c3-human',
+        title: '7. Triết học về Con người & Quần chúng nhân dân',
+        keywords: ['Tổng hòa quan hệ xã hội', 'Tha hóa lao động', 'Cá nhân – Xã hội', 'Quần chúng nhân dân', 'Lãnh tụ / Vĩ nhân'],
+        definition: 'Trong "Luận cương về Phoiơbắc" (1845), C. Mác khẳng định: "Trong tính hiện thực của nó, bản chất con người là tổng hòa những quan hệ xã hội."',
+        points: [
+          { label: 'Bản chất con người', text: 'Con người vừa là thực thể sinh học vừa là thực thể xã hội; vừa là sản phẩm của lịch sử vừa là chủ thể sáng tạo ra lịch sử.' },
+          { label: 'Tha hóa lao động & Giải phóng con người', text: 'Trong xã hội có chế độ tư hữu, người lao động bị tha hóa khỏi sản phẩm, hoạt động lao động và bản chất người của mình; khắc phục bằng xóa bỏ chế độ tư hữu tư bản chủ nghĩa.' },
+          { label: 'Cá nhân – Xã hội', text: 'Không có cá nhân trừu tượng ngoài xã hội và không có xã hội nào ngoài tổng thể các cá nhân; giải quyết hài hòa lợi ích cá nhân với lợi ích tập thể.' },
+          { label: 'Quần chúng nhân dân vs Lãnh tụ', text: 'Quần chúng nhân dân là chủ thể sáng tạo chân chính, giữ vai trò QUYẾT ĐỊNH lịch sử (lực lượng SX cơ bản, động lực cách mạng, sáng tạo văn hóa). Lãnh tụ / vĩ nhân giữ vai trò quan trọng trong việc nhận thức xu thế, tập hợp và dẫn dắt quần chúng nhưng không thay thế được quần chúng.' },
+        ],
+        methodology: 'Phát huy nhân tố con người, tôn trọng quyền làm chủ của nhân dân; chống tệ sùng bái cá nhân lẫn thái độ hạ thấp vai trò người lãnh đạo.',
+      },
+    ],
+  },
+};
