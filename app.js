@@ -227,10 +227,19 @@ function loadProgress() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
+      const correctIds = new Set(p.correctIds || []);
+      const wrongIds = new Set(p.wrongIds || []);
+      const memorizedIds = new Set(p.memorizedIds || []);
+      if (!p.memorizedSynced) {
+        // Backfill legacy correctIds into memorizedIds once so pills match header counts
+        for (const id of correctIds) {
+          if (!wrongIds.has(id)) memorizedIds.add(id);
+        }
+      }
       return {
-        correctIds: new Set(p.correctIds || []),
-        wrongIds: new Set(p.wrongIds || []),
-        memorizedIds: new Set(p.memorizedIds || []),
+        correctIds,
+        wrongIds,
+        memorizedIds,
         examHistory: Array.isArray(p.examHistory) ? p.examHistory : [],
       };
     }
@@ -244,6 +253,7 @@ function saveProgress() {
       correctIds: [...state.progress.correctIds],
       wrongIds: [...state.progress.wrongIds],
       memorizedIds: [...state.progress.memorizedIds],
+      memorizedSynced: true,
       examHistory: state.progress.examHistory.slice(0, 15),
     }));
   } catch (_) {}
@@ -471,6 +481,58 @@ function renderHome() {
     : 'Tuyệt vời! Chưa có câu nào đang sai.';
 }
 
+function getCurrentScopeMeta() {
+  const list = getScopedChapterQuestions();
+  const ch = state.chapter;
+  let label = '';
+  if (ch === 'focus') {
+    const base = state.focusChapter === 'all'
+      ? `Tất cả · Bộ 100 câu tủ`
+      : `Chương ${state.focusChapter} · Bộ 100 câu tủ`;
+    label = state.scope === 'stage' ? `${base} · Chặng ${state.selectedStage} (${list.length} câu)` : `${base} (${list.length} câu)`;
+  } else if (state.scope === 'stage') {
+    label = `Chương ${ch} · Chặng ${state.selectedStage} (${list.length} câu)`;
+  } else if (state.scope === 'topic') {
+    label = `Chương ${ch} · Mục ${state.selectedTopic} (${list.length} câu)`;
+  } else {
+    label = `Chương ${ch} (${state.tierFilter === 'core' ? 'cốt lõi' : 'toàn bộ'}, ${list.length} câu)`;
+  }
+  return { list, label };
+}
+
+function resetProgressForScope(resetAll = false) {
+  const { list, label } = getCurrentScopeMeta();
+  if (resetAll) {
+    state.progress.correctIds.clear();
+    state.progress.wrongIds.clear();
+    state.progress.memorizedIds.clear();
+  } else {
+    for (const q of list) {
+      state.progress.correctIds.delete(q.id);
+      state.progress.wrongIds.delete(q.id);
+      state.progress.memorizedIds.delete(q.id);
+    }
+  }
+  saveProgress();
+  state.quiz.isWrongOnly = false;
+  state.fcIndex = 0;
+  renderChapterView();
+  showToast(resetAll ? 'Đã đặt lại tiến độ toàn bộ mọi chương.' : `Đã đặt lại tiến độ ${label}.`);
+}
+
+function openResetModal() {
+  const modal = document.getElementById('resetModal');
+  const desc = document.getElementById('resetModalDesc');
+  const allChk = document.getElementById('resetAllChaptersCheck');
+  const { label } = getCurrentScopeMeta();
+  allChk.checked = false;
+  desc.innerHTML = `Bạn sắp xóa tiến độ (đã làm đúng, đang sai, đã thuộc) của <strong>${esc(label)}</strong>. Các câu ngoài phạm vi này vẫn được giữ nguyên.`;
+  modal.classList.remove('hidden');
+}
+
+function closeResetModal() {
+  document.getElementById('resetModal').classList.add('hidden');
+}
 function openChapter(ch, mode = 'cram') {
   state.chapter = ch;
   if (ch === 'focus') state.focusChapter = 'all';
@@ -1484,6 +1546,17 @@ function bindEvents() {
     document.getElementById('cramArea').classList.add('hidden');
     document.getElementById('quizArea').classList.remove('hidden');
     startChapterQuiz(errQs, state.chapter === 'focus' ? 'Câu sai Bộ 100 câu tủ' : `Câu sai Chương ${state.chapter}`);
+  });
+
+  document.getElementById('btnResetProgress').addEventListener('click', openResetModal);
+  document.getElementById('btnResetCancel').addEventListener('click', closeResetModal);
+  document.getElementById('resetModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeResetModal();
+  });
+  document.getElementById('btnResetConfirm').addEventListener('click', () => {
+    const resetAll = document.getElementById('resetAllChaptersCheck').checked;
+    closeResetModal();
+    resetProgressForScope(resetAll);
   });
 
   document.querySelectorAll('[data-tier]').forEach(btn => {

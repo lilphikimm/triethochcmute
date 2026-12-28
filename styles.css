@@ -212,6 +212,18 @@ button { cursor: pointer; }
 .btn-danger-outline:hover { filter: brightness(0.96); }
 .btn-danger-outline:active { transform: scale(0.98); }
 .btn-danger-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-ghost-danger {
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  font-weight: 600; transition: all 0.15s ease;
+}
+.btn-ghost-danger:hover {
+  border-color: var(--danger); color: var(--danger); background: var(--danger-soft);
+}
+.btn-danger {
+  background: var(--danger); color: #fff; border: 1px solid var(--danger);
+  font-weight: 600;
+}
+.btn-danger:hover { filter: brightness(1.06); }
 
 /* Home Hero */
 .hero {
@@ -361,6 +373,9 @@ button { cursor: pointer; }
 .ch-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 .chapter-title-row {
   display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+}
+.chapter-head-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
 }
 .chapter-title-row h1 { margin: 0 0 4px; font-size: 20px; }
 .chapter-title-row p { margin: 0; font-size: 13.5px; }
@@ -793,6 +808,22 @@ button { cursor: pointer; }
   border-bottom: 1px dashed transparent; transition: border-color 0.15s, filter 0.15s;
 }
 .site-footer a:hover { border-bottom-color: var(--primary); filter: brightness(1.1); }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(11, 15, 26, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal-card {
+  background: var(--surface-solid); color: var(--text); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; max-width: 430px; width: 100%;
+  box-shadow: var(--shadow-hover); animation: viewFadeSlide 0.18s ease-out;
+}
+.modal-card h3 { margin: 0 0 8px; font-size: 17px; }
+.modal-card p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+.modal-all-opt { width: 100%; margin: 14px 0 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* Toast */
 .toast-stack {

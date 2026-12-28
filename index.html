@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228-4" />
+  <link rel="stylesheet" href="./styles.css?v=20261228-5" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -155,9 +155,12 @@
             <h1 id="chTitle">Chương 1</h1>
             <p id="chMeta" class="muted"></p>
           </div>
-          <button class="btn-danger-outline btn-sm" id="btnChapterWrong" type="button">
-            Làm lại câu sai chương này (<span id="chWrongCount">0</span>)
-          </button>
+          <div class="chapter-head-actions">
+            <button class="btn-ghost-danger btn-sm" id="btnResetProgress" type="button">↺ Reset tiến độ</button>
+            <button class="btn-danger-outline btn-sm" id="btnChapterWrong" type="button">
+              Làm lại câu sai chương này (<span id="chWrongCount">0</span>)
+            </button>
+          </div>
         </div>
         <div class="progress-bar-wrap">
           <div class="progress-bar"><div class="progress-fill" id="chProgressFill"></div></div>
@@ -356,6 +359,21 @@
     Created by 26143040 and Gemini · Mọi thắc mắc xin liên hệ <a href="tel:0356062838">0356062838</a>
   </footer>
 
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 id="resetModalTitle">Đặt lại tiến độ thành thạo?</h3>
+      <p id="resetModalDesc" class="muted"></p>
+      <label class="toggle-chip modal-all-opt">
+        <input type="checkbox" id="resetAllChaptersCheck" />
+        <span>Reset toàn bộ mọi chương (xóa sạch để học lại từ đầu)</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn-outline btn-sm" id="btnResetCancel" type="button">Hủy</button>
+        <button class="btn-danger btn-sm" id="btnResetConfirm" type="button">Xóa tiến độ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <!-- Mobile Bottom Navigation -->
@@ -367,6 +385,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261228-4"></script>
+  <script type="module" src="./app.js?v=20261228-5"></script>
 </body>
 </html>
