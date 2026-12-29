@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261229-7" />
+  <link rel="stylesheet" href="./styles.css?v=20261229-8" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -22,30 +22,6 @@
         <circle cx="30" cy="150" r="1.8"/>
       </g>
     </svg>
-    <div class="sky-body sky-sun">
-      <svg viewBox="0 0 200 200" class="sky-sway">
-        <defs><radialGradient id="sunGlow"><stop offset="0" stop-color="#ffd966" stop-opacity=".55"/><stop offset="1" stop-color="#ffd966" stop-opacity="0"/></radialGradient></defs>
-        <circle class="sky-glow" cx="100" cy="100" r="98" fill="url(#sunGlow)"/>
-        <g stroke="#f7b733" stroke-width="7" stroke-linecap="round">
-          <path d="M100 18v14M100 168v14M18 100h14M168 100h14M42 42l10 10M148 148l10 10M158 42l-10 10M52 148l-10 10"/>
-        </g>
-        <circle cx="100" cy="100" r="54" fill="#ffc83d"/>
-        <g fill="none" stroke="#7a4a12" stroke-width="5" stroke-linecap="round">
-          <path d="M72 96q9-12 18 0M110 96q9-12 18 0M88 116q12 11 24 0"/>
-        </g>
-        <circle cx="72" cy="112" r="6" fill="#ff9a8b" opacity=".6"/><circle cx="128" cy="112" r="6" fill="#ff9a8b" opacity=".6"/>
-      </svg>
-    </div>
-    <div class="sky-body sky-moon">
-      <svg viewBox="0 0 200 200" class="sky-sway">
-        <defs><mask id="moonCut"><rect width="200" height="200" fill="#fff"/><circle cx="135" cy="80" r="56" fill="#000"/></mask></defs>
-        <circle cx="100" cy="100" r="70" fill="#f6edc8" mask="url(#moonCut)"/>
-        <g fill="none" stroke="#6b5a2e" stroke-width="3.5" stroke-linecap="round">
-          <path d="M40 100q5-8 10 0M60 100q5-8 10 0M48 114q8 8 16 0"/>
-        </g>
-        <circle cx="42" cy="110" r="3.5" fill="#f0a58f" opacity=".6"/><circle cx="68" cy="110" r="3.5" fill="#f0a58f" opacity=".6"/>
-      </svg>
-    </div>
     <svg class="sky-bush sky-bush-1" viewBox="0 0 120 90"><g><rect x="56" y="55" width="8" height="35" fill="#8b5a2b"/><circle cx="60" cy="38" r="30" fill="#4caf6a"/><circle cx="38" cy="52" r="20" fill="#5cc17b"/><circle cx="84" cy="52" r="20" fill="#3f9e5c"/></g></svg>
     <svg class="sky-bush sky-bush-2" viewBox="0 0 120 90"><g><path d="M10 90q4-50 14-60 4 40 6 60zM40 90q2-60 18-80 6 40 8 80zM74 90q4-40 20-55 0 30 0 55z" fill="#56b873"/></g></svg>
     <svg class="sky-bush sky-bush-3" viewBox="0 0 120 90"><g><rect x="56" y="50" width="8" height="40" fill="#8b5a2b"/><ellipse cx="60" cy="34" rx="26" ry="32" fill="#43a463"/><ellipse cx="38" cy="58" rx="16" ry="20" fill="#5cc17b"/></g></svg>
@@ -144,6 +120,30 @@
     <!-- VIEW 1: HOME (3 CHAPTER CARDS) -->
     <section id="view-home" class="view hidden">
       <div class="hero">
+    <div class="sky-body sky-sun">
+      <svg viewBox="0 0 200 200" class="sky-sway">
+        <defs><radialGradient id="sunGlow"><stop offset="0" stop-color="#ffd966" stop-opacity=".55"/><stop offset="1" stop-color="#ffd966" stop-opacity="0"/></radialGradient></defs>
+        <circle class="sky-glow" cx="100" cy="100" r="98" fill="url(#sunGlow)"/>
+        <g stroke="#f7b733" stroke-width="7" stroke-linecap="round">
+          <path d="M100 18v14M100 168v14M18 100h14M168 100h14M42 42l10 10M148 148l10 10M158 42l-10 10M52 148l-10 10"/>
+        </g>
+        <circle cx="100" cy="100" r="54" fill="#ffc83d"/>
+        <g fill="none" stroke="#7a4a12" stroke-width="5" stroke-linecap="round">
+          <path d="M72 96q9-12 18 0M110 96q9-12 18 0M88 116q12 11 24 0"/>
+        </g>
+        <circle cx="72" cy="112" r="6" fill="#ff9a8b" opacity=".6"/><circle cx="128" cy="112" r="6" fill="#ff9a8b" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="sky-body sky-moon">
+      <svg viewBox="0 0 200 200" class="sky-sway">
+        <defs><mask id="moonCut"><rect width="200" height="200" fill="#fff"/><circle cx="135" cy="80" r="56" fill="#000"/></mask></defs>
+        <circle cx="100" cy="100" r="70" fill="#f6edc8" mask="url(#moonCut)"/>
+        <g fill="none" stroke="#6b5a2e" stroke-width="3.5" stroke-linecap="round">
+          <path d="M40 100q5-8 10 0M60 100q5-8 10 0M48 114q8 8 16 0"/>
+        </g>
+        <circle cx="42" cy="110" r="3.5" fill="#f0a58f" opacity=".6"/><circle cx="68" cy="110" r="3.5" fill="#f0a58f" opacity=".6"/>
+      </svg>
+    </div>
         <div class="hero-main">
           <h1>Ôn thi tinh gọn — Chuẩn giáo trình 3 Chương</h1>
           <p class="hero-desc">
@@ -489,6 +489,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261229-7"></script>
+  <script type="module" src="./app.js?v=20261229-8"></script>
 </body>
 </html>
