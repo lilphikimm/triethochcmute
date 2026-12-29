@@ -1716,7 +1716,6 @@ function renderExamQuestion() {
       <div class="quiz-top">
         <div>
           <strong>Câu ${index + 1} / ${list.length}</strong>
-          <span class="tag">Chương ${q.chapter}</span>
         </div>
         <button class="btn-outline btn-sm" id="btnExamFlag" type="button">
           ${isFlagged ? '🚩 Đã gắn cờ' : '🏳 Gắn cờ xem lại'}
