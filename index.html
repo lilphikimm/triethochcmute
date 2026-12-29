@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261229-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261229-3" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -28,6 +28,7 @@
         </button>
         <button class="nav-btn" data-view="exam" type="button">Thi thử 50 câu</button>
         <button class="nav-btn" data-view="cheatsheet" type="button">Tra nhanh</button>
+        <button class="nav-btn" data-view="leaderboard" type="button">Bảng xếp hạng</button>
         <button class="nav-btn hidden" id="navAdminBtn" data-view="admin" type="button">
           Quản trị <span class="pill-count pill-danger hidden" id="navPendingCount">0</span>
         </button>
@@ -398,6 +399,24 @@
 
       <div id="adminUserList" class="admin-user-list"></div>
     </section>
+    <!-- VIEW 7: LEADERBOARD -->
+    <section id="view-leaderboard" class="view hidden">
+      <div class="page-head">
+        <div>
+          <h1>Bảng xếp hạng (Top 10)</h1>
+          <p class="muted" id="lbUpdated">Chỉ tính lượt thi thử 50 câu đạt từ 40/50 câu đúng.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-outline btn-sm" id="btnLbRefresh" type="button">↻ Làm mới</button>
+        </div>
+      </div>
+      <div class="lb-self" id="lbSelf"></div>
+      <div class="lb-grid">
+        <div class="lb-card"><h3>🔥 Top 10 số lần thi</h3><div id="lbExamCount"></div></div>
+        <div class="lb-card"><h3>🏆 Top 10 điểm TB (10 lần gần nhất)</h3><div id="lbAvg"></div><p class="muted lb-note-s">Cần ≥ 3 lượt hợp lệ để xếp hạng chính thức.</p></div>
+      </div>
+      <div class="lb-note">Web hỗ trợ ôn tập bám sát chương trình — không chắc 100% điểm cao, nhưng làm đều và rà kỹ câu sai thì chắc chắn sẽ tự tin qua môn.</div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -427,9 +446,10 @@
     <button class="mnav-btn" data-view="wrong" type="button"><span>↺</span><small>Câu sai (<b id="mWrongCount">0</b>)</small></button>
     <button class="mnav-btn" data-view="exam" type="button"><span>⏱</span><small>Thi thử</small></button>
     <button class="mnav-btn" data-view="cheatsheet" type="button"><span>⚡</span><small>Tra nhanh</small></button>
+    <button class="mnav-btn" data-view="leaderboard" type="button"><span>🏆</span><small>Xếp hạng</small></button>
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261229-2"></script>
+  <script type="module" src="./app.js?v=20261229-3"></script>
 </body>
 </html>

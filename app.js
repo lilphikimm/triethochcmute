@@ -12,6 +12,10 @@ import {
   getFirestore,
   doc,
   getDoc,
+  getDocs,
+  query,
+  orderBy,
+  limit,
   setDoc,
   updateDoc,
   collection,
@@ -719,6 +723,7 @@ function switchView(view) {
   else if (view === 'exam') renderExamView();
   else if (view === 'cheatsheet') renderCheatSheet();
   else if (view === 'admin') renderAdminView();
+  else if (view === 'leaderboard') renderLeaderboardView();
 
   touchPresence();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1818,6 +1823,7 @@ function finishMockExam() {
     score,
   });
   saveProgress();
+  submitLeaderboardScore(correct, list.length, score);
 
   document.getElementById('examRunning').classList.add('hidden');
   const res = document.getElementById('examResult');
@@ -2061,9 +2067,130 @@ function renderCheatSheet() {
 }
 
 // ==========================================
+// LEADERBOARD (Top 10) — leaderboard/{uid}, getDocs limit(10), cache 30 phút
+// ==========================================
+const LB_CACHE_KEY = 'triethoc_lb_cache_v1';
+const LB_SELF_KEY = 'triethoc_lb_self_v1';
+const LB_REFRESH_KEY = 'triethoc_lb_refresh_v1';
+const LB_TTL_MS = 30 * 60 * 1000;
+const LB_COOLDOWN_MS = 3 * 60 * 1000;
+const LB_MIN_CORRECT = 40;
+const LB_MIN_RANKED = 3;
+let lbLoading = false;
+
+function lbReadJson(key) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; }
+}
+
+async function submitLeaderboardScore(correct, total, score) {
+  if (!state.user || total !== 50 || correct < LB_MIN_CORRECT) return;
+  try {
+    const ref = doc(db, 'leaderboard', state.user.uid);
+    const old = await getDoc(ref);
+    const prev = old.exists() ? old.data() : {};
+    const prevScores = Array.isArray(prev.recentScores) ? prev.recentScores : [];
+    const recentScores = [Number(score.toFixed(1)), ...prevScores].slice(0, 10);
+    const examCount = (Number(prev.examCount) || 0) + 1;
+    const avgRecent = Number((recentScores.reduce((a, b) => a + b, 0) / recentScores.length).toFixed(2));
+    const mssv = state.userProfile?.mssv || '';
+    const data = {
+      displayName: String(state.userProfile?.displayName || state.user.displayName || 'Ẩn danh').slice(0, 40),
+      mssvTail: mssv ? mssv.slice(-3) : '',
+      examCount,
+      recentScores,
+      avgRecent,
+      updatedAt: serverTimestamp(),
+    };
+    if (recentScores.length >= LB_MIN_RANKED) data.avgRank = avgRecent;
+    await setDoc(ref, data);
+    localStorage.setItem(LB_SELF_KEY, JSON.stringify({ uid: state.user.uid, examCount, recentScores, avgRecent }));
+    localStorage.removeItem(LB_CACHE_KEY);
+  } catch (_) {}
+}
+
+function lbPublicName(r) {
+  return `${esc(r.displayName || 'Ẩn danh')}${r.mssvTail ? ` <span class="muted">· ***${esc(r.mssvTail)}</span>` : ''}`;
+}
+
+function lbRenderTable(rows, valueFn) {
+  if (!rows.length) return '<p class="muted lb-empty">Chưa có dữ liệu.</p>';
+  const medals = ['🥇', '🥈', '🥉'];
+  return `<ol class="lb-list">${rows.map((r, i) => `
+    <li class="${r.uid === state.user?.uid ? 'lb-me' : ''}">
+      <span class="lb-rank">${medals[i] || i + 1}</span>
+      <span class="lb-name">${lbPublicName(r)}</span>
+      <strong class="lb-val">${valueFn(r)}</strong>
+    </li>`).join('')}</ol>`;
+}
+
+function lbRenderAll(c) {
+  const uid = state.user?.uid;
+  const self = (c.a.concat(c.b).find(r => r.uid === uid)) || lbReadJson(LB_SELF_KEY);
+  const mine = self && (!self.uid || self.uid === uid) ? self : null;
+  let msg;
+  if (!mine || !mine.examCount) {
+    msg = `Bạn chưa có lượt thi hợp lệ (cần ≥ ${LB_MIN_CORRECT}/50 câu đúng).`;
+  } else {
+    const ia = c.a.findIndex(r => r.uid === uid);
+    const ib = c.b.findIndex(r => r.uid === uid);
+    const rankedOk = (mine.recentScores || []).length >= LB_MIN_RANKED;
+    const parts = [`🔥 ${mine.examCount} lượt thi: ${ia >= 0 ? `hạng #${ia + 1}` : 'ngoài Top 10'}`];
+    parts.push(rankedOk
+      ? `🏆 ĐTB ${Number(mine.avgRecent).toFixed(2)}: ${ib >= 0 ? `hạng #${ib + 1}` : 'ngoài Top 10'}`
+      : `🏆 cần thêm ${LB_MIN_RANKED - (mine.recentScores || []).length} lượt hợp lệ để xếp hạng ĐTB`);
+    msg = parts.join(' · ');
+  }
+  document.getElementById('lbSelf').innerHTML = `<strong>Vị trí của bạn</strong><span>${msg}</span>`;
+  document.getElementById('lbExamCount').innerHTML = lbRenderTable(c.a, r => `${r.examCount} lượt`);
+  document.getElementById('lbAvg').innerHTML = lbRenderTable(c.b, r => `${Number(r.avgRecent).toFixed(2)}`);
+  const upd = new Date(c.t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('lbUpdated').textContent = `Cập nhật lúc ${upd}`;
+}
+
+async function loadLeaderboard(force) {
+  if (lbLoading) return;
+  const cache = lbReadJson(LB_CACHE_KEY);
+  const fresh = cache && Date.now() - cache.t < LB_TTL_MS;
+  if (fresh && !force) { lbRenderAll(cache); return; }
+  if (force) {
+    const wait = Number(localStorage.getItem(LB_REFRESH_KEY) || 0) + LB_COOLDOWN_MS - Date.now();
+    if (wait > 0) {
+      showToast(`Vui lòng đợi ${Math.ceil(wait / 1000)}s để làm mới.`);
+      if (cache) lbRenderAll(cache);
+      return;
+    }
+  }
+  lbLoading = true;
+  const btn = document.getElementById('btnLbRefresh');
+  btn.disabled = true;
+  try {
+    const col = collection(db, 'leaderboard');
+    const [sa, sb] = await Promise.all([
+      getDocs(query(col, orderBy('examCount', 'desc'), limit(10))),
+      getDocs(query(col, orderBy('avgRank', 'desc'), limit(10))),
+    ]);
+    const map = s => s.docs.map(d => ({ uid: d.id, ...d.data(), updatedAt: undefined }));
+    const c = { t: Date.now(), a: map(sa), b: map(sb) };
+    localStorage.setItem(LB_CACHE_KEY, JSON.stringify(c));
+    localStorage.setItem(LB_REFRESH_KEY, String(Date.now()));
+    lbRenderAll(c);
+  } catch (_) {
+    showToast('Không tải được bảng xếp hạng.');
+    if (cache) lbRenderAll(cache);
+  } finally {
+    lbLoading = false;
+    btn.disabled = false;
+  }
+}
+
+function renderLeaderboardView() {
+  loadLeaderboard(false);
+}
+// ==========================================
 // INIT & EVENT BINDING
 // ==========================================
 function bindEvents() {
+  document.getElementById('btnLbRefresh').addEventListener('click', () => loadLeaderboard(true));
   document.getElementById('btnHomeLogo').addEventListener('click', () => switchView('home'));
   document.querySelectorAll('.nav-btn, .mnav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));

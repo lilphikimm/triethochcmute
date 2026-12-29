@@ -51,6 +51,22 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /leaderboard/{uid} {
+      allow read: if isApproved();
+      allow create, update: if isApproved()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'mssvTail', 'examCount', 'recentScores', 'avgRecent', 'avgRank', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['displayName', 'examCount', 'recentScores', 'avgRecent', 'updatedAt'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 40
+        && (!('mssvTail' in request.resource.data) || (request.resource.data.mssvTail is string && request.resource.data.mssvTail.size() <= 3))
+        && request.resource.data.examCount is int && request.resource.data.examCount >= 0
+        && request.resource.data.recentScores is list && request.resource.data.recentScores.size() <= 10
+        && request.resource.data.avgRecent is number && request.resource.data.avgRecent >= 0 && request.resource.data.avgRecent <= 10
+        && (!('avgRank' in request.resource.data) || (request.resource.data.avgRank is number && request.resource.data.avgRank <= 10))
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
