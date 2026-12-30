@@ -144,6 +144,15 @@ button { cursor: pointer; }
   display: grid; place-items: center; flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(67, 83, 255, 0.35);
 }
+.brand-badge.brand-logo-img {
+  display: block; object-fit: cover; object-position: center top;
+  background: var(--surface-solid); border: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(18, 24, 48, 0.14);
+}
+[data-theme="dark"] .brand-badge.brand-logo-img {
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
 .brand-text { display: flex; flex-direction: column; }
 .brand-text strong { font-size: 15px; line-height: 1.2; }
 .brand-text small { font-size: 12px; color: var(--muted); }
