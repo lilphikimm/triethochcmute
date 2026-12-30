@@ -1044,3 +1044,117 @@ button { cursor: pointer; }
 }
 .hero { position: relative; padding-left: 64px; }
 @media (max-width: 640px) { .hero { padding-left: 46px; } }
+
+
+/* ===== UI polish v2 (additive overrides; CSS only) ===== */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --border: rgba(20, 28, 56, 0.1);
+  --shadow: 0 6px 20px rgba(18, 24, 48, 0.06), 0 1px 3px rgba(18, 24, 48, 0.05);
+}
+[data-theme="dark"] {
+  --bg: #0a0e19;
+  --surface-solid: #151d31;
+  --text: #e9eefc;
+  --muted: #a3afcb;
+  --border: rgba(148, 163, 184, 0.18);
+}
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body { overflow-x: hidden; text-rendering: optimizeLegibility; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+
+/* Smoother interactions */
+.theme-toggle, .nav-btn, .btn-primary, .btn-outline, .btn-ghost, .btn-ghost-danger, .btn-danger,
+.tier-btn, .mode-tab, .scope-btn, .pick-chip, .ch-pill, .cheat-tab, .cheat-mode-btn, .enav-btn,
+.mini-cta, .btn-mem, .mnav-btn, .toggle-chip, .search-input {
+  transition: transform .18s var(--ease), opacity .18s ease, background-color .2s ease,
+    border-color .2s ease, color .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px) rotate(12deg); box-shadow: var(--shadow); }
+.theme-toggle:active, .nav-btn:active, .scope-btn:active, .pick-chip:active, .mini-cta:active,
+.tier-btn:active, .mode-tab:active, .ch-pill:active, .cheat-tab:active, .enav-btn:active { transform: scale(.96); }
+.search-input:focus { box-shadow: 0 0 0 3px var(--primary-soft); }
+.mini-cta:hover { border-color: var(--primary); }
+.scope-btn:hover:not(.active), .cheat-tab:hover:not(.active), .ch-pill:hover:not(.active),
+.pick-chip:hover:not(.active) { border-color: var(--primary); color: var(--text); }
+.cram-card, .history-item, .lb-card, .sum-card, .exam-hero-card, .toolbar-card, .chapter-header {
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease), background-color .25s ease;
+}
+.cram-card:hover, .sum-card:hover { border-color: rgba(67, 83, 255, 0.35); }
+.lb-list li { transition: transform .15s ease, border-color .2s ease; }
+.lb-list li:hover { transform: translateX(2px); }
+
+/* Answers: clearer, calmer */
+.opt-btn { line-height: 1.5; min-height: 46px; }
+.opt-btn.correct { box-shadow: 0 0 0 1px var(--success) inset; }
+.opt-btn.wrong { box-shadow: 0 0 0 1px var(--danger) inset; }
+.opt-letter { transition: background-color .2s ease, color .2s ease, transform .2s var(--ease); }
+.opt-btn:hover:not(:disabled) .opt-letter { transform: scale(1.06); }
+[data-theme="dark"] .opt-btn { background: rgba(255, 255, 255, 0.03); }
+[data-theme="dark"] .opt-btn.selected { background: var(--primary-soft); }
+[data-theme="dark"] .opt-btn.correct { background: var(--success-soft); }
+[data-theme="dark"] .opt-btn.wrong { background: var(--danger-soft); }
+
+/* Spacing / alignment consistency */
+.container { padding-left: 16px; padding-right: 16px; }
+.lb-note { max-width: 100%; }
+.site-footer { width: 100%; margin: 0; padding: 16px; }
+.view:not(.hidden) { animation-duration: .3s; animation-timing-function: var(--ease); }
+.stat-box strong, .admin-stat strong { letter-spacing: -0.02em; }
+.page-head h1, .chapter-title-row h1 { letter-spacing: -0.02em; }
+
+/* Sun / moon: smoother, never intercepts input */
+.sky-deco, .sky-body, .sky-body *, .sky-stars, .sky-bush { pointer-events: none; }
+.sky-body { transition: transform .8s var(--ease), opacity .6s ease; will-change: transform; }
+
+/* Perf: drop heavy blur on repeated cards (keep it on topbar/mobile-nav only) */
+.chapter-card, .quick-card, .quiz-card, .fc-face, .admin-stat, .admin-sync-card, .admin-user-card,
+.focus-pinned-card, .hero, .gate-card, .site-footer {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.chapter-card, .quick-card, .quiz-card, .admin-user-card, .hero, .fc-face { background: var(--surface-solid); }
+[data-theme="dark"] .chapter-card, [data-theme="dark"] .quick-card, [data-theme="dark"] .hero {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0)), var(--surface-solid);
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .aurora-bg span { filter: blur(60px); animation: none; }
+  .topbar-inner { padding: 8px 12px; }
+  .brand-text small { display: none; }
+  .theme-toggle { width: 40px; height: 40px; }
+  .mobile-nav { padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .mnav-btn { min-height: 48px; justify-content: center; border-radius: 12px; }
+  .mnav-btn.active { background: var(--primary-soft); }
+  .btn-primary, .btn-outline, .mode-tab, .cheat-tab, .scope-btn, .pick-chip, .ch-pill, .tier-btn { min-height: 44px; }
+  .btn-sm, .btn-ghost, .btn-danger-outline, .admin-user-actions button { min-height: 40px; }
+  .enav-btn { height: 40px; }
+  .opt-btn { padding: 13px 12px; font-size: 14.5px; }
+  .quiz-stem { font-size: 15.5px; }
+  .quiz-card, .gate-card { padding: 16px 14px; }
+  .toolbar-card, .chapter-header, .lb-card, .lb-self { padding: 12px; }
+  .lb-grid { gap: 12px; }
+  .lb-list li { padding: 10px; gap: 8px; }
+  .lb-note { padding: 10px 12px; font-size: 13px; }
+  .admin-toolbar .search-input { min-width: 0; flex-basis: 100%; }
+  .admin-user-main { min-width: 0; flex-basis: 100%; }
+  .admin-user-actions { width: 100%; }
+  .admin-user-actions button { flex: 1 1 auto; }
+  .admin-stats { grid-template-columns: repeat(2, 1fr); }
+  .admin-sync-actions, .admin-sync-actions button { width: 100%; }
+  .hero-stats { width: 100%; }
+  .hero-stats .stat-box { flex: 1 1 0; min-width: 0; padding: 10px 8px; }
+  .focus-pinned-actions { min-width: 0; width: 100%; }
+  .exam-specs { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .toast-stack { right: 12px; left: 12px; bottom: calc(80px + env(safe-area-inset-bottom)); max-width: none; }
+  .cheat-table-wrap { -webkit-overflow-scrolling: touch; }
+  .site-footer { padding: 14px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora-bg span, .progress-fill::after, .pending-bell, .pill-count.pending-badge-pulse, .status-online::before { animation: none !important; }
+  .theme-toggle:hover, .lb-list li:hover, .opt-btn:hover:not(:disabled) .opt-letter { transform: none; }
+}
