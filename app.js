@@ -338,6 +338,133 @@ function buildOptionsForQuestion(q, smartShuffle) {
   return items;
 }
 
+// Giải thích chi tiết theo id câu. {X} = chữ cái GỐC của phương án X, được đổi thành chữ đang hiển thị khi render
+// (nên không bao giờ lệch sau khi đảo đáp án). w[X] = vì sao phương án X sai.
+const EXPLAIN_DETAIL = {
+  R0988: {
+    e: "Đáp án gốc {C} (Quan hệ giao tiếp) sai; giáo trình C1/tr.23 ghi rõ trong Hệ tư tưởng Đức Mác gọi quan hệ sản xuất là 'hình thức giao tiếp' ({D}).",
+    w: {
+      A: "Nhầm khái niệm: 'lao động' là hoạt động tạo ra của cải, không phải tên gọi ban đầu Mác dùng cho quan hệ sản xuất.",
+      B: "Bẫy khái niệm rộng–hẹp: 'quan hệ xã hội' bao trùm mọi quan hệ; quan hệ sản xuất chỉ là một loại, không phải tên gọi ban đầu.",
+      C: "Bẫy gần nghĩa: Mác dùng cụm 'hình thức giao tiếp' chứ không phải 'quan hệ giao tiếp' (đáp án gốc của PDF đã bị đính chính).",
+    },
+  },
+  R0027: {
+    e: "Đáp án gốc {A},{B} sai vì giáo trình chỉ khẳng định tính đúng đắn ở việc xuất phát từ bản thân giới tự nhiên vật chất để giải thích thế giới ({A}); duy vật trước Mác chưa có quan điểm đúng đắn về thực tiễn.",
+    w: {
+      B: "Nhầm trường phái: coi trọng kinh nghiệm thực tiễn là điểm của duy vật biện chứng (Mác); duy vật cổ đại chưa có quan điểm đúng đắn về thực tiễn.",
+      C: "Nhầm lập trường: xuất phát từ tư duy là cách tiếp cận của chủ nghĩa duy tâm, đối lập với duy vật.",
+      D: "'Ý kiến khác' chỉ đúng khi không phương án nào đúng, trong khi {A} đã đúng.",
+    },
+  },
+  R0042: {
+    e: "Đáp án gốc {D} sai vì tồn tại khách quan chỉ là tồn tại bên ngoài, độc lập, không phụ thuộc vào ý thức ({A}); nhiều đối tượng chưa được ý thức phản ánh vẫn tồn tại khách quan (C2/tr.48).",
+    w: {
+      B: "Nhầm điều kiện tồn tại với quan hệ nhận thức: được ý thức phản ánh hay chưa không quyết định sự tồn tại; nhiều đối tượng chưa được phản ánh vẫn tồn tại khách quan.",
+      C: "Nhầm với bất khả tri luận ('vật tự nó'): khách quan không có nghĩa là không thể nhận thức được.",
+      D: "Gộp thêm {B} vào {A} nên sai; {B} không phải đặc trưng của tồn tại khách quan.",
+    },
+  },
+  R0328: {
+    e: "Đáp án gốc {C} sai theo giáo trình; giáo trình xếp Điđơrô vào phái Vật hoạt luận quan niệm ý thức là thuộc tính phổ biến của mọi dạng vật chất ({B}).",
+    w: {
+      A: "Nhầm lập trường: nguồn gốc thần thánh là quan điểm tôn giáo/duy tâm; Điđơrô là nhà duy vật.",
+      C: "Bẫy nhầm trường phái: đây là quan điểm duy vật biện chứng (ý thức là thuộc tính của vật chất có tổ chức cao), không phải của Điđơrô — ông (Vật hoạt luận) cho rằng ý thức là thuộc tính của mọi dạng vật chất.",
+      D: "Ý thức 'vốn có' trong bộ não là thuyết bẩm sinh, không đúng với quan điểm duy vật của Điđơrô.",
+    },
+  },
+  R0414: {
+    e: "Đáp án gốc {C} (A-ri-xtốt) sai; theo giáo trình (C2/tr.56, tr.44), Pla-tôn ({B}) mới là nhà duy tâm khách quan coi thế giới 'ý niệm' sinh ra sự vật cảm tính.",
+    w: {
+      A: "Nhầm vai trò: Đê-mô-crít là nhà duy vật (thuyết nguyên tử), đối lập với Pla-tôn; ông không nói sự vật là 'cái bóng của ý niệm'.",
+      C: "Nhầm thầy–trò: A-ri-xtốt (học trò Pla-tôn) phê phán thuyết ý niệm của thầy; 'cái bóng của ý niệm' là hình ảnh của Pla-tôn.",
+      D: "Nhầm thời kỳ: Hêghen là nhà duy tâm khách quan thời cận đại (ý niệm tuyệt đối), không phải triết gia cổ đại đưa ra hình ảnh 'cái bóng của ý niệm'.",
+    },
+  },
+  R0104: {
+    e: "Đáp án gốc {C} thiếu ý {B}; cả {B} (vốn có của sự vật, cơ sở là tính thống nhất vật chất) và {C} (tồn tại khách quan bên ngoài ý thức) đều đúng theo giáo trình, nên đáp án đúng là {D}.",
+    w: {
+      A: "Nhầm lập trường: 'thế giới các ý niệm' là quan điểm duy tâm khách quan, trái với tính vật chất của mối liên hệ.",
+      B: "Đúng nhưng chưa đủ: thiếu ý {C} (tồn tại khách quan bên ngoài ý thức) nên không phải đáp án đầy đủ.",
+      C: "Đúng nhưng chưa đủ: thiếu ý {B} (vốn có của sự vật, cơ sở là tính thống nhất vật chất) nên không phải đáp án đầy đủ.",
+    },
+  },
+  R0538: {
+    e: "Đáp án gốc {B} sai vì đề hỏi nhận định KHÔNG ĐÚNG; theo giáo trình, phát triển chỉ là vận động đi lên ({B} đúng), không bao quát toàn bộ sự vận động nói chung ({A} sai).",
+    w: {
+      B: "Bẫy đọc đề: đề hỏi nhận định KHÔNG ĐÚNG, còn đây là nhận định đúng (phát triển chỉ khái quát xu hướng đi lên).",
+      C: "Bẫy đọc đề: đề hỏi nhận định KHÔNG ĐÚNG, còn đây là nhận định đúng (phát triển chỉ là một trường hợp đặc biệt của vận động).",
+      D: "Bẫy đọc đề: đề hỏi nhận định KHÔNG ĐÚNG, còn đây là nhận định đúng (phát triển gắn với cái mới tiến bộ ra đời thay cái cũ).",
+    },
+  },
+  R0568: {
+    e: "Đáp án gốc {B} (Phái chiết trung) sai; theo giáo trình C2/tr.73, phái Duy Danh ({C}) mới cho rằng chỉ có cái riêng tồn tại thực, cái chung chỉ là tên gọi.",
+    w: {
+      A: "Nhầm hai phái đối lập: Duy Thực cho rằng cái chung tồn tại thực, độc lập; còn Duy Danh mới coi cái chung chỉ là tên gọi.",
+      B: "Nhầm vai trò: chiết trung là pha trộn quan điểm khác nhau thiếu nhất quán, không phải trường phái bàn về quan hệ cái riêng–cái chung.",
+      D: "Nhầm trường phái: nguỵ biện là lạm dụng lập luận để đánh tráo đúng–sai, không phải quan điểm 'chỉ có cái riêng tồn tại thực'.",
+    },
+  },
+  R1108: {
+    e: "Đáp án {D} sai vì cho rằng không đi từ phân tích ngẫu nhiên mà đi thẳng vào tất nhiên; theo giáo trình (C2/tr.76) phải nghiên cứu ngẫu nhiên để tìm tất nhiên và dự phòng ngẫu nhiên (đáp án {A}).",
+    w: {
+      B: "Rơi vào bất khả tri luận: coi cái tất nhiên là 'vật tự nó' nên con người không nắm được, trái với giáo trình.",
+      C: "Chỉ nêu mục đích mà bỏ phương pháp (đi từ nghiên cứu ngẫu nhiên để tìm tất nhiên), lại đòi 'chi phối, điều khiển' ngẫu nhiên; thực tế chỉ có thể dự phòng, xử lý kịp thời.",
+      D: "Phủ nhận việc phân tích ngẫu nhiên: nhận thức phải đi từ nhiều cái ngẫu nhiên để phát hiện cái tất nhiên, không thể đi thẳng vào tất nhiên.",
+    },
+  },
+  R0934: {
+    e: "Đáp án gốc {C} sai vì theo giáo trình C3/tr.105-106, sự thay thế quan hệ sản xuất (sở hữu TLSX) phụ thuộc vào trình độ phát triển của LLSX ({D}); phân công lao động xã hội chỉ là một biểu hiện của trình độ LLSX.",
+    w: {
+      A: "Nhầm bộ phận với toàn thể: công cụ sản xuất chỉ là một yếu tố của LLSX, không phản ánh đầy đủ trình độ phát triển LLSX.",
+      B: "Nhầm bộ phận với toàn thể: kỹ thuật sản xuất chỉ là một mặt của LLSX, không phải toàn bộ trình độ phát triển LLSX.",
+      C: "Phân công lao động xã hội chỉ là một biểu hiện của trình độ LLSX, không phải nhân tố quyết định cuối cùng việc thay thế hình thức sở hữu.",
+    },
+  },
+  R0899: {
+    e: "Đáp án gốc {D} sai vì theo C3/tr.148-149 chỉ tình thế cách mạng thuộc điều kiện khách quan ({C}), còn thời cơ cách mạng gồm cả điều kiện khách quan và nhân tố chủ quan.",
+    w: {
+      A: "Nhầm khách quan–chủ quan: phương pháp cách mạng là cách thức do chủ thể lựa chọn, không phải điều kiện khách quan.",
+      B: "Bẫy khái niệm: thời cơ cách mạng gồm cả điều kiện khách quan lẫn nhân tố chủ quan; chỉ tình thế cách mạng thuộc điều kiện khách quan.",
+      D: "Gộp {B} vào {C} nên sai, vì {B} (thời cơ) không thuần là điều kiện khách quan.",
+    },
+  },
+  R0903: {
+    e: "Đáp án gốc {B} sai vì tính tích cực quần chúng thuộc dấu hiệu tình thế cách mạng (C3/tr.148); yếu tố quan trọng nhất của nhân tố chủ quan trong CMVS là Đảng có đường lối đúng đắn ({A}).",
+    w: {
+      B: "Nhầm khách quan–chủ quan: tính tích cực chính trị của quần chúng thuộc dấu hiệu của tình thế cách mạng (C3/tr.148), không phải yếu tố quan trọng nhất của nhân tố chủ quan.",
+      C: "Lực lượng tham gia là điều kiện cần nhưng không giữ vai trò quan trọng nhất; chỉ phát huy khi có Đảng lãnh đạo bằng đường lối đúng đắn.",
+      D: "Khối đoàn kết là kết quả của đường lối đúng đắn của Đảng, nên không phải yếu tố quan trọng nhất.",
+    },
+  },
+};
+
+// Đổi {X} (chữ gốc) thành chữ đang hiển thị; opts = thứ tự đang hiển thị (null = giữ thứ tự gốc).
+function mapLetters(text, opts) {
+  return String(text).replace(/\{([A-D])\}/g, (_, L) => {
+    const i = opts ? opts.findIndex(o => o.origLetter === L) : -1;
+    return i >= 0 ? String.fromCharCode(65 + i) : L;
+  });
+}
+
+function explainText(q, opts) {
+  const e = (EXPLAIN_DETAIL[q.id] && EXPLAIN_DETAIL[q.id].e) || q.explanation;
+  return e ? mapLetters(e, opts) : '';
+}
+
+// Dòng "Vì sao đáp án X sai" cho từng phương án sai đã chọn (chữ cái = chữ đang hiển thị).
+function wrongWhyHtml(q, opts, chosen) {
+  const disp = L => String.fromCharCode(65 + opts.findIndex(o => o.origLetter === L));
+  const textOf = L => opts.find(o => o.origLetter === L).text;
+  const rights = q.answer.map(a => `${disp(a)} (${textOf(a)})`).join(', ');
+  return opts.filter(o => chosen.includes(o.origLetter) && !q.answer.includes(o.origLetter)).map(o => {
+    const why = EXPLAIN_DETAIL[q.id] && EXPLAIN_DETAIL[q.id].w && EXPLAIN_DETAIL[q.id].w[o.origLetter];
+    const body = why ? mapLetters(why, opts)
+      : `phương án “${o.text}” không khớp với nội dung giáo trình${q.page ? ` (${q.page})` : ''}; đáp án đúng là ${rights}. Hãy đối chiếu từng ý với khái niệm/trường phái/vai trò mà đề đang hỏi.`;
+    return `<div style="margin-top:6px"><strong>Vì sao đáp án ${disp(o.origLetter)} sai:</strong> ${esc(body)}</div>`;
+  }).join('');
+}
+
 function shuffleArray(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -1163,7 +1290,7 @@ function renderCramCardHTML(q, num) {
       <p class="cram-q">${esc(q.question)}</p>
       <div class="cram-ans">✓ ${ansTexts.map(esc).join(' &nbsp;|&nbsp; ')}</div>
       <div class="kw-row">${kws}</div>
-      ${q.corrected && q.explanation ? `<div class="corr-note"><strong>Lưu ý đính chính:</strong> ${esc(q.explanation)}</div>` : ''}
+      ${q.corrected && q.explanation ? `<div class="corr-note"><strong>Lưu ý đính chính:</strong> ${esc(explainText(q))}</div>` : ''}
       ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
     </article>
   `;
@@ -1216,7 +1343,7 @@ function renderFlashcard(list, container) {
             </div>
             <div class="cram-ans">✓ ${ansTexts.map(esc).join(' | ')}</div>
             <div class="kw-row">${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}</div>
-            ${q.corrected && q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+            ${q.corrected && q.explanation ? `<div class="corr-note">${esc(explainText(q))}</div>` : ''}
             ${q.note ? `<div class="corr-note">${esc(q.note)}</div>` : ''}
           </div>
           <div>
@@ -1495,7 +1622,8 @@ function renderQuizCard(container, onFinishCustom = null, quiz = state.quiz) {
       ${prev ? `
         <div class="feedback-box ${prev.isCorrect ? 'ok' : 'err'}">
           <strong>${prev.isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng — Đã lưu vào danh sách Câu sai.'}</strong>
-          ${q.explanation ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(q.explanation)}</div>` : ''}
+          ${explainText(q, prev.opts) ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(explainText(q, prev.opts))}</div>` : ''}
+          ${prev.isCorrect ? '' : wrongWhyHtml(q, prev.opts, prev.chosen)}
           ${q.note ? `<div style="margin-top:6px"><em>Ghi chú:</em> ${esc(q.note)}</div>` : ''}
           <div class="kw-row" style="margin-top:8px">
             ${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}
@@ -2064,7 +2192,7 @@ function renderCheatSheet() {
               <p class="cram-q">${esc(q.question)}</p>
               <div class="feedback-box err" style="margin:0 0 8px"><strong>PDF gốc sai:</strong> ${esc(orig)}</div>
               <div class="cram-ans">✓ Đáp án chuẩn giáo trình: ${esc(right)}</div>
-              ${q.explanation ? `<div class="corr-note">${esc(q.explanation)}</div>` : ''}
+              ${q.explanation ? `<div class="corr-note">${esc(explainText(q))}</div>` : ''}
             </article>
           `;
         }).join('')}
