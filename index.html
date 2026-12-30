@@ -1,13 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Ã”n Thi Triáº¿t Há»c MÃ¡c - LÃªnin | Há»c Tá»«ng ChÆ°Æ¡ng & Há»c Váº¹t Cáº¥p Tá»‘c</title>
+  <title>Ôn Thi Triết Học Mác - Lênin | Học Từng Chương & Học Vẹt Cấp Tốc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261230-1" />
+  <link rel="stylesheet" href="./styles.css?v=20261230-2" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -30,29 +30,29 @@
       <button class="brand" id="btnHomeLogo" type="button">
         <span class="brand-badge">MLN</span>
         <span class="brand-text">
-          <strong>Triáº¿t Há»c MÃ¡c - LÃªnin</strong>
-          <small id="headerSubtitle">Cá»•ng Ã´n thi sinh viÃªn HCMUTE</small>
+          <strong>Triết Học Mác - Lênin</strong>
+          <small id="headerSubtitle">Cổng ôn thi sinh viên HCMUTE</small>
         </span>
       </button>
 
-      <nav class="topnav hidden" id="topNav" aria-label="Äiá»u hÆ°á»›ng chÃ­nh">
-        <button class="nav-btn active" data-view="home" type="button">Há»c theo chÆ°Æ¡ng</button>
+      <nav class="topnav hidden" id="topNav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" type="button">Học theo chương</button>
         <button class="nav-btn" data-view="wrong" type="button">
-          CÃ¢u sai <span class="pill-count pill-danger" id="navWrongCount">0</span>
+          Câu sai <span class="pill-count pill-danger" id="navWrongCount">0</span>
         </button>
-        <button class="nav-btn" data-view="exam" type="button">Thi thá»­ 50 cÃ¢u</button>
+        <button class="nav-btn" data-view="exam" type="button">Thi thử 50 câu</button>
         <button class="nav-btn" data-view="cheatsheet" type="button">Tra nhanh</button>
-        <button class="nav-btn" data-view="leaderboard" type="button">Báº£ng xáº¿p háº¡ng</button>
+        <button class="nav-btn" data-view="leaderboard" type="button">Bảng xếp hạng</button>
         <button class="nav-btn hidden" id="navAdminBtn" data-view="admin" type="button">
-          Quáº£n trá»‹ <span class="pill-count pill-danger hidden" id="navPendingCount">0</span>
+          Quản trị <span class="pill-count pill-danger hidden" id="navPendingCount">0</span>
         </button>
       </nav>
 
       <div class="topbar-right">
-        <button class="theme-toggle" id="btnThemeToggle" type="button" aria-label="Chuyá»ƒn giao diá»‡n SÃ¡ng/Tá»‘i" title="Chuyá»ƒn SÃ¡ng / Tá»‘i">ðŸŒ™</button>
+        <button class="theme-toggle" id="btnThemeToggle" type="button" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng / Tối">🌙</button>
         <div class="user-bar hidden" id="userBar">
           <span class="user-chip" id="userChip"></span>
-          <button class="btn-ghost btn-sm" id="btnLogout" type="button">ÄÄƒng xuáº¥t</button>
+          <button class="btn-ghost btn-sm" id="btnLogout" type="button">Đăng xuất</button>
         </div>
       </div>
     </div>
@@ -60,35 +60,35 @@
 
   <div id="pendingBanner" class="pending-banner hidden" role="alert" aria-live="assertive">
     <div class="pending-banner-body">
-      <span class="pending-bell" aria-hidden="true">ðŸ””</span>
+      <span class="pending-bell" aria-hidden="true">🔔</span>
       <div class="pending-banner-text">
-        <strong id="pendingBannerTitle">CÃ³ sinh viÃªn má»›i Ä‘ang chá» duyá»‡t!</strong>
+        <strong id="pendingBannerTitle">Có sinh viên mới đang chờ duyệt!</strong>
         <span id="pendingBannerDetail"></span>
       </div>
     </div>
     <div class="pending-banner-actions">
-      <button class="btn-primary btn-sm pending-banner-cta" id="btnPendingGoAdmin" type="button">Xem &amp; Duyá»‡t ngay</button>
-      <button class="btn-outline btn-sm pending-banner-close" id="btnPendingDismiss" type="button" aria-label="ÄÃ³ng thÃ´ng bÃ¡o">âœ• ÄÃ³ng</button>
+      <button class="btn-primary btn-sm pending-banner-cta" id="btnPendingGoAdmin" type="button">Xem &amp; Duyệt ngay</button>
+      <button class="btn-outline btn-sm pending-banner-close" id="btnPendingDismiss" type="button" aria-label="Đóng thông báo">✕ Đóng</button>
     </div>
   </div>
 
   <main class="container" id="appRoot">
     <div class="loading-box" id="loadingBox">
       <div class="spinner"></div>
-      <p id="loadingText">Äang kiá»ƒm tra phiÃªn Ä‘Äƒng nháº­p...</p>
+      <p id="loadingText">Đang kiểm tra phiên đăng nhập...</p>
     </div>
 
     <!-- AUTH GATE: LOGIN -->
     <section id="view-auth" class="view hidden">
       <div class="gate-card">
-        <span class="badge-pill">HCMUTE Â· TRIáº¾T Há»ŒC MÃC - LÃŠNIN</span>
-        <h1>ÄÄƒng nháº­p Ä‘á»ƒ vÃ o Ã´n thi</h1>
+        <span class="badge-pill">HCMUTE · TRIẾT HỌC MÁC - LÊNIN</span>
+        <h1>Đăng nhập để vào ôn thi</h1>
         <p class="muted">
-          Há»‡ thá»‘ng chá»‰ dÃ nh cho sinh viÃªn HCMUTE sá»­ dá»¥ng email <code>@student.hcmute.edu.vn</code>. TÃ i khoáº£n má»›i cáº§n Ä‘Æ°á»£c Admin duyá»‡t trÆ°á»›c khi truy cáº­p bá»™ Ä‘á».
+          Hệ thống chỉ dành cho sinh viên HCMUTE sử dụng email <code>@student.hcmute.edu.vn</code>. Tài khoản mới cần được Admin duyệt trước khi truy cập bộ đề.
         </p>
         <div id="authErrorBox" class="gate-alert hidden"></div>
         <button class="btn-primary btn-lg gate-btn" id="btnGoogleLogin" type="button">
-          ÄÄƒng nháº­p vá»›i Google (@student.hcmute.edu.vn)
+          Đăng nhập với Google (@student.hcmute.edu.vn)
         </button>
       </div>
     </section>
@@ -96,24 +96,24 @@
     <!-- AUTH GATE: PENDING APPROVAL -->
     <section id="view-pending" class="view hidden">
       <div class="gate-card">
-        <span class="badge-pill badge-amber">CHá»œ DUYá»†T TÃ€I KHOáº¢N</span>
-        <h1>Äang chá» Admin phÃª duyá»‡t</h1>
+        <span class="badge-pill badge-amber">CHỜ DUYỆT TÀI KHOẢN</span>
+        <h1>Đang chờ Admin phê duyệt</h1>
         <p class="muted" id="pendingUserInfo"></p>
         <p class="muted">
-          Trang sáº½ <strong>tá»± Ä‘á»™ng má»Ÿ khÃ³a</strong> ngay khi Admin báº¥m Duyá»‡t â€” báº¡n khÃ´ng cáº§n táº£i láº¡i trang.
+          Trang sẽ <strong>tự động mở khóa</strong> ngay khi Admin bấm Duyệt — bạn không cần tải lại trang.
         </p>
-        <button class="btn-outline" id="btnPendingLogout" type="button">Äá»•i tÃ i khoáº£n khÃ¡c</button>
+        <button class="btn-outline" id="btnPendingLogout" type="button">Đổi tài khoản khác</button>
       </div>
     </section>
 
     <!-- AUTH GATE: REJECTED / LOCKED -->
     <section id="view-rejected" class="view hidden">
       <div class="gate-card">
-        <span class="badge-pill badge-danger">CHÆ¯A ÄÆ¯á»¢C Cáº¤P QUYá»€N</span>
-        <h1>TÃ i khoáº£n Ä‘Ã£ bá»‹ tá»« chá»‘i hoáº·c khÃ³a</h1>
+        <span class="badge-pill badge-danger">CHƯA ĐƯỢC CẤP QUYỀN</span>
+        <h1>Tài khoản đã bị từ chối hoặc khóa</h1>
         <p class="muted" id="rejectedUserInfo"></p>
-        <p class="muted">LiÃªn há»‡ Admin náº¿u báº¡n cho ráº±ng Ä‘Ã¢y lÃ  nháº§m láº«n.</p>
-        <button class="btn-outline" id="btnRejectedLogout" type="button">ÄÄƒng xuáº¥t</button>
+        <p class="muted">Liên hệ Admin nếu bạn cho rằng đây là nhầm lẫn.</p>
+        <button class="btn-outline" id="btnRejectedLogout" type="button">Đăng xuất</button>
       </div>
     </section>
 
@@ -145,9 +145,9 @@
       </svg>
     </div>
         <div class="hero-main">
-          <h1>Ã”n thi tinh gá»n â€” Chuáº©n giÃ¡o trÃ¬nh 3 ChÆ°Æ¡ng</h1>
+          <h1>Ôn thi tinh gọn — Chuẩn giáo trình 3 Chương</h1>
           <p class="hero-desc">
-            ToÃ n bá»™ cÃ¢u há»i Ä‘Ã£ Ä‘Æ°á»£c sÃ ng lá»c khá»­ trÃ¹ng láº·p, Ä‘á»‘i chiáº¿u tá»«ng trang giÃ¡o trÃ¬nh vÃ  tá»± Ä‘á»™ng Ä‘Ã­nh chÃ­nh Ä‘Ã¡p Ã¡n sai. Chá»n chÆ°Æ¡ng bÃªn dÆ°á»›i Ä‘á»ƒ <strong>Há»c váº¹t lÆ°á»›t nhanh</strong> hoáº·c <strong>Luyá»‡n tráº¯c nghiá»‡m</strong>.
+            Toàn bộ câu hỏi đã được sàng lọc khử trùng lặp, đối chiếu từng trang giáo trình và tự động đính chính đáp án sai. Chọn chương bên dưới để <strong>Học vẹt lướt nhanh</strong> hoặc <strong>Luyện trắc nghiệm</strong>.
           </p>
         </div>
         <div class="hero-stats" id="globalStats"></div>
@@ -157,41 +157,41 @@
 
       <div class="section-head">
         <div class="section-head-left">
-          <h2>Há»c tá»«ng chÆ°Æ¡ng</h2>
-          <div class="tier-toggle" id="homeTierToggle" role="group" aria-label="Lá»c táº§ng cÃ¢u há»i">
-            <button class="tier-btn active" data-tier="core" type="button">Cá»‘t lÃµi (220)</button>
-            <button class="tier-btn" data-tier="all" type="button">Táº¥t cáº£ (595)</button>
+          <h2>Học từng chương</h2>
+          <div class="tier-toggle" id="homeTierToggle" role="group" aria-label="Lọc tầng câu hỏi">
+            <button class="tier-btn active" data-tier="core" type="button">Cốt lõi (220)</button>
+            <button class="tier-btn" data-tier="all" type="button">Tất cả (595)</button>
           </div>
         </div>
-        <button class="btn-ghost btn-sm" id="btnResetProgress" type="button">XÃ³a tiáº¿n Ä‘á»™ há»c</button>
+        <button class="btn-ghost btn-sm" id="btnResetProgress" type="button">Xóa tiến độ học</button>
       </div>
 
       <div class="chapter-grid" id="chapterGrid"></div>
 
       <div class="quick-actions-grid">
         <button class="quick-card quick-danger" data-goto="wrong" type="button">
-          <div class="quick-icon">â†º</div>
+          <div class="quick-icon">↺</div>
           <div class="quick-body">
-            <h3>LÃ m láº¡i cÃ¢u sai (3 chÆ°Æ¡ng)</h3>
-            <p id="homeWrongSummary">ChÆ°a cÃ³ cÃ¢u sai nÃ o.</p>
+            <h3>Làm lại câu sai (3 chương)</h3>
+            <p id="homeWrongSummary">Chưa có câu sai nào.</p>
           </div>
-          <span class="quick-arrow">â†’</span>
+          <span class="quick-arrow">→</span>
         </button>
         <button class="quick-card quick-primary" data-goto="exam" type="button">
-          <div class="quick-icon">â±</div>
+          <div class="quick-icon">⏱</div>
           <div class="quick-body">
-            <h3>Thi thá»­ 50 cÃ¢u (45 phÃºt)</h3>
-            <p>Trá»™n Ä‘á»u cáº£ 3 chÆ°Æ¡ng, báº¥m giá» & cháº¥m Ä‘iá»ƒm chi tiáº¿t</p>
+            <h3>Thi thử 50 câu (45 phút)</h3>
+            <p>Trộn đều cả 3 chương, bấm giờ & chấm điểm chi tiết</p>
           </div>
-          <span class="quick-arrow">â†’</span>
+          <span class="quick-arrow">→</span>
         </button>
         <button class="quick-card quick-accent" data-goto="cheatsheet" type="button">
-          <div class="quick-icon">âš¡</div>
+          <div class="quick-icon">⚡</div>
           <div class="quick-body">
-            <h3>Báº£ng tra nhanh Tá»« khÃ³a & TÃ¡c pháº©m</h3>
-            <p>TÃ¡c giáº£ â€“ TÃ¡c pháº©m â€“ CÃ¢u trÃ­ch & Dáº¥u hiá»‡u nháº­n diá»‡n láº­p trÆ°á»ng</p>
+            <h3>Bảng tra nhanh Từ khóa & Tác phẩm</h3>
+            <p>Tác giả – Tác phẩm – Câu trích & Dấu hiệu nhận diện lập trường</p>
           </div>
-          <span class="quick-arrow">â†’</span>
+          <span class="quick-arrow">→</span>
         </button>
       </div>
     </section>
@@ -200,18 +200,18 @@
     <section id="view-chapter" class="view hidden">
       <div class="chapter-header">
         <div class="chapter-header-top">
-          <button class="btn-ghost btn-sm" id="btnBackHome" type="button">â† Táº¥t cáº£ chÆ°Æ¡ng</button>
+          <button class="btn-ghost btn-sm" id="btnBackHome" type="button">← Tất cả chương</button>
           <div class="chapter-switch-pills" id="chapterSwitchPills"></div>
         </div>
         <div class="chapter-title-row">
           <div>
-            <h1 id="chTitle">ChÆ°Æ¡ng 1</h1>
+            <h1 id="chTitle">Chương 1</h1>
             <p id="chMeta" class="muted"></p>
           </div>
           <div class="chapter-head-actions">
-            <button class="btn-ghost-danger btn-sm" id="btnChapterReset" type="button">â†º Reset tiáº¿n Ä‘á»™</button>
+            <button class="btn-ghost-danger btn-sm" id="btnChapterReset" type="button">↺ Reset tiến độ</button>
             <button class="btn-danger-outline btn-sm" id="btnChapterWrong" type="button">
-              LÃ m láº¡i cÃ¢u sai chÆ°Æ¡ng nÃ y (<span id="chWrongCount">0</span>)
+              Làm lại câu sai chương này (<span id="chWrongCount">0</span>)
             </button>
           </div>
         </div>
@@ -224,21 +224,21 @@
       <!-- Mode + Scope Toolbar -->
       <div class="toolbar-card">
         <div class="mode-tabs" role="tablist">
-          <button class="mode-tab active" data-mode="cram" type="button">âš¡ Há»c váº¹t (LÆ°á»›t nhanh)</button>
-          <button class="mode-tab" data-mode="quiz" type="button">âœï¸ Luyá»‡n tráº¯c nghiá»‡m</button>
+          <button class="mode-tab active" data-mode="cram" type="button">⚡ Học vẹt (Lướt nhanh)</button>
+          <button class="mode-tab" data-mode="quiz" type="button">✍️ Luyện trắc nghiệm</button>
         </div>
 
-        <div id="focusChapterPicker" class="scope-picker hidden" role="group" aria-label="Chá»n chÆ°Æ¡ng trong Bá»™ 100 cÃ¢u tá»§"></div>
+        <div id="focusChapterPicker" class="scope-picker hidden" role="group" aria-label="Chọn chương trong Bộ 100 câu tủ"></div>
 
         <div class="scope-row">
           <div class="scope-tabs">
-            <button class="scope-btn active" data-scope="all" type="button">ToÃ n bá»™ chÆ°Æ¡ng</button>
-            <button class="scope-btn" data-scope="stage" type="button">Cháº·ng 30 cÃ¢u</button>
-            <button class="scope-btn" data-scope="topic" type="button">Theo má»¥c kiáº¿n thá»©c</button>
+            <button class="scope-btn active" data-scope="all" type="button">Toàn bộ chương</button>
+            <button class="scope-btn" data-scope="stage" type="button">Chặng 30 câu</button>
+            <button class="scope-btn" data-scope="topic" type="button">Theo mục kiến thức</button>
           </div>
-          <div class="tier-toggle" id="chapterTierToggle" role="group" aria-label="Lá»c táº§ng cÃ¢u há»i">
-            <button class="tier-btn active" data-tier="core" type="button">Cá»‘t lÃµi</button>
-            <button class="tier-btn" data-tier="all" type="button">Táº¥t cáº£</button>
+          <div class="tier-toggle" id="chapterTierToggle" role="group" aria-label="Lọc tầng câu hỏi">
+            <button class="tier-btn active" data-tier="core" type="button">Cốt lõi</button>
+            <button class="tier-btn" data-tier="all" type="button">Tất cả</button>
           </div>
         </div>
 
@@ -248,17 +248,17 @@
       <!-- CRAM MODE CONTAINER -->
       <div id="cramArea" class="study-area">
         <div class="subbar">
-          <input type="search" id="cramSearch" class="search-input" placeholder="TÃ¬m nhanh cÃ¢u há»i, Ä‘Ã¡p Ã¡n, tá»« khÃ³a..." />
+          <input type="search" id="cramSearch" class="search-input" placeholder="Tìm nhanh câu hỏi, đáp án, từ khóa..." />
           <div class="subbar-actions">
             <label class="toggle-chip">
               <input type="checkbox" id="cramOnlyCorrected" />
-              <span>Chá»‰ cÃ¢u Ä‘Ã£ Ä‘Ã­nh chÃ­nh</span>
+              <span>Chỉ câu đã đính chính</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="cramHideMemorized" />
-              <span>áº¨n cÃ¢u Ä‘Ã£ thuá»™c</span>
+              <span>Ẩn câu đã thuộc</span>
             </label>
-            <button class="btn-outline btn-sm" id="btnToggleFlashcard" type="button">Cháº¿ Ä‘á»™ Tháº» láº­t</button>
+            <button class="btn-outline btn-sm" id="btnToggleFlashcard" type="button">Chế độ Thẻ lật</button>
           </div>
         </div>
         <div id="cramCountInfo" class="count-info"></div>
@@ -272,17 +272,17 @@
           <div class="subbar-actions">
             <label class="toggle-chip">
               <input type="checkbox" id="optShuffleQ" />
-              <span>Trá»™n thá»© tá»± cÃ¢u</span>
+              <span>Trộn thứ tự câu</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="optShuffleOpts" checked />
-              <span>Äáº£o Ä‘Ã¡p Ã¡n thÃ´ng minh</span>
+              <span>Đảo đáp án thông minh</span>
             </label>
           </div>
           <div class="subbar-actions">
-            <span class="streak-badge hidden" id="quizStreakBadge">ðŸ”¥ x0</span>
-            <span class="quiz-score-badge" id="quizScoreBadge">0/0 Ä‘Ãºng</span>
-            <button class="btn-outline btn-sm" id="btnRestartQuiz" type="button">LÃ m láº¡i lÆ°á»£t nÃ y</button>
+            <span class="streak-badge hidden" id="quizStreakBadge">🔥 x0</span>
+            <span class="quiz-score-badge" id="quizScoreBadge">0/0 đúng</span>
+            <button class="btn-outline btn-sm" id="btnRestartQuiz" type="button">Làm lại lượt này</button>
           </div>
         </div>
         <div id="quizContainer"></div>
@@ -293,12 +293,12 @@
     <section id="view-wrong" class="view hidden">
       <div class="page-head">
         <div>
-          <h1>LÃ m láº¡i cÃ¢u sai (Tá»•ng há»£p 3 chÆ°Æ¡ng)</h1>
-          <p class="muted">Má»i cÃ¢u tráº£ lá»i sai Ä‘Æ°á»£c tá»± Ä‘á»™ng lÆ°u vÃ o trÃ¬nh duyá»‡t. LÃ m Ä‘Ãºng cÃ¢u nÃ o sáº½ tá»± Ä‘á»™ng gá»¡ khá»i danh sÃ¡ch sai.</p>
+          <h1>Làm lại câu sai (Tổng hợp 3 chương)</h1>
+          <p class="muted">Mọi câu trả lời sai được tự động lưu vào trình duyệt. Làm đúng câu nào sẽ tự động gỡ khỏi danh sách sai.</p>
         </div>
         <div class="head-actions">
-          <button class="btn-outline btn-sm" id="btnWrongModeToggle" type="button">âš¡ Xem dáº¡ng Há»c váº¹t</button>
-          <button class="btn-ghost btn-sm" id="btnClearWrong" type="button">XÃ³a danh sÃ¡ch sai</button>
+          <button class="btn-outline btn-sm" id="btnWrongModeToggle" type="button">⚡ Xem dạng Học vẹt</button>
+          <button class="btn-ghost btn-sm" id="btnClearWrong" type="button">Xóa danh sách sai</button>
         </div>
       </div>
       <div id="wrongContent"></div>
@@ -308,19 +308,19 @@
     <section id="view-exam" class="view hidden">
       <div id="examLobby" class="exam-lobby">
         <div class="exam-hero-card">
-          <span class="badge-pill">MÃ” PHá»ŽNG PHÃ’NG THI</span>
-          <h1>Thi thá»­ 50 cÃ¢u â€” 45 phÃºt</h1>
-          <p class="muted">Äá» thi chá»n ngáº«u nhiÃªn 50 cÃ¢u phÃ¢n bá»• Ä‘á»u cáº£ 3 chÆ°Æ¡ng (ChÆ°Æ¡ng 1: 10 cÃ¢u, ChÆ°Æ¡ng 2: 26 cÃ¢u, ChÆ°Æ¡ng 3: 14 cÃ¢u â€” Ä‘Ãºng tá»· trá»ng kiáº¿n thá»©c giÃ¡o trÃ¬nh), Ä‘áº£o Ä‘Ã¡p Ã¡n thÃ´ng minh, cháº¥m Ä‘iá»ƒm thang 10 vÃ  tá»± Ä‘á»™ng lÆ°u cÃ¡c cÃ¢u lÃ m sai.</p>
+          <span class="badge-pill">MÔ PHỎNG PHÒNG THI</span>
+          <h1>Thi thử 50 câu — 45 phút</h1>
+          <p class="muted">Đề thi chọn ngẫu nhiên 50 câu phân bổ đều cả 3 chương (Chương 1: 10 câu, Chương 2: 26 câu, Chương 3: 14 câu — đúng tỷ trọng kiến thức giáo trình), đảo đáp án thông minh, chấm điểm thang 10 và tự động lưu các câu làm sai.</p>
           <div class="exam-specs">
-            <div><strong>50</strong><span>CÃ¢u há»i</span></div>
-            <div><strong>45:00</strong><span>Thá»i gian</span></div>
-            <div><strong>Thang 10</strong><span>0.2Ä‘ / cÃ¢u</span></div>
+            <div><strong>50</strong><span>Câu hỏi</span></div>
+            <div><strong>45:00</strong><span>Thời gian</span></div>
+            <div><strong>Thang 10</strong><span>0.2đ / câu</span></div>
           </div>
-          <div class="exam-source-row" id="examSourceToggle" role="group" aria-label="Nguá»“n Ä‘á» thi thá»­">
-            <button class="tier-btn active" data-exam-src="core_focus" type="button">Cá»‘t lÃµi + Tá»§ (320 cÃ¢u)</button>
-            <button class="tier-btn" data-exam-src="all" type="button">ToÃ n bá»™ kho (595 cÃ¢u)</button>
+          <div class="exam-source-row" id="examSourceToggle" role="group" aria-label="Nguồn đề thi thử">
+            <button class="tier-btn active" data-exam-src="core_focus" type="button">Cốt lõi + Tủ (320 câu)</button>
+            <button class="tier-btn" data-exam-src="all" type="button">Toàn bộ kho (595 câu)</button>
           </div>
-          <button class="btn-primary btn-lg" id="btnStartExam" type="button">Báº¯t Ä‘áº§u lÃ m bÃ i ngay</button>
+          <button class="btn-primary btn-lg" id="btnStartExam" type="button">Bắt đầu làm bài ngay</button>
         </div>
         <div id="examHistoryBox" class="exam-history"></div>
       </div>
@@ -328,18 +328,18 @@
       <div id="examRunning" class="hidden">
         <div class="exam-sticky-bar">
           <div class="exam-timer" id="examTimer">45:00</div>
-          <div class="exam-progress-text" id="examAnsweredText">ÄÃ£ lÃ m: 0 / 50</div>
-          <button class="btn-primary btn-sm" id="btnSubmitExam" type="button">Ná»™p bÃ i</button>
+          <div class="exam-progress-text" id="examAnsweredText">Đã làm: 0 / 50</div>
+          <button class="btn-primary btn-sm" id="btnSubmitExam" type="button">Nộp bài</button>
         </div>
         <div class="exam-layout">
           <div class="exam-main" id="examQuestionBox"></div>
           <aside class="exam-sidebar">
-            <h4>Danh sÃ¡ch 50 cÃ¢u</h4>
+            <h4>Danh sách 50 câu</h4>
             <div class="exam-nav-grid" id="examNavGrid"></div>
             <div class="exam-legend">
-              <span><i class="dot dot-done"></i>ÄÃ£ chá»n</span>
-              <span><i class="dot dot-cur"></i>Äang xem</span>
-              <span><i class="dot dot-flag"></i>Gáº¯n cá»</span>
+              <span><i class="dot dot-done"></i>Đã chọn</span>
+              <span><i class="dot dot-cur"></i>Đang xem</span>
+              <span><i class="dot dot-flag"></i>Gắn cờ</span>
             </div>
           </aside>
         </div>
@@ -351,25 +351,25 @@
     <!-- VIEW 5: CHEAT SHEET -->
     <section id="view-cheatsheet" class="view hidden">
       <div id="cheatResumeBanner" class="resume-banner hidden"></div>
-      <div class="cheat-mode-switch" role="tablist" aria-label="Cháº¿ Ä‘á»™ Tra nhanh">
-        <button class="cheat-mode-btn active" data-cheat-mode="lookup" type="button">ðŸ”Ž Báº£ng tra tá»« khÃ³a</button>
-        <button class="cheat-mode-btn" data-cheat-mode="summary" type="button">ðŸ“š TÃ³m táº¯t 3 chÆ°Æ¡ng</button>
+      <div class="cheat-mode-switch" role="tablist" aria-label="Chế độ Tra nhanh">
+        <button class="cheat-mode-btn active" data-cheat-mode="lookup" type="button">🔎 Bảng tra từ khóa</button>
+        <button class="cheat-mode-btn" data-cheat-mode="summary" type="button">📚 Tóm tắt 3 chương</button>
       </div>
 
       <div id="cheatLookupPane">
         <div class="page-head">
           <div>
-            <h1>Báº£ng tra nhanh Tá»« khÃ³a & TÃ¡c pháº©m</h1>
-            <p class="muted">TÃ³m táº¯t cá»‘t lÃµi chuáº©n giÃ¡o trÃ¬nh Ä‘á»ƒ lÆ°á»›t nhanh 10 phÃºt trÆ°á»›c giá» vÃ o phÃ²ng thi.</p>
+            <h1>Bảng tra nhanh Từ khóa & Tác phẩm</h1>
+            <p class="muted">Tóm tắt cốt lõi chuẩn giáo trình để lướt nhanh 10 phút trước giờ vào phòng thi.</p>
           </div>
-          <input type="search" id="cheatSearch" class="search-input" placeholder="Lá»c nhanh tÃ¡c giáº£, tÃ¡c pháº©m, láº­p trÆ°á»ng..." />
+          <input type="search" id="cheatSearch" class="search-input" placeholder="Lọc nhanh tác giả, tác phẩm, lập trường..." />
         </div>
 
         <div class="cheat-tabs">
-          <button class="cheat-tab active" data-tab="stances" type="button">Nháº­n diá»‡n láº­p trÆ°á»ng</button>
-          <button class="cheat-tab" data-tab="works" type="button">TÃ¡c giáº£ â€“ TÃ¡c pháº©m â€“ CÃ¢u trÃ­ch</button>
-          <button class="cheat-tab" data-tab="formulas" type="button">Cáº¥u trÃºc & Quy luáº­t cá»‘t lÃµi</button>
-          <button class="cheat-tab" data-tab="corrected" type="button">12 cÃ¢u PDF gá»‘c sai (ÄÃ£ sá»­a)</button>
+          <button class="cheat-tab active" data-tab="stances" type="button">Nhận diện lập trường</button>
+          <button class="cheat-tab" data-tab="works" type="button">Tác giả – Tác phẩm – Câu trích</button>
+          <button class="cheat-tab" data-tab="formulas" type="button">Cấu trúc & Quy luật cốt lõi</button>
+          <button class="cheat-tab" data-tab="corrected" type="button">12 câu PDF gốc sai (Đã sửa)</button>
         </div>
 
         <div id="cheatBody" class="cheat-body"></div>
@@ -378,19 +378,19 @@
       <div id="cheatSummaryPane" class="hidden">
         <div class="page-head">
           <div>
-            <h1>TÃ³m táº¯t kiáº¿n thá»©c 3 ChÆ°Æ¡ng</h1>
-            <p class="muted">Äá»‹nh nghÄ©a ngáº¯n, quan há»‡ biá»‡n chá»©ng &amp; Ã½ nghÄ©a phÆ°Æ¡ng phÃ¡p luáº­n chuáº©n giÃ¡o trÃ¬nh.</p>
+            <h1>Tóm tắt kiến thức 3 Chương</h1>
+            <p class="muted">Định nghĩa ngắn, quan hệ biện chứng &amp; ý nghĩa phương pháp luận chuẩn giáo trình.</p>
           </div>
-          <input type="search" id="summarySearch" class="search-input" placeholder="TÃ¬m nhanh: nhÃ¢n quáº£, lÆ°á»£ng cháº¥t, LLSX..." />
+          <input type="search" id="summarySearch" class="search-input" placeholder="Tìm nhanh: nhân quả, lượng chất, LLSX..." />
         </div>
 
         <div class="sum-toolbar">
-          <div class="sum-chapter-pills" id="summaryChapterPills" role="group" aria-label="Chá»n chÆ°Æ¡ng tÃ³m táº¯t">
-            <button class="ch-pill active" data-sum-ch="1" type="button">ChÆ°Æ¡ng 1</button>
-            <button class="ch-pill" data-sum-ch="2" type="button">ChÆ°Æ¡ng 2</button>
-            <button class="ch-pill" data-sum-ch="3" type="button">ChÆ°Æ¡ng 3</button>
+          <div class="sum-chapter-pills" id="summaryChapterPills" role="group" aria-label="Chọn chương tóm tắt">
+            <button class="ch-pill active" data-sum-ch="1" type="button">Chương 1</button>
+            <button class="ch-pill" data-sum-ch="2" type="button">Chương 2</button>
+            <button class="ch-pill" data-sum-ch="3" type="button">Chương 3</button>
           </div>
-          <button class="btn-outline btn-sm" id="btnSummaryToggleAll" type="button">Má»Ÿ táº¥t cáº£</button>
+          <button class="btn-outline btn-sm" id="btnSummaryToggleAll" type="button">Mở tất cả</button>
         </div>
 
         <div id="summaryMetaInfo" class="count-info"></div>
@@ -402,12 +402,12 @@
     <section id="view-admin" class="view hidden">
       <div class="page-head">
         <div>
-          <h1>Báº£ng quáº£n trá»‹ &amp; Theo dÃµi há»c táº­p</h1>
-          <p class="muted">Duyá»‡t tÃ i khoáº£n sinh viÃªn HCMUTE theo thá»i gian thá»±c vÃ  Ä‘á»“ng bá»™ bá»™ Ä‘á» lÃªn Firestore.</p>
+          <h1>Bảng quản trị &amp; Theo dõi học tập</h1>
+          <p class="muted">Duyệt tài khoản sinh viên HCMUTE theo thời gian thực và đồng bộ bộ đề lên Firestore.</p>
         </div>
         <div class="head-actions">
-          <button class="btn-outline btn-sm" id="btnToggleAdminSound" type="button">ðŸ”Š Tiáº¿ng chuÃ´ng: Báº­t</button>
-          <button class="btn-outline btn-sm" id="btnEnableNotif" type="button">ðŸ”” Báº­t thÃ´ng bÃ¡o</button>
+          <button class="btn-outline btn-sm" id="btnToggleAdminSound" type="button">🔊 Tiếng chuông: Bật</button>
+          <button class="btn-outline btn-sm" id="btnEnableNotif" type="button">🔔 Bật thông báo</button>
         </div>
       </div>
 
@@ -415,23 +415,23 @@
 
       <div class="admin-sync-card">
         <div>
-          <strong>Äá»“ng bá»™ Ä‘á» lÃªn Firestore</strong>
-          <p class="muted" id="adminSyncStatus">Chá»n cáº£ 2 file <code>questions.json</code> vÃ  <code>focus_100.json</code> trÃªn mÃ¡y Ä‘á»ƒ náº¡p lÃªn Firestore.</p>
+          <strong>Đồng bộ đề lên Firestore</strong>
+          <p class="muted" id="adminSyncStatus">Chọn cả 2 file <code>questions.json</code> và <code>focus_100.json</code> trên máy để nạp lên Firestore.</p>
         </div>
         <div class="admin-sync-actions">
           <input type="file" id="adminDatasetFiles" accept=".json,application/json" multiple class="hidden" />
-          <button class="btn-primary btn-sm" id="btnPickDatasets" type="button">Chá»n file JSON &amp; Upload</button>
+          <button class="btn-primary btn-sm" id="btnPickDatasets" type="button">Chọn file JSON &amp; Upload</button>
         </div>
       </div>
 
       <div class="toolbar-card admin-toolbar">
-        <input type="search" id="adminSearch" class="search-input" placeholder="TÃ¬m theo tÃªn, MSSV hoáº·c email..." />
-        <div class="admin-filter-tabs" id="adminFilterTabs" role="group" aria-label="Lá»c tÃ i khoáº£n">
-          <button class="tier-btn active" data-admin-filter="all" type="button">Táº¥t cáº£</button>
-          <button class="tier-btn" data-admin-filter="online" type="button">Äang há»c</button>
-          <button class="tier-btn" data-admin-filter="pending" type="button">Chá» duyá»‡t</button>
-          <button class="tier-btn" data-admin-filter="approved" type="button">ÄÃ£ duyá»‡t</button>
-          <button class="tier-btn" data-admin-filter="rejected" type="button">ÄÃ£ khÃ³a</button>
+        <input type="search" id="adminSearch" class="search-input" placeholder="Tìm theo tên, MSSV hoặc email..." />
+        <div class="admin-filter-tabs" id="adminFilterTabs" role="group" aria-label="Lọc tài khoản">
+          <button class="tier-btn active" data-admin-filter="all" type="button">Tất cả</button>
+          <button class="tier-btn" data-admin-filter="online" type="button">Đang học</button>
+          <button class="tier-btn" data-admin-filter="pending" type="button">Chờ duyệt</button>
+          <button class="tier-btn" data-admin-filter="approved" type="button">Đã duyệt</button>
+          <button class="tier-btn" data-admin-filter="rejected" type="button">Đã khóa</button>
         </div>
       </div>
 
@@ -441,38 +441,38 @@
     <section id="view-leaderboard" class="view hidden">
       <div class="page-head">
         <div>
-          <h1>Báº£ng xáº¿p háº¡ng (Top 10)</h1>
-          <p class="muted" id="lbUpdated">Chá»‰ tÃ­nh lÆ°á»£t thi thá»­ 50 cÃ¢u Ä‘áº¡t tá»« 40/50 cÃ¢u Ä‘Ãºng.</p>
+          <h1>Bảng xếp hạng (Top 10)</h1>
+          <p class="muted" id="lbUpdated">Chỉ tính lượt thi thử 50 câu đạt từ 40/50 câu đúng.</p>
         </div>
         <div class="head-actions">
-          <button class="btn-outline btn-sm" id="btnLbRefresh" type="button">â†» LÃ m má»›i</button>
+          <button class="btn-outline btn-sm" id="btnLbRefresh" type="button">↻ Làm mới</button>
         </div>
       </div>
       <div class="lb-self" id="lbSelf"></div>
       <div class="lb-grid">
-        <div class="lb-card"><h3>ðŸ”¥ Top 10 sá»‘ láº§n thi</h3><div id="lbExamCount"></div></div>
-        <div class="lb-card"><h3>ðŸ† Top 10 Ä‘iá»ƒm TB (10 láº§n gáº§n nháº¥t)</h3><div id="lbAvg"></div><p class="muted lb-note-s">Cáº§n â‰¥ 3 lÆ°á»£t há»£p lá»‡ Ä‘á»ƒ xáº¿p háº¡ng chÃ­nh thá»©c.</p></div>
+        <div class="lb-card"><h3>🔥 Top 10 số lần thi</h3><div id="lbExamCount"></div></div>
+        <div class="lb-card"><h3>🏆 Top 10 điểm TB (10 lần gần nhất)</h3><div id="lbAvg"></div><p class="muted lb-note-s">Cần ≥ 3 lượt hợp lệ để xếp hạng chính thức.</p></div>
       </div>
     </section>
 
-    <div class="lb-note">Web há»— trá»£ Ã´n táº­p bÃ¡m sÃ¡t chÆ°Æ¡ng trÃ¬nh â€” khÃ´ng cháº¯c 100% Ä‘iá»ƒm cao, nhÆ°ng lÃ m Ä‘á»u vÃ  rÃ  ká»¹ cÃ¢u sai thÃ¬ cháº¯c cháº¯n sáº½ tá»± tin qua mÃ´n.</div>
+    <div class="lb-note">Web hỗ trợ ôn tập bám sát chương trình — không chắc 100% điểm cao, nhưng làm đều và rà kỹ câu sai thì chắc chắn sẽ tự tin qua môn.</div>
   </main>
 
   <footer class="site-footer">
-    Created by 26143040 and Gemini Â· Má»i tháº¯c máº¯c xin liÃªn há»‡ <a href="tel:0356062838">0356062838</a>
+    Created by 26143040 and Gemini · Mọi thắc mắc xin liên hệ <a href="tel:0356062838">0356062838</a>
   </footer>
 
   <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-card">
-      <h3 id="resetModalTitle">Äáº·t láº¡i tiáº¿n Ä‘á»™ thÃ nh tháº¡o?</h3>
+      <h3 id="resetModalTitle">Đặt lại tiến độ thành thạo?</h3>
       <p id="resetModalDesc" class="muted"></p>
       <label class="toggle-chip modal-all-opt">
         <input type="checkbox" id="resetAllChaptersCheck" />
-        <span>Reset toÃ n bá»™ má»i chÆ°Æ¡ng (xÃ³a sáº¡ch Ä‘á»ƒ há»c láº¡i tá»« Ä‘áº§u)</span>
+        <span>Reset toàn bộ mọi chương (xóa sạch để học lại từ đầu)</span>
       </label>
       <div class="modal-actions">
-        <button class="btn-outline btn-sm" id="btnResetCancel" type="button">Há»§y</button>
-        <button class="btn-danger btn-sm" id="btnResetConfirm" type="button">XÃ³a tiáº¿n Ä‘á»™</button>
+        <button class="btn-outline btn-sm" id="btnResetCancel" type="button">Hủy</button>
+        <button class="btn-danger btn-sm" id="btnResetConfirm" type="button">Xóa tiến độ</button>
       </div>
     </div>
   </div>
@@ -480,15 +480,15 @@
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav hidden" id="mobileNav" aria-label="Äiá»u hÆ°á»›ng di Ä‘á»™ng">
-    <button class="mnav-btn active" data-view="home" type="button"><span>ðŸ“š</span><small>ChÆ°Æ¡ng</small></button>
-    <button class="mnav-btn" data-view="wrong" type="button"><span>â†º</span><small>CÃ¢u sai (<b id="mWrongCount">0</b>)</small></button>
-    <button class="mnav-btn" data-view="exam" type="button"><span>â±</span><small>Thi thá»­</small></button>
-    <button class="mnav-btn" data-view="cheatsheet" type="button"><span>âš¡</span><small>Tra nhanh</small></button>
-    <button class="mnav-btn" data-view="leaderboard" type="button"><span>ðŸ†</span><small>Xáº¿p háº¡ng</small></button>
-    <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>ðŸ›¡ï¸</span><small>Quáº£n trá»‹ (<b id="mPendingCount">0</b>)</small></button>
+  <nav class="mobile-nav hidden" id="mobileNav" aria-label="Điều hướng di động">
+    <button class="mnav-btn active" data-view="home" type="button"><span>📚</span><small>Chương</small></button>
+    <button class="mnav-btn" data-view="wrong" type="button"><span>↺</span><small>Câu sai (<b id="mWrongCount">0</b>)</small></button>
+    <button class="mnav-btn" data-view="exam" type="button"><span>⏱</span><small>Thi thử</small></button>
+    <button class="mnav-btn" data-view="cheatsheet" type="button"><span>⚡</span><small>Tra nhanh</small></button>
+    <button class="mnav-btn" data-view="leaderboard" type="button"><span>🏆</span><small>Xếp hạng</small></button>
+    <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261230-1"></script>
+  <script type="module" src="./app.js?v=20261230-2"></script>
 </body>
 </html>
