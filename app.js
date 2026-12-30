@@ -452,17 +452,34 @@ function explainText(q, opts) {
   return e ? mapLetters(e, opts) : '';
 }
 
-// Dòng "Vì sao đáp án X sai" cho từng phương án sai đã chọn (chữ cái = chữ đang hiển thị).
+// Câu hỏi kiểu "chỉ ra ý sai / ngoại trừ / thiếu": đáp án cần tìm là ý KHÔNG đúng, các phương án còn lại mới đúng giáo trình.
+const NEGATION_RE = /(^|[^\p{L}])(sai|trừ|thiếu|không phải|không đúng|ngoại trừ)(?![\p{L}])/iu;
+function isNegationQuestion(q) {
+  return NEGATION_RE.test(q.question.replace(/đúng\s*(hay|hoặc)?\s*sai/gi, ''));
+}
+
+// Khối giải thích khi chọn sai (chữ cái = chữ đang hiển thị):
+// dòng 1 "Ý đúng theo giáo trình", rồi mỗi phương án sai đã chọn một dòng "Vì sao đáp án X sai".
 function wrongWhyHtml(q, opts, chosen) {
   const disp = L => String.fromCharCode(65 + opts.findIndex(o => o.origLetter === L));
   const textOf = L => opts.find(o => o.origLetter === L).text;
-  const rights = q.answer.map(a => `${disp(a)} (${textOf(a)})`).join(', ');
-  return opts.filter(o => chosen.includes(o.origLetter) && !q.answer.includes(o.origLetter)).map(o => {
-    const why = EXPLAIN_DETAIL[q.id] && EXPLAIN_DETAIL[q.id].w && EXPLAIN_DETAIL[q.id].w[o.origLetter];
+  const neg = isNegationQuestion(q);
+  const keys = q.answer.map(a => `${disp(a)} (${textOf(a)})`).join('; ');
+  const quote = q.curriculumQuote || q.textbookRef || q.evidence || q.chapterNote;
+  const where = [q.chapter ? `Chương ${q.chapter}` : '', q.topicId || ''].filter(Boolean).join(' · ');
+  // Số trang chỉ lấy từ q.page có sẵn trong dữ liệu, không tự suy ra.
+  const ref = `${where}${q.page ? ` (${q.page})` : ''}`;
+  const line1 = quote ? `${ref ? ref + ' — ' : ''}${quote}`
+    : `${ref ? ref + ' — ' : ''}${neg ? `Đề hỏi ý sai/ngoại trừ nên đáp án cần tìm là ${keys}; các phương án còn lại mới là ý đúng theo giáo trình` : `Ý đúng: ${keys}`}`;
+  const detail = EXPLAIN_DETAIL[q.id] || {};
+  const lines = opts.filter(o => chosen.includes(o.origLetter) && !q.answer.includes(o.origLetter)).map(o => {
+    const why = (q.wrongExplanations && q.wrongExplanations[o.origLetter]) || (detail.w && detail.w[o.origLetter]);
     const body = why ? mapLetters(why, opts)
-      : `phương án “${o.text}” không khớp với nội dung giáo trình${q.page ? ` (${q.page})` : ''}; đáp án đúng là ${rights}. Hãy đối chiếu từng ý với khái niệm/trường phái/vai trò mà đề đang hỏi.`;
+      : neg ? `“${o.text}” là ý đúng theo giáo trình nên không phải đáp án cần tìm (đề hỏi ý sai/ngoại trừ).`
+      : `“${o.text}” lệch so với ý đúng ở trên (sai khái niệm, đảo chiều quan hệ hoặc nhầm trường phái); đối chiếu lại với ${keys}.`;
     return `<div style="margin-top:6px"><strong>Vì sao đáp án ${disp(o.origLetter)} sai:</strong> ${esc(body)}</div>`;
   }).join('');
+  return `<div style="margin-top:6px"><strong>Ý đúng theo giáo trình:</strong> ${esc(mapLetters(line1, opts))}</div>${lines}`;
 }
 
 function shuffleArray(arr) {
@@ -1622,8 +1639,8 @@ function renderQuizCard(container, onFinishCustom = null, quiz = state.quiz) {
       ${prev ? `
         <div class="feedback-box ${prev.isCorrect ? 'ok' : 'err'}">
           <strong>${prev.isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng — Đã lưu vào danh sách Câu sai.'}</strong>
-          ${explainText(q, prev.opts) ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(explainText(q, prev.opts))}</div>` : ''}
           ${prev.isCorrect ? '' : wrongWhyHtml(q, prev.opts, prev.chosen)}
+          ${explainText(q, prev.opts) ? `<div style="margin-top:6px"><em>Giải thích:</em> ${esc(explainText(q, prev.opts))}</div>` : ''}
           ${q.note ? `<div style="margin-top:6px"><em>Ghi chú:</em> ${esc(q.note)}</div>` : ''}
           <div class="kw-row" style="margin-top:8px">
             ${(q.keywords || []).map(k => `<span class="kw-pill">🔑 ${esc(k)}</span>`).join('')}
