@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261230-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261230-4" />
 </head>
 <body>
   <div class="aurora-bg" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -54,6 +54,10 @@
 
       <div class="topbar-right">
         <button class="theme-toggle" id="btnThemeToggle" type="button" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển Sáng / Tối">🌙</button>
+        <div class="trial-bar hidden" id="trialBar">
+          <span class="trial-timer" id="trialTimer"></span>
+          <button class="btn-primary btn-sm" id="btnTrialLogin" type="button">Đăng nhập</button>
+        </div>
         <div class="user-bar hidden" id="userBar">
           <span class="user-chip" id="userChip"></span>
           <button class="btn-ghost btn-sm" id="btnLogout" type="button">Đăng xuất</button>
@@ -94,6 +98,7 @@
         <button class="btn-primary btn-lg gate-btn" id="btnGoogleLogin" type="button">
           Đăng nhập với Google (@student.hcmute.edu.vn)
         </button>
+        <button class="btn-outline btn-lg gate-btn" id="btnStartTrial" type="button">Học thử 5 phút (không cần đăng nhập)</button>
       </div>
     </section>
 
@@ -466,6 +471,16 @@
     Created by 26143040 and Gemini · Mọi thắc mắc xin liên hệ <a href="tel:0356062838">0356062838</a>
   </footer>
 
+  <div id="trialEndModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trialEndTitle">
+    <div class="modal-card">
+      <h3 id="trialEndTitle">Hết thời gian học thử</h3>
+      <p>Bạn đã hết học thử. Nếu muốn tiếp tục quá trình và có nhu cầu, chỉ với 5k VNĐ sử dụng trọn đời — liên hệ 0356062838 (Zalo).</p>
+      <div class="modal-actions" style="margin-top:16px;flex-wrap:wrap">
+        <button class="btn-outline" id="btnTrialReview" type="button">Xem lại ghi chú</button>
+        <button class="btn-primary" id="btnTrialEndLogin" type="button">Đăng nhập Google (tài khoản đã được duyệt)</button>
+      </div>
+    </div>
+  </div>
   <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal-card">
       <h3 id="resetModalTitle">Đặt lại tiến độ thành thạo?</h3>
@@ -493,6 +508,6 @@
     <button class="mnav-btn hidden" id="mNavAdminBtn" data-view="admin" type="button"><span>🛡️</span><small>Quản trị (<b id="mPendingCount">0</b>)</small></button>
   </nav>
 
-  <script type="module" src="./app.js?v=20261230-3"></script>
+  <script type="module" src="./app.js?v=20261230-4"></script>
 </body>
 </html>

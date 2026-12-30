@@ -67,6 +67,8 @@ const ACTIVE_SESSION_KEY = 'triethoc_active_quiz_session_v1';
 const DATASETS_CACHE_KEY = 'triethoc_datasets_cache_v1';
 const THEME_KEY = 'triethoc_theme_v1';
 const ADMIN_SOUND_KEY = 'triethoc_admin_sound_v1';
+const TRIAL_KEY = 'trialStartedAt';
+const TRIAL_SECONDS = 300;
 const BASE_TITLE = document.title;
 
 function applyTheme(theme) {
@@ -232,6 +234,8 @@ const state = {
   user: null,
   userProfile: null,
   isAdmin: false,
+  trial: false,
+  trialTimerId: null,
   datasetsLoaded: false,
   datasetsChecked: false,
   datasetsLoading: false,
@@ -279,7 +283,8 @@ function loadProgress() {
 
 function saveProgress() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    // Trial guests never write progress: keeps existing users' localStorage untouched.
+    if (!state.trial) localStorage.setItem(STORAGE_KEY, JSON.stringify({
       correctIds: [...state.progress.correctIds],
       wrongIds: [...state.progress.wrongIds],
       memorizedIds: [...state.progress.memorizedIds],
@@ -698,7 +703,9 @@ function hasInProgressChapterSession(ch) {
 }
 
 function switchView(view) {
-  if (!state.userProfile || (state.userProfile.status !== 'approved' && !state.isAdmin)) return;
+  if (!state.trial && (!state.userProfile || (state.userProfile.status !== 'approved' && !state.isAdmin))) return;
+  if (state.trial && view === 'leaderboard') view = 'home';
+  if (isTrialExpired() && view !== 'cheatsheet') { showTrialEnd(); return; }
   if (view === 'admin' && !state.isAdmin) view = 'home';
   if (view !== 'admin' && !state.datasetsLoaded) {
     if (state.isAdmin) view = 'admin';
@@ -2357,6 +2364,13 @@ function bindEvents() {
     applyTheme(next);
   });
   document.getElementById('btnGoogleLogin').addEventListener('click', handleGoogleLogin);
+  document.getElementById('btnTrialLogin').addEventListener('click', handleGoogleLogin);
+  document.getElementById('btnTrialEndLogin').addEventListener('click', handleGoogleLogin);
+  document.getElementById('btnStartTrial').addEventListener('click', startTrial);
+  document.getElementById('btnTrialReview').addEventListener('click', () => {
+    document.getElementById('trialEndModal').classList.add('hidden');
+    switchView('cheatsheet');
+  });
   document.getElementById('btnLogout').addEventListener('click', handleLogout);
   document.getElementById('btnPendingLogout').addEventListener('click', handleLogout);
   document.getElementById('btnRejectedLogout').addEventListener('click', handleLogout);
@@ -2446,6 +2460,7 @@ async function handleGoogleLogin() {
   } catch (err) {
     if (err?.code !== 'auth/popup-closed-by-user') {
       showAuthError(`Đăng nhập thất bại: ${err.message}`);
+      if (state.trial) showToast(`Đăng nhập thất bại: ${err.message}`);
     }
   }
 }
@@ -2624,26 +2639,7 @@ async function loadDatasetsFromFirestore(force = false) {
       if (metaVersion !== null) writeDatasetsCache(metaVersion, data, focusData);
     }
 
-    state.questions = data;
-    state.focus100 = focusData;
-    state.byId.clear();
-    for (const q of data) state.byId.set(q.id, q);
-    for (const q of focusData) state.byId.set(q.id, q);
-
-    const coreCount = data.filter(q => q.tier === 'core').length;
-    const homeCoreBtn = document.querySelector('#homeTierToggle [data-tier="core"]');
-    const homeAllBtn = document.querySelector('#homeTierToggle [data-tier="all"]');
-    if (homeCoreBtn) homeCoreBtn.textContent = `Cốt lõi (${coreCount})`;
-    if (homeAllBtn) homeAllBtn.textContent = `Tất cả (${data.length})`;
-    const examCoreBtn = document.querySelector('#examSourceToggle [data-exam-src="core_focus"]');
-    if (examCoreBtn) examCoreBtn.textContent = `Cốt lõi + Tủ (${coreCount + focusData.length} câu)`;
-
-    document.getElementById('headerSubtitle').textContent = `${focusData.length} câu tủ · ${coreCount} cốt lõi / ${data.length} kho`;
-    document.getElementById('loadingBox').classList.add('hidden');
-    state.datasetsLoaded = true;
-    restoreActiveSessionFromStorage();
-    updateWrongBadges();
-    switchView(state.view === 'admin' && state.isAdmin ? 'admin' : 'home');
+    applyDatasets(data, focusData);
   } catch (err) {
     document.getElementById('loadingBox').classList.remove('hidden');
     document.getElementById('loadingBox').innerHTML = `
@@ -2655,6 +2651,96 @@ async function loadDatasetsFromFirestore(force = false) {
   } finally {
     state.datasetsLoading = false;
   }
+}
+
+function applyDatasets(data, focusData) {
+  state.questions = data;
+  state.focus100 = focusData;
+  state.byId.clear();
+  for (const q of data) state.byId.set(q.id, q);
+  for (const q of focusData) state.byId.set(q.id, q);
+
+  const coreCount = data.filter(q => q.tier === 'core').length;
+  const homeCoreBtn = document.querySelector('#homeTierToggle [data-tier="core"]');
+  const homeAllBtn = document.querySelector('#homeTierToggle [data-tier="all"]');
+  if (homeCoreBtn) homeCoreBtn.textContent = `Cốt lõi (${coreCount})`;
+  if (homeAllBtn) homeAllBtn.textContent = `Tất cả (${data.length})`;
+  const examCoreBtn = document.querySelector('#examSourceToggle [data-exam-src="core_focus"]');
+  if (examCoreBtn) examCoreBtn.textContent = `Cốt lõi + Tủ (${coreCount + focusData.length} câu)`;
+
+  document.getElementById('headerSubtitle').textContent = `${focusData.length} câu tủ · ${coreCount} cốt lõi / ${data.length} kho`;
+  document.getElementById('loadingBox').classList.add('hidden');
+  state.datasetsLoaded = true;
+  restoreActiveSessionFromStorage();
+  updateWrongBadges();
+  switchView(state.view === 'admin' && state.isAdmin ? 'admin' : 'home');
+}
+
+// ==========================================
+// FREE TRIAL: guests, 5 minutes, localStorage only (no Firestore)
+// ==========================================
+// shortcut: wall-clock from localStorage, clearing storage restarts the trial; upgrade = server-side check.
+function trialSecondsLeft() {
+  const start = Number(localStorage.getItem(TRIAL_KEY)) || 0;
+  return Math.max(0, TRIAL_SECONDS - Math.floor((Date.now() - start) / 1000));
+}
+
+function isTrialExpired() {
+  return state.trial && trialSecondsLeft() <= 0;
+}
+
+function showTrialEnd() {
+  document.getElementById('trialEndModal').classList.remove('hidden');
+}
+
+function renderTrialTimer() {
+  const s = trialSecondsLeft();
+  document.getElementById('trialTimer').textContent =
+    `⏱ ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  if (s > 0) return;
+  clearInterval(state.trialTimerId);
+  state.trialTimerId = null;
+  showTrialEnd();
+}
+
+async function startTrial() {
+  if (state.trial) return;
+  state.trial = true;
+  if (!localStorage.getItem(TRIAL_KEY)) localStorage.setItem(TRIAL_KEY, String(Date.now()));
+  document.body.classList.add('is-trial');
+  document.getElementById('trialBar').classList.remove('hidden');
+  document.getElementById('topNav').classList.remove('hidden');
+  document.getElementById('mobileNav').classList.remove('hidden');
+  try {
+    const res = await fetch('./trial.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { questions, focus100 } = await res.json();
+    if (!state.trial) return; // user logged in while loading
+    applyDatasets(questions, focus100);
+    document.getElementById('headerSubtitle').textContent = 'Học thử 5 phút';
+  } catch (err) {
+    if (!state.trial) return;
+    const box = document.getElementById('loadingBox');
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="empty-state"><h3>Không tải được bộ đề học thử</h3><p>Lỗi: ${esc(err.message)}</p></div>`;
+    return;
+  }
+  clearInterval(state.trialTimerId);
+  state.trialTimerId = setInterval(renderTrialTimer, 1000);
+  renderTrialTimer();
+}
+
+function stopTrial() {
+  if (!state.trial) return;
+  state.trial = false;
+  clearInterval(state.trialTimerId);
+  state.trialTimerId = null;
+  document.body.classList.remove('is-trial');
+  document.getElementById('trialBar').classList.add('hidden');
+  document.getElementById('trialEndModal').classList.add('hidden');
+  resetAllActiveSessions();
+  state.datasetsLoaded = false;
+  state.datasetsChecked = false;
 }
 
 // ==========================================
@@ -3019,14 +3105,16 @@ function init() {
       document.getElementById('navAdminBtn').classList.add('hidden');
       document.getElementById('mNavAdminBtn').classList.add('hidden');
       document.getElementById('headerSubtitle').textContent = 'Cổng ôn thi sinh viên HCMUTE';
-      showGateView('view-auth');
+      startTrial();
       return;
     }
+    stopTrial();
 
     const email = (user.email || '').toLowerCase();
     if (!isAllowedEmail(email)) {
       await signOut(auth);
       showAuthError(`Email "${email}" không hợp lệ. Chỉ chấp nhận @student.hcmute.edu.vn.`);
+      stopTrial(); // signOut above re-entered trial mode; show the login error instead
       showGateView('view-auth');
       return;
     }

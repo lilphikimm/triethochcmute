@@ -1167,3 +1167,13 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
   .aurora-bg span, .progress-fill::after, .pending-bell, .pill-count.pending-badge-pulse, .status-online::before { animation: none !important; }
   .theme-toggle:hover, .lb-list li:hover, .opt-btn:hover:not(:disabled) .opt-letter { transform: none; }
 }
+
+/* Free trial */
+.trial-bar { display: flex; align-items: center; gap: 6px; }
+.trial-timer {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); white-space: nowrap;
+}
+.is-trial [data-view="leaderboard"] { display: none !important; }
+.gate-card .gate-btn + .gate-btn { margin-top: 10px; }
